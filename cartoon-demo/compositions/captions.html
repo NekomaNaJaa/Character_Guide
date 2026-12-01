@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .cap-group {
+      position: absolute;
+      left: 120px;
+      top: 1120px;
+      width: 760px;
+      text-align: center;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      opacity: 0;
+      visibility: hidden;
+      text-shadow:
+        -3px -3px 0 #111620,
+         3px -3px 0 #111620,
+        -3px  3px 0 #111620,
+         3px  3px 0 #111620,
+         0px  5px 12px rgba(0, 0, 0, 0.75);
+    }
+    .cap-group .hl {
+      color: #f6c343;
+    }
+    .cap-group .alert {
+      color: #ff7b54;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="27" data-width="1080" data-height="1920">
+    <div id="cap-1" class="cap-group">งานก็ยังไม่เสร็จ... ทำไมห้อง<span class="hl">หนาวแปลกๆ</span> นะ</div>
+    <div id="cap-2" class="cap-group">แอร์ก็ <span class="alert">OFF</span> อยู่นี่นา... แล้วลมมาจากไหน!?</div>
+    <div id="cap-3" class="cap-group">ก็เห็นนายร้อน... เลยช่วย<span class="hl">พัดให้</span></div>
+    <div id="cap-4" class="cap-group"><span class="alert">เฮ้ย! ผี!!</span></div>
+    <div id="cap-5" class="cap-group">อ้าว... แล้วงานสไลด์พรุ่งนี้<span class="hl">ใครจะทำต่อล่ะ?</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      { id: "#cap-1", start: 4.25, end: 7.9 },
+      { id: "#cap-2", start: 8.55, end: 11.6 },
+      { id: "#cap-3", start: 13.15, end: 16.05 },
+      { id: "#cap-4", start: 16.43, end: 17.9 },
+      { id: "#cap-5", start: 18.95, end: 22.65 }
+    ];
+
+    for (const c of cues) {
+      tl.set(c.id, { visibility: "visible", opacity: 0, y: 12 }, c.start);
+      tl.to(c.id, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, c.start);
+      tl.to(c.id, { opacity: 0, duration: 0.12, ease: "power2.in" }, c.end - 0.12);
+      tl.set(c.id, { opacity: 0, visibility: "hidden" }, c.end);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "LeelawadeeLocal";
+        src: url("assets/fonts/leelawad.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "LeelawadeeLocal";
+        src: url("assets/fonts/leelawdb.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      :root {
+        --ground: #18202c;
+        --stroke: #1b2230;
+        --font-display: "LeelawadeeLocal", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: var(--ground);
+        font-family: var(--font-display);
+        overflow: hidden;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="27"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="scene-1"
+        class="clip scene-host"
+        data-composition-id="scene1"
+        data-composition-src="compositions/scene1.html"
+        data-start="0"
+        data-duration="8.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="scene-2"
+        class="clip scene-host"
+        data-composition-id="scene2"
+        data-composition-src="compositions/scene2.html"
+        data-start="8.2"
+        data-duration="4.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="scene-3"
+        class="clip scene-host"
+        data-composition-id="scene3"
+        data-composition-src="compositions/scene3.html"
+        data-start="12.4"
+        data-duration="6.2"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="scene-4"
+        class="clip scene-host"
+        data-composition-id="scene4"
+        data-composition-src="compositions/scene4.html"
+        data-start="18.6"
+        data-duration="8.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="captions-track"
+        class="clip scene-host"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="27"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-layout-allow-overlap="true"
+      ></div>
+
+      <!-- Background Music (ducked under voiceover per sound.md) -->
+      <audio
+        id="bgm-tense"
+        class="clip"
+        src="assets/audio/bgm_tense_27s.mp3"
+        data-start="0"
+        data-duration="27"
+        data-track-index="2"
+        data-volume="0.14"
+        data-fade-out="1.5"
+      ></audio>
+
+      <!-- ElevenLabs Thai Narration & Character Dialogue (Track 3) -->
+      <audio
+        id="vo-1-narrator"
+        class="clip"
+        src="assets/audio/vo_1_narrator.mp3"
+        data-start="0.2"
+        data-duration="3.84"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-2-hero-cold"
+        class="clip"
+        src="assets/audio/vo_2_hero_cold.mp3"
+        data-start="4.25"
+        data-duration="3.52"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-3-hero-ac"
+        class="clip"
+        src="assets/audio/vo_3_hero_ac.mp3"
+        data-start="8.55"
+        data-duration="2.8"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-4-ghost-fan"
+        class="clip"
+        src="assets/audio/vo_4_ghost_fan.mp3"
+        data-start="13.15"
+        data-duration="2.88"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-5-hero-scream"
+        class="clip"
+        src="assets/audio/vo_5_hero_scream.mp3"
+        data-start="16.43"
+        data-duration="1.28"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-6-ghost-slide"
+        class="clip"
+        src="assets/audio/vo_6_ghost_slide.mp3"
+        data-start="18.95"
+        data-duration="3.68"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+      <audio
+        id="vo-7-narrator-cta"
+        class="clip"
+        src="assets/audio/vo_7_narrator_cta.mp3"
+        data-start="22.85"
+        data-duration="3.84"
+        data-track-index="3"
+        data-volume="1.0"
+      ></audio>
+
+      <!-- Sound Effects (Track 4, 1 frame after visual hit) -->
+      <audio
+        id="sfx-cut-1"
+        class="clip"
+        src="assets/audio/sfx_whoosh.mp3"
+        data-start="8.0"
+        data-duration="0.8"
+        data-track-index="4"
+        data-volume="0.48"
+      ></audio>
+      <audio
+        id="sfx-mug"
+        class="clip"
+        src="assets/audio/sfx_ding.mp3"
+        data-start="10.6"
+        data-duration="1.0"
+        data-track-index="4"
+        data-volume="0.42"
+      ></audio>
+      <audio
+        id="sfx-cut-2"
+        class="clip"
+        src="assets/audio/sfx_whoosh.mp3"
+        data-start="12.2"
+        data-duration="0.8"
+        data-track-index="4"
+        data-volume="0.48"
+      ></audio>
+      <audio
+        id="sfx-scream"
+        class="clip"
+        src="assets/audio/sfx_error.mp3"
+        data-start="16.46"
+        data-duration="1.2"
+        data-track-index="4"
+        data-volume="0.65"
+      ></audio>
+      <audio
+        id="sfx-cut-3"
+        class="clip"
+        src="assets/audio/sfx_whoosh.mp3"
+        data-start="18.4"
+        data-duration="0.8"
+        data-track-index="4"
+        data-volume="0.48"
+      ></audio>
+      <audio
+        id="sfx-cta"
+        class="clip"
+        src="assets/audio/sfx_ding.mp3"
+        data-start="22.73"
+        data-duration="1.0"
+        data-track-index="4"
+        data-volume="0.45"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

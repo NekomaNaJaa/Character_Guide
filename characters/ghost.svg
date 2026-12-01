@@ -1,0 +1,46 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GHOST (ผีชุดขาวผมดำยาว) - Episode 1 Character Asset -->
+  <g id="ghost-character" transform="translate(200, 320)">
+    <ellipse cx="0" cy="365" rx="95" ry="18" fill="#04060c" opacity="0.45" />
+
+    <!-- Pale Ghost Arms in Long White Sleeves -->
+    <g transform="translate(-76, -24)">
+      <rect x="-18" y="-10" width="36" height="145" rx="16" fill="#f8fafc" stroke="#0f172a" stroke-width="7" />
+      <circle cx="0" cy="140" r="17" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" />
+    </g>
+    <g transform="translate(76, -24)">
+      <rect x="-18" y="-10" width="36" height="145" rx="16" fill="#f8fafc" stroke="#0f172a" stroke-width="7" />
+      <circle cx="0" cy="140" r="17" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" />
+    </g>
+
+    <!-- Long White Dress Covering Legs -->
+    <path d="M-66,-48 L66,-48 L108,358 Q55,342 0,360 Q-55,342 -108,358 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+    <path d="M-24,-40 L-44,352 M24,-40 L44,352" stroke="#cbd5e1" stroke-width="5" opacity="0.7" />
+
+    <!-- Back Layer of Long Black Hair -->
+    <path d="M-98,-155 C-110,-265 110,-265 98,-155 L112,85 Q75,65 55,95 L-55,95 Q-75,65 -112,85 Z" fill="#0f172a" stroke="#04060c" stroke-width="7" stroke-linejoin="round" />
+
+    <!-- Pale Ghost Head + Jumpscare Face -->
+    <g transform="translate(0, -162)">
+      <rect x="-92" y="-92" width="184" height="184" rx="80" fill="#e2e8f0" stroke="#0f172a" stroke-width="8" />
+      <g stroke="#991b1b" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.9">
+        <path d="M-56,-26 L-72,-42 M-64,-10 L-82,-16 M-54,14 L-72,26" />
+        <path d="M56,-26 L72,-42 M64,-10 L82,-16 M54,14 L72,26" />
+        <path d="M-16,-18 L-6,-34 M16,-18 L6,-34" />
+      </g>
+      <ellipse cx="-36" cy="-8" rx="22" ry="24" fill="#ef4444" stroke="#0f172a" stroke-width="5" />
+      <circle cx="-36" cy="-8" r="8" fill="#0f172a" />
+      <circle cx="-42" cy="-14" r="3" fill="#fecaca" />
+      <ellipse cx="36" cy="-8" rx="22" ry="24" fill="#ef4444" stroke="#0f172a" stroke-width="5" />
+      <circle cx="36" cy="-8" r="8" fill="#0f172a" />
+      <circle cx="30" cy="-14" r="3" fill="#fecaca" />
+      <path d="M-44,12 Q-48,42 -40,68 Q-33,44 -34,14 Z" fill="#b91c1c" />
+      <path d="M-28,14 Q-26,34 -22,46 Q-18,32 -22,12 Z" fill="#dc2626" />
+      <path d="M36,12 Q32,46 40,74 Q47,46 44,14 Z" fill="#b91c1c" />
+      <path d="M22,14 Q20,32 24,42 Q28,30 26,12 Z" fill="#dc2626" />
+      <path d="M-84,22 Q0,84 84,22 Q44,64 0,64 Q-44,64 -84,22 Z" fill="#18080b" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+      <path d="M-64,34 L-52,44 L-40,38 L-28,48 L-14,42 L0,50 L14,42 L28,48 L40,38 L52,44 L64,34" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linejoin="round" />
+      <path d="M-94,-18 C-98,-88 -46,-108 0,-108 C46,-108 98,-88 94,-18 C72,-48 40,-68 0,-72 C-40,-68 -72,-48 -94,-18 Z" fill="#0f172a" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #17202e;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3" data-start="12.4" data-duration="6.2" data-width="1080" data-height="1920">
+    <div class="stage" id="s3-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s3-wall" width="44" height="1920" patternUnits="userSpaceOnUse">
+            <rect width="44" height="1920" fill="#232f42" />
+            <line x1="0" y1="0" x2="0" y2="1920" stroke="#1d2738" stroke-width="4" />
+          </pattern>
+        </defs>
+
+        <!-- Wall, Perspective Ceiling & Perspective Floor -->
+        <rect width="1080" height="1920" fill="url(#s3-wall)" />
+        <polygon points="0,0 1080,0 960,150 120,150" fill="#17202e" stroke="#121822" stroke-width="6" />
+        <polygon points="0,0 120,150 120,1290 0,1450" fill="#1a2434" stroke="#121822" stroke-width="6" />
+        <polygon points="1080,0 960,150 960,1290 1080,1450" fill="#1a2434" stroke="#121822" stroke-width="6" />
+
+        <polygon points="120,1290 960,1290 1080,1450 1080,1920 0,1920 0,1450" fill="#151d2a" />
+        <line x1="120" y1="1290" x2="960" y2="1290" stroke="#101620" stroke-width="8" />
+        <line x1="0" y1="1450" x2="120" y2="1290" stroke="#101620" stroke-width="8" />
+        <line x1="1080" y1="1450" x2="960" y2="1290" stroke="#101620" stroke-width="8" />
+        <!-- Perspective Floor Tile Lines -->
+        <g stroke="#1d2738" stroke-width="4" opacity="0.7">
+          <line x1="300" y1="1290" x2="140" y2="1920" />
+          <line x1="540" y1="1290" x2="540" y2="1920" />
+          <line x1="780" y1="1290" x2="940" y2="1920" />
+          <line x1="40" y1="1440" x2="1040" y2="1440" />
+          <line x1="0" y1="1640" x2="1080" y2="1640" />
+        </g>
+
+        <!-- Background Office Window & Partition -->
+        <rect x="150" y="470" width="780" height="750" rx="14" fill="#1b2636" stroke="#121822" stroke-width="8" />
+        <!-- Glass Window with Night Skyline -->
+        <rect x="210" y="510" width="660" height="320" rx="8" fill="#141c29" stroke="#2c3a4f" stroke-width="8" />
+        <rect x="260" y="640" width="75" height="186" fill="#1d283b" />
+        <rect x="370" y="590" width="95" height="236" fill="#223047" />
+        <rect x="520" y="660" width="110" height="166" fill="#1b2638" />
+        <rect x="700" y="610" width="85" height="216" fill="#223047" />
+        <rect x="395" y="620" width="14" height="18" fill="#f3c75f" opacity="0.8" />
+        <rect x="548" y="690" width="16" height="18" fill="#f3c75f" opacity="0.75" />
+        <rect x="726" y="645" width="14" height="18" fill="#f3c75f" opacity="0.8" />
+
+        <!-- Water Cooler in Background Right -->
+        <g transform="translate(800, 960)">
+          <rect x="0" y="100" width="90" height="220" rx="8" fill="#d3dce8" stroke="#18202c" stroke-width="7" />
+          <rect x="14" y="12" width="62" height="92" rx="14" fill="#6aa9e9" stroke="#18202c" stroke-width="6" opacity="0.85" />
+          <rect x="16" y="140" width="58" height="38" rx="4" fill="#253244" />
+        </g>
+
+        <!-- Perspective Office Desk + Glowing Monitor on Left -->
+        <g transform="translate(150, 990)">
+          <polygon points="24,0 380,0 360,34 0,34" fill="#7c5742" stroke="#18202c" stroke-width="7" />
+          <rect x="0" y="34" width="360" height="260" rx="6" fill="#523828" stroke="#18202c" stroke-width="8" />
+          <!-- Monitor -->
+          <rect x="90" y="-116" width="170" height="106" rx="10" fill="#2c3a4f" stroke="#18202c" stroke-width="7" />
+          <rect x="102" y="-104" width="146" height="82" rx="4" fill="#639cd9" opacity="0.75" />
+          <rect x="158" y="-10" width="34" height="22" fill="#232e40" />
+        </g>
+
+        <!-- Ghost Girl Rig (Translucent, floating above floor!) -->
+        <g transform="translate(690, 950)">
+        <g id="ghost-wrapper" opacity="0">
+          <ellipse cx="0" cy="365" rx="78" ry="18" fill="#090d14" opacity="0.65" />
+
+          <g id="ghost-body" opacity="0.86">
+            <path d="M-104,-140 C-112,-30 -116,130 -96,210 L96,210 C116,130 112,-30 104,-140 Z" fill="#26303d" stroke="#18202c" stroke-width="8" />
+            <rect x="-38" y="160" width="26" height="126" rx="12" fill="#cdd7e3" stroke="#18202c" stroke-width="7" />
+            <rect x="12" y="160" width="26" height="126" rx="12" fill="#cdd7e3" stroke="#18202c" stroke-width="7" />
+            <path d="M-64,-12 L64,-12 L84,174 L-84,174 Z" fill="#c9bddb" stroke="#18202c" stroke-width="8" stroke-linejoin="round" />
+            <path d="M-66,-12 L-22,-12 L-22,158 L-74,158 Z" fill="#e9e1cf" stroke="#18202c" stroke-width="7" />
+            <path d="M66,-12 L22,-12 L22,158 L74,158 Z" fill="#e9e1cf" stroke="#18202c" stroke-width="7" />
+
+            <!-- Ghost Left Arm -->
+            <g transform="translate(-58, 12)">
+              <g id="ghost-arm-l">
+                <rect x="-18" y="-14" width="36" height="114" rx="18" fill="#e9e1cf" stroke="#18202c" stroke-width="7" />
+                <circle cx="0" cy="102" r="18" fill="#dce4ec" stroke="#18202c" stroke-width="6" />
+              </g>
+            </g>
+
+            <!-- Ghost Right Arm (Anchored at shoulder (58, 12), holding paper fan!) -->
+            <g transform="translate(58, 12)">
+              <g id="ghost-arm-r">
+                <rect x="-18" y="-14" width="36" height="114" rx="18" fill="#e9e1cf" stroke="#18202c" stroke-width="7" />
+                <circle cx="0" cy="102" r="18" fill="#dce4ec" stroke="#18202c" stroke-width="6" />
+                <g id="paper-fan" transform="translate(0, 102) rotate(-25)">
+                  <polygon points="0,0 -44,-72 44,-72" fill="#f7f4eb" stroke="#18202c" stroke-width="6" stroke-linejoin="round" />
+                  <line x1="0" y1="0" x2="-18" y2="-68" stroke="#c7d0dd" stroke-width="3" />
+                  <line x1="0" y1="0" x2="18" y2="-68" stroke="#c7d0dd" stroke-width="3" />
+                </g>
+              </g>
+            </g>
+
+            <g transform="translate(0, -110)">
+              <g id="ghost-head">
+                <rect x="-92" y="-92" width="184" height="184" rx="80" fill="#dce4ec" stroke="#18202c" stroke-width="8" />
+                <path d="M-94,-10 C-94,-84 -44,-104 0,-104 C44,-104 94,-84 94,-10 C72,-32 48,-24 24,-40 C4,-24 -24,-24 -48,-38 C-68,-24 -80,-28 -94,-10 Z" fill="#26303d" stroke="#18202c" stroke-width="7" />
+                <rect x="28" y="-56" width="34" height="14" rx="7" transform="rotate(-12 45 -49)" fill="#f48982" stroke="#18202c" stroke-width="4" />
+                <ellipse cx="-34" cy="4" rx="12" ry="15" fill="#18202c" />
+                <circle cx="-38" cy="-1" r="4" fill="#ffffff" />
+                <ellipse cx="34" cy="4" rx="12" ry="15" fill="#18202c" />
+                <circle cx="30" cy="-1" r="4" fill="#ffffff" />
+                <path id="ghost-mouth-smile" d="M-12,42 Q0,50 12,42" fill="none" stroke="#18202c" stroke-width="6" stroke-linecap="round" />
+                <ellipse id="ghost-mouth-talk" cx="0" cy="44" rx="10" ry="13" fill="#3a2323" stroke="#18202c" stroke-width="5" opacity="0" />
+              </g>
+            </g>
+          </g>
+        </g>
+        </g>
+
+        <!-- Hero Character on Left (Anchored Shoulder/Hip Pivots!) -->
+        <g transform="translate(300, 1020)">
+        <g id="s3-hero">
+          <ellipse cx="0" cy="296" rx="74" ry="16" fill="#0d121b" opacity="0.55" />
+          <g transform="translate(-26, 120)">
+            <g id="s3-leg-l">
+              <rect x="-20" y="-12" width="40" height="156" rx="16" fill="#3a4559" stroke="#18202c" stroke-width="8" />
+              <ellipse cx="0" cy="148" rx="26" ry="14" fill="#232a36" stroke="#18202c" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(26, 120)">
+            <g id="s3-leg-r">
+              <rect x="-20" y="-12" width="40" height="156" rx="16" fill="#3a4559" stroke="#18202c" stroke-width="8" />
+              <ellipse cx="0" cy="148" rx="26" ry="14" fill="#232a36" stroke="#18202c" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(-60, -14)">
+            <g id="s3-arm-l">
+              <rect x="-18" y="-16" width="36" height="114" rx="18" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+              <circle cx="0" cy="100" r="18" fill="#f5d0b5" stroke="#18202c" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(60, -14)">
+            <g id="s3-arm-r">
+              <rect x="-18" y="-16" width="36" height="114" rx="18" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+              <circle cx="0" cy="100" r="18" fill="#f5d0b5" stroke="#18202c" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(0, -50)">
+            <rect x="-70" y="0" width="140" height="180" rx="28" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+            <path d="M-30,2 L0,74 L30,2" fill="none" stroke="#3b6ea5" stroke-width="9" stroke-linejoin="round" />
+            <rect x="-18" y="72" width="36" height="50" rx="5" fill="#f8fafc" stroke="#18202c" stroke-width="5" />
+          </g>
+          <g transform="translate(0, -162)">
+            <rect x="-96" y="-96" width="192" height="190" rx="82" fill="#f8d8c0" stroke="#18202c" stroke-width="9" />
+            <path d="M-98,-12 C-100,-88 -46,-110 0,-110 C46,-110 100,-88 98,-12 C78,-38 56,-28 38,-46 C18,-28 -12,-30 -34,-44 C-56,-28 -76,-36 -98,-12 Z" fill="#6d4c3d" stroke="#18202c" stroke-width="8" stroke-linejoin="round" />
+            <path d="M-4,-108 Q-16,-140 6,-142" fill="none" stroke="#18202c" stroke-width="8" stroke-linecap="round" />
+            <ellipse cx="-34" cy="0" rx="20" ry="24" fill="#ffffff" stroke="#18202c" stroke-width="6" />
+            <circle cx="-28" cy="0" r="6" fill="#18202c" />
+            <ellipse cx="38" cy="0" rx="20" ry="24" fill="#ffffff" stroke="#18202c" stroke-width="6" />
+            <circle cx="44" cy="0" r="6" fill="#18202c" />
+            <ellipse id="s3-mouth" cx="4" cy="52" rx="18" ry="24" fill="#3a1c1c" stroke="#18202c" stroke-width="6" />
+          </g>
+        </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-stage", { x: 130, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" }, 0);
+
+    tl.fromTo("#ghost-wrapper", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.25);
+    tl.to("#ghost-body", { y: -14, duration: 1.2, repeat: 4, yoyo: true, ease: "sine.inOut" }, 0.3);
+    tl.to("#ghost-arm-r", { rotation: 22, svgOrigin: "0 0", duration: 0.28, repeat: 11, yoyo: true, ease: "sine.inOut" }, 0.4);
+
+    // Ghost speaks during VO 4 (local 0.75s -> 3.72s)
+    tl.set("#ghost-mouth-smile", { opacity: 0 }, 0.75);
+    tl.set("#ghost-mouth-talk", { opacity: 1 }, 0.75);
+    tl.to("#ghost-mouth-talk", { scaleY: 0.45, duration: 0.14, repeat: 18, yoyo: true, transformOrigin: "center" }, 0.75);
+    tl.set("#ghost-mouth-talk", { opacity: 0 }, 3.72);
+    tl.set("#ghost-mouth-smile", { opacity: 1 }, 3.72);
+
+    // Stillness pause (3.72 -> 4.07), then Hero jump & scream (VO 5 at local 4.07s!)
+    tl.to("#s3-hero", { y: -42, duration: 0.14, ease: "power2.out" }, 4.07);
+    tl.to("#s3-hero", { y: 0, duration: 0.16, ease: "power2.in" }, 4.21);
+    tl.to("#s3-arm-l", { rotation: 135, svgOrigin: "0 0", duration: 0.15, ease: "power2.out" }, 4.07);
+    tl.to("#s3-arm-r", { rotation: -135, svgOrigin: "0 0", duration: 0.15, ease: "power2.out" }, 4.07);
+    tl.to("#s3-stage", { x: -10, duration: 0.05, repeat: 7, yoyo: true }, 4.12);
+
+    tl.to("#s3-hero", { x: -520, duration: 0.75, ease: "power3.in" }, 4.9);
+    tl.to("#s3-leg-l", { rotation: 35, svgOrigin: "0 0", duration: 0.12, repeat: 5, yoyo: true }, 4.9);
+    tl.to("#s3-leg-r", { rotation: -35, svgOrigin: "0 0", duration: 0.12, repeat: 5, yoyo: true }, 4.9);
+
+    tl.to("#s3-stage", { x: -130, duration: 0.28, ease: "power4.in" }, 5.92);
+    tl.to("#s3-stage", { opacity: 0, duration: 0.24, ease: "none" }, 5.96);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

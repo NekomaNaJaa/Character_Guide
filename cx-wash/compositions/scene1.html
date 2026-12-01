@@ -1,0 +1,242 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #141a26;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .ep-badge {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 840px;
+      text-align: center;
+      font-size: 50px;
+      font-weight: 700;
+      color: #fef08a;
+      text-shadow:
+        -3px -3px 0 #0f172a,
+         3px -3px 0 #0f172a,
+        -3px  3px 0 #0f172a,
+         3px  3px 0 #0f172a,
+         0px  6px 18px rgba(239, 68, 68, 0.55);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-start="0" data-duration="11.2" data-width="1080" data-height="1920">
+    <div class="stage" id="s1-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s1-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e273a" />
+            <stop offset="100%" stop-color="#131926" />
+          </linearGradient>
+          <linearGradient id="s1-floor-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a382b" />
+            <stop offset="100%" stop-color="#2e221a" />
+          </linearGradient>
+          <radialGradient id="s1-laptop-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Moody Nighttime Apartment Wall & Floor -->
+        <rect width="1080" height="1320" fill="url(#s1-wall-grad)" />
+        <rect x="0" y="1295" width="1080" height="28" fill="#2d3748" stroke="#0f172a" stroke-width="6" />
+        <rect x="0" y="1320" width="1080" height="600" fill="url(#s1-floor-grad)" />
+        <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#0f172a" stroke-width="7" />
+        <g stroke="#241a14" stroke-width="4" opacity="0.5">
+          <line x1="0" y1="1460" x2="1080" y2="1460" />
+          <line x1="220" y1="1320" x2="120" y2="1920" />
+          <line x1="540" y1="1320" x2="540" y2="1920" />
+          <line x1="860" y1="1320" x2="960" y2="1920" />
+        </g>
+
+        <!-- Nighttime Window (Moon, Stars & Dark City) -->
+        <g transform="translate(150, 420)">
+          <rect x="8" y="12" width="380" height="440" rx="12" fill="#090d16" opacity="0.5" />
+          <rect x="0" y="0" width="380" height="440" rx="12" fill="#334155" stroke="#0f172a" stroke-width="8" />
+          <rect x="20" y="20" width="340" height="400" rx="6" fill="#0b1220" stroke="#0f172a" stroke-width="6" />
+          <circle cx="270" cy="95" r="38" fill="#fef08a" opacity="0.9" />
+          <circle cx="288" cy="84" r="34" fill="#0b1220" />
+          <circle cx="80" cy="80" r="3.5" fill="#f8fafc" opacity="0.8" />
+          <circle cx="150" cy="120" r="3" fill="#f8fafc" opacity="0.7" />
+          <circle cx="210" cy="60" r="4" fill="#f8fafc" opacity="0.85" />
+          <circle cx="110" cy="180" r="2.5" fill="#f8fafc" opacity="0.6" />
+          <!-- Distant dark buildings -->
+          <rect x="30" y="280" width="70" height="140" fill="#162033" />
+          <rect x="110" y="230" width="90" height="190" fill="#1b273d" />
+          <rect x="220" y="260" width="110" height="160" fill="#162033" />
+          <rect x="135" y="265" width="14" height="16" fill="#fde047" opacity="0.6" />
+          <rect x="255" y="295" width="14" height="16" fill="#fde047" opacity="0.5" />
+          <line x1="190" y1="20" x2="190" y2="420" stroke="#334155" stroke-width="9" />
+          <line x1="20" y1="220" x2="360" y2="220" stroke="#334155" stroke-width="9" />
+        </g>
+
+        <!-- Late-Night Wall Clock (Rotating Hands!) -->
+        <g transform="translate(760, 480)">
+          <circle cx="6" cy="8" r="60" fill="#090d16" opacity="0.45" />
+          <circle cx="0" cy="0" r="60" fill="#e2e8f0" stroke="#0f172a" stroke-width="7" />
+          <circle cx="0" cy="0" r="48" fill="none" stroke="#94a3b8" stroke-width="4" />
+          <g id="s1-clock-hour">
+            <line x1="0" y1="0" x2="-18" y2="-14" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+          </g>
+          <g id="s1-clock-min">
+            <line x1="0" y1="0" x2="0" y2="30" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <circle cx="0" cy="0" r="5" fill="#0f172a" />
+        </g>
+
+        <!-- Office Work-From-Home Desk + Glowing Laptop + Folders (Right) -->
+        <g transform="translate(590, 990)">
+          <ellipse cx="170" cy="338" rx="180" ry="16" fill="#090d16" opacity="0.45" />
+          <!-- Desk body & top -->
+          <rect x="20" y="70" width="300" height="260" rx="8" fill="#3b2f26" stroke="#0f172a" stroke-width="8" />
+          <rect x="0" y="42" width="340" height="34" rx="8" fill="#5c4738" stroke="#0f172a" stroke-width="8" />
+          <!-- Stack of Office Folders -->
+          <rect x="220" y="16" width="82" height="26" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="5" />
+          <rect x="224" y="-8" width="76" height="24" rx="4" fill="#3b82f6" stroke="#0f172a" stroke-width="5" />
+          <rect x="228" y="-32" width="70" height="24" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="5" />
+          <!-- Glowing Laptop -->
+          <circle cx="110" cy="-20" r="140" fill="url(#s1-laptop-glow)" />
+          <polygon points="48,-36 168,-36 156,36 60,36" fill="#7dd3fc" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+          <rect x="44" y="34" width="130" height="10" rx="4" fill="#94a3b8" stroke="#0f172a" stroke-width="5" />
+        </g>
+
+        <!-- Laundry Basket (Foreground Left) -->
+        <g id="laundry-basket" transform="translate(210, 1180)">
+          <ellipse cx="0" cy="152" rx="64" ry="15" fill="#090d16" opacity="0.42" />
+          <path d="M-56,12 Q-42,-36 0,-28 Q38,-44 58,12 Z" fill="#93c5fd" stroke="#0f172a" stroke-width="6" />
+          <path d="M-32,12 Q-10,-30 22,-18 Q44,-26 46,12 Z" fill="#fca5a5" stroke="#0f172a" stroke-width="6" />
+          <polygon points="-64,12 64,12 48,148 -48,148" fill="#b45309" stroke="#0f172a" stroke-width="7" stroke-linejoin="round" />
+          <ellipse cx="0" cy="12" rx="64" ry="12" fill="#d97706" stroke="#0f172a" stroke-width="6" />
+          <line x1="-54" y1="54" x2="54" y2="54" stroke="#0f172a" stroke-width="5" />
+          <line x1="-50" y1="100" x2="50" y2="100" stroke="#0f172a" stroke-width="5" />
+        </g>
+
+        <!-- ART (Black Tee + Elephant Pants + Very Short Buzz-Cut Hair) -->
+        <g transform="translate(0, 1020)">
+        <g id="art-rig" transform="translate(560, 0)">
+          <ellipse cx="0" cy="340" rx="82" ry="20" fill="#090d16" opacity="0.45" />
+          <g transform="translate(-28, 152)">
+            <g id="art-leg-l">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" />
+                <path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(28, 152)">
+            <g id="art-leg-r">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" />
+                <path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(-68, -22)">
+            <g id="art-arm-l">
+              <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(0, -56)">
+            <rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+            <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#161b24" opacity="0.45" />
+          </g>
+          <g transform="translate(0, -172)">
+            <g id="art-head">
+              <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+              <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.55" />
+              <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.55" />
+              <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+              <path d="M-44,-84 Q0,-98 44,-84 Q0,-86 -44,-84 Z" fill="#4b586e" opacity="0.7" />
+              <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+              <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+              <!-- Tired office worker mouth -->
+              <path d="M-18,46 Q0,38 18,46" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+            </g>
+          </g>
+          <g transform="translate(68, -22)">
+            <g id="art-arm-r">
+              <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <g id="art-bag" transform="translate(0, 112)" opacity="0">
+                <path d="M-20,6 Q0,-18 20,6" fill="none" stroke="#1b2230" stroke-width="6" />
+                <path d="M-42,10 L42,10 L52,118 Q0,134 -52,118 Z" fill="#fef3c7" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+              </g>
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+        </g>
+        </g>
+      </svg>
+
+      <div class="ep-badge">เรื่องหลอนคืนซักผ้า</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Dynamic camera: push in on Art working late at desk, pan left to basket, then widen out
+    tl.fromTo("#s1-stage", { scale: 1.12, x: -60, y: -30 }, { scale: 1.16, x: -80, y: -40, duration: 3.4, ease: "power1.inOut" }, 0);
+    tl.to("#s1-stage", { scale: 1.08, x: 50, y: 0, duration: 2.0, ease: "power2.inOut" }, 3.8);
+    tl.to("#s1-stage", { scale: 1.0, x: 0, y: 0, duration: 3.6, ease: "power1.out" }, 6.8);
+
+    // Rotating late-night clock hands
+    tl.to("#s1-clock-min", { rotation: 360, svgOrigin: "0 0", duration: 11.0, ease: "none" }, 0);
+    tl.to("#s1-clock-hour", { rotation: 30, svgOrigin: "0 0", duration: 11.0, ease: "none" }, 0);
+
+    // 0.2s–3.6s: Art types/works at desk on the right
+    tl.to("#art-arm-r", { rotation: -45, svgOrigin: "0 0", duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.to("#art-arm-r", { rotation: -35, svgOrigin: "0 0", duration: 0.22, repeat: 11, yoyo: true }, 0.6);
+    tl.to("#art-arm-r", { rotation: 0, svgOrigin: "0 0", duration: 0.35 }, 3.4);
+
+    // 3.8s–5.8s: Walks left to laundry basket, grabs bag
+    tl.to("#art-rig", { x: 340, duration: 1.8, ease: "power2.inOut" }, 3.8);
+    tl.fromTo("#art-leg-l", { rotation: -20 }, { rotation: 20, svgOrigin: "0 0", duration: 0.26, repeat: 6, yoyo: true, ease: "sine.inOut" }, 3.8);
+    tl.fromTo("#art-leg-r", { rotation: 20 }, { rotation: -20, svgOrigin: "0 0", duration: 0.26, repeat: 6, yoyo: true, ease: "sine.inOut" }, 3.8);
+    tl.to("#art-leg-l, #art-leg-r", { rotation: 0, svgOrigin: "0 0", duration: 0.14 }, 5.6);
+    tl.set("#art-bag", { opacity: 1 }, 5.9);
+    tl.to("#art-arm-r", { rotation: -14, svgOrigin: "0 0", duration: 0.4, ease: "power2.out" }, 5.9);
+
+    // 6.8s–10.6s: Walks out right into the night
+    tl.to("#art-rig", { x: 880, duration: 3.6, ease: "power1.inOut" }, 6.8);
+    tl.fromTo("#art-leg-l", { rotation: -22 }, { rotation: 22, svgOrigin: "0 0", duration: 0.26, repeat: 13, yoyo: true, ease: "sine.inOut" }, 6.8);
+    tl.fromTo("#art-leg-r", { rotation: 22 }, { rotation: -22, svgOrigin: "0 0", duration: 0.26, repeat: 13, yoyo: true, ease: "sine.inOut" }, 6.8);
+    tl.to("#art-leg-l, #art-leg-r", { rotation: 0, svgOrigin: "0 0", duration: 0.14 }, 10.45);
+
+    // Cut-the-curve exit (LEFT)
+    tl.to("#s1-stage", { x: -130, duration: 0.28, ease: "power4.in" }, 10.92);
+    tl.to("#s1-stage", { opacity: 0, duration: 0.24, ease: "none" }, 10.96);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

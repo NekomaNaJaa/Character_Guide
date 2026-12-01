@@ -1,0 +1,230 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #17202e;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 860px;
+    }
+    .hook-title {
+      position: absolute;
+      left: 120px;
+      top: 332px;
+      width: 760px;
+      text-align: center;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow:
+        -4px -4px 0 #151b26,
+         4px -4px 0 #151b26,
+        -4px  4px 0 #151b26,
+         4px  4px 0 #151b26,
+         0px  6px 14px rgba(0,0,0,0.65);
+    }
+    .hook-title .hl {
+      color: #f6c343;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-start="0" data-duration="8.2" data-width="1080" data-height="1920">
+    <div class="stage" id="s1-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="wall-stripes" width="44" height="1920" patternUnits="userSpaceOnUse">
+            <rect width="44" height="1920" fill="#232f42" />
+            <line x1="0" y1="0" x2="0" y2="1920" stroke="#1d2738" stroke-width="4" />
+          </pattern>
+        </defs>
+
+        <!-- Back Wall & Perspective Side Wall (Left) -->
+        <rect width="1080" height="1920" fill="url(#wall-stripes)" />
+        <!-- Perspective Left Wall -->
+        <polygon points="0,0 135,140 135,1310 0,1480" fill="#1b2536" stroke="#141c29" stroke-width="6" />
+        <!-- Perspective Ceiling & Baseboard -->
+        <polygon points="0,0 1080,0 980,140 135,140" fill="#17202e" stroke="#121822" stroke-width="6" />
+        <polygon points="135,1310 1080,1310 1080,1920 0,1920 0,1480" fill="#161e2b" />
+        <line x1="135" y1="1310" x2="1080" y2="1310" stroke="#111722" stroke-width="8" />
+        <line x1="0" y1="1480" x2="135" y2="1310" stroke="#111722" stroke-width="8" />
+
+        <!-- Overhead Ceiling Light Fixture (Perspective) -->
+        <polygon points="360,54 740,54 710,82 390,82" fill="#2f3d52" stroke="#141c29" stroke-width="5" />
+        <polygon points="395,78 705,78 690,88 410,88" fill="#5b6f8c" opacity="0.5" />
+
+        <!-- Rainy Night Window -->
+        <g id="window">
+          <rect x="175" y="450" width="380" height="500" rx="8" fill="#141c29" stroke="#18202c" stroke-width="10" />
+          <rect x="200" y="690" width="70" height="250" fill="#1d283b" />
+          <rect x="290" y="610" width="85" height="330" fill="#223047" />
+          <rect x="400" y="710" width="120" height="230" fill="#1b2638" />
+          <rect x="218" y="730" width="14" height="18" fill="#f3c75f" opacity="0.8" />
+          <rect x="244" y="770" width="14" height="18" fill="#f3c75f" opacity="0.6" />
+          <rect x="312" y="650" width="16" height="20" fill="#f3c75f" opacity="0.85" />
+          <rect x="342" y="700" width="16" height="20" fill="#f3c75f" opacity="0.7" />
+          <rect x="430" y="750" width="18" height="20" fill="#f3c75f" opacity="0.75" />
+          <g id="rain-layer" opacity="0.32" stroke="#9fc4ff" stroke-width="3" stroke-linecap="round">
+            <line x1="220" y1="480" x2="206" y2="530" />
+            <line x1="300" y1="540" x2="286" y2="590" />
+            <line x1="380" y1="490" x2="366" y2="540" />
+            <line x1="470" y1="560" x2="456" y2="610" />
+            <line x1="260" y1="680" x2="246" y2="730" />
+            <line x1="420" y1="670" x2="406" y2="720" />
+          </g>
+          <line x1="365" y1="450" x2="365" y2="950" stroke="#2c3a4f" stroke-width="10" />
+          <line x1="175" y1="700" x2="555" y2="700" stroke="#2c3a4f" stroke-width="10" />
+          <rect x="160" y="438" width="46" height="530" rx="6" fill="#3a4a63" stroke="#18202c" stroke-width="7" />
+          <rect x="526" y="438" width="46" height="530" rx="6" fill="#3a4a63" stroke="#18202c" stroke-width="7" />
+        </g>
+
+        <!-- Wall Clock (22:00) & Notice Board -->
+        <g id="clock" transform="translate(730, 520)">
+          <circle cx="0" cy="0" r="64" fill="#dfe5ee" stroke="#18202c" stroke-width="8" />
+          <circle cx="0" cy="0" r="50" fill="#f7f9fc" stroke="#b9c4d4" stroke-width="3" />
+          <line x1="0" y1="0" x2="-22" y2="-16" stroke="#18202c" stroke-width="7" stroke-linecap="round" />
+          <line x1="0" y1="0" x2="0" y2="-36" stroke="#d9534f" stroke-width="5" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="6" fill="#18202c" />
+        </g>
+
+        <!-- Background Bookshelf / Filing Cabinet (Right, adding depth) -->
+        <g id="cabinet" transform="translate(820, 680)">
+          <!-- Side perspective face -->
+          <polygon points="0,20 38,0 38,630 0,650" fill="#2f3c4f" stroke="#18202c" stroke-width="7" />
+          <!-- Front face -->
+          <rect x="38" y="0" width="180" height="630" fill="#3b4a61" stroke="#18202c" stroke-width="7" />
+          <!-- Shelf 1 with Binders -->
+          <rect x="54" y="34" width="148" height="165" fill="#253142" stroke="#18202c" stroke-width="5" />
+          <rect x="66" y="72" width="28" height="122" rx="4" fill="#d96b52" stroke="#18202c" stroke-width="4" />
+          <rect x="98" y="84" width="28" height="110" rx="4" fill="#4f86c6" stroke="#18202c" stroke-width="4" />
+          <rect x="130" y="64" width="28" height="130" rx="4" fill="#e5b84b" stroke="#18202c" stroke-width="4" />
+          <!-- Shelf 2 with Potted Cactus -->
+          <rect x="54" y="220" width="148" height="165" fill="#253142" stroke="#18202c" stroke-width="5" />
+          <rect x="96" y="330" width="52" height="50" rx="6" fill="#c97952" stroke="#18202c" stroke-width="5" />
+          <rect x="110" y="274" width="24" height="58" rx="12" fill="#4d9a6a" stroke="#18202c" stroke-width="5" />
+          <!-- Drawers -->
+          <rect x="54" y="410" width="148" height="90" rx="4" fill="#324054" stroke="#18202c" stroke-width="5" />
+          <rect x="108" y="446" width="40" height="12" rx="4" fill="#9fb0c7" />
+          <rect x="54" y="516" width="148" height="90" rx="4" fill="#324054" stroke="#18202c" stroke-width="5" />
+          <rect x="108" y="552" width="40" height="12" rx="4" fill="#9fb0c7" />
+        </g>
+
+        <!-- Warm Desk Lamp Glow -->
+        <polygon points="220,970 110,1260 430,1260 280,970" fill="#f7cf6b" opacity="0.16" />
+
+        <!-- Ghost Silhouette Behind Character (Hook Teaser) -->
+        <g id="s1-ghost-shadow" opacity="0">
+          <ellipse cx="735" cy="940" rx="108" ry="215" fill="#0b1019" opacity="0.6" />
+          <circle cx="735" cy="685" r="90" fill="#0b1019" opacity="0.6" />
+        </g>
+
+        <!-- Hero Character (Seated at Desk, Chibi Cutout Rig) -->
+        <g id="hero-rig" transform="translate(520, 990)">
+          <g id="hero-torso">
+            <rect x="-82" y="10" width="164" height="190" rx="34" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+            <path d="M-36,12 L0,90 L36,12" fill="none" stroke="#3b6ea5" stroke-width="10" stroke-linejoin="round" />
+            <rect x="-24" y="88" width="48" height="62" rx="6" fill="#f8fafc" stroke="#18202c" stroke-width="6" />
+            <rect x="-12" y="100" width="24" height="16" rx="3" fill="#4f86c6" />
+          </g>
+          <g transform="translate(-88, 34)">
+            <rect x="-22" y="0" width="44" height="118" rx="22" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+            <circle cx="0" cy="118" r="22" fill="#f5d0b5" stroke="#18202c" stroke-width="7" />
+          </g>
+          <g transform="translate(88, 34)">
+            <rect x="-22" y="0" width="44" height="118" rx="22" fill="#eef2f7" stroke="#18202c" stroke-width="8" />
+            <circle cx="0" cy="118" r="22" fill="#f5d0b5" stroke="#18202c" stroke-width="7" />
+          </g>
+
+          <g transform="translate(0, -110)">
+          <g id="hero-head">
+            <circle cx="-116" cy="14" r="22" fill="#f5d0b5" stroke="#18202c" stroke-width="8" />
+            <circle cx="116" cy="14" r="22" fill="#f5d0b5" stroke="#18202c" stroke-width="8" />
+            <rect x="-112" y="-110" width="224" height="215" rx="95" fill="#f8d8c0" stroke="#18202c" stroke-width="9" />
+            <path d="M-114,-15 C-116,-100 -55,-125 0,-125 C55,-125 116,-100 114,-15 C92,-44 65,-34 45,-52 C22,-32 -12,-34 -38,-50 C-62,-32 -90,-42 -114,-15 Z" fill="#6d4c3d" stroke="#18202c" stroke-width="8" stroke-linejoin="round" />
+            <path d="M-4,-124 Q-18,-160 8,-162" fill="none" stroke="#18202c" stroke-width="8" stroke-linecap="round" />
+            <path d="M4,-124 Q24,-154 34,-140" fill="none" stroke="#18202c" stroke-width="7" stroke-linecap="round" />
+
+            <g id="eyes-tired">
+              <path d="M-56,2 Q-42,-12 -28,2" fill="none" stroke="#18202c" stroke-width="7" stroke-linecap="round" />
+              <path d="M28,2 Q42,-12 56,2" fill="none" stroke="#18202c" stroke-width="7" stroke-linecap="round" />
+            </g>
+            <g id="eyes-wide" opacity="0">
+              <ellipse cx="-42" cy="-2" rx="16" ry="20" fill="#18202c" />
+              <circle cx="-46" cy="-8" r="5" fill="#ffffff" />
+              <ellipse cx="42" cy="-2" rx="16" ry="20" fill="#18202c" />
+              <circle cx="38" cy="-8" r="5" fill="#ffffff" />
+              <path d="M-62,-36 Q-42,-48 -24,-36" fill="none" stroke="#18202c" stroke-width="6" stroke-linecap="round" />
+              <path d="M24,-36 Q42,-48 62,-36" fill="none" stroke="#18202c" stroke-width="6" stroke-linecap="round" />
+            </g>
+
+            <path id="mouth-flat" d="M-16,46 Q0,54 16,46" fill="none" stroke="#18202c" stroke-width="7" stroke-linecap="round" />
+            <ellipse id="mouth-open" cx="0" cy="52" rx="14" ry="18" fill="#3a1c1c" stroke="#18202c" stroke-width="6" opacity="0" />
+          </g>
+          </g>
+        </g>
+
+        <!-- Foreground Office Desk (Perspective Top Surface + Props) -->
+        <g id="desk">
+          <!-- Perspective desk top -->
+          <polygon points="110,1124 970,1124 1010,1164 70,1164" fill="#7c5742" stroke="#18202c" stroke-width="8" stroke-linejoin="round" />
+          <rect x="70" y="1164" width="940" height="28" rx="6" fill="#6b4b38" stroke="#18202c" stroke-width="8" />
+          <rect x="100" y="1192" width="880" height="240" fill="#523828" stroke="#18202c" stroke-width="8" />
+          <!-- Desk Lamp -->
+          <rect x="165" y="1120" width="90" height="16" rx="6" fill="#2d394d" stroke="#18202c" stroke-width="6" />
+          <path d="M210,1120 L210,1040 L250,1010" fill="none" stroke="#2d394d" stroke-width="10" stroke-linecap="round" />
+          <polygon points="220,1012 285,1012 298,1045 206,1045" fill="#e5b84b" stroke="#18202c" stroke-width="6" />
+          <!-- Stacked Papers & Pen Cup -->
+          <polygon points="290,1130 365,1130 375,1148 282,1148" fill="#eef2f7" stroke="#18202c" stroke-width="5" />
+          <rect x="815" y="1086" width="42" height="52" rx="6" fill="#4f86c6" stroke="#18202c" stroke-width="6" />
+          <line x1="828" y1="1086" x2="822" y2="1062" stroke="#e5b84b" stroke-width="6" stroke-linecap="round" />
+          <line x1="844" y1="1086" x2="852" y2="1060" stroke="#d96b52" stroke-width="6" stroke-linecap="round" />
+          <!-- Coffee Mug -->
+          <rect x="740" y="1076" width="52" height="64" rx="8" fill="#e8edf5" stroke="#18202c" stroke-width="7" />
+          <path d="M792,1090 C814,1090 814,1124 792,1124" fill="none" stroke="#18202c" stroke-width="7" />
+          <!-- Monitor Back -->
+          <rect x="380" y="990" width="280" height="150" rx="14" fill="#344259" stroke="#18202c" stroke-width="8" />
+          <rect x="495" y="1140" width="50" height="14" fill="#232e40" />
+        </g>
+      </svg>
+
+      <div class="hook-title" id="s1-hook">
+        อยู่โอทีตอน <span class="hl">4 ทุ่ม...</span><br />แต่แอร์ไม่ได้เปิด!?
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-stage", { scale: 1.0, x: 0 }, { scale: 1.06, duration: 7.9, ease: "power1.out" }, 0);
+    tl.to("#rain-layer", { x: -30, y: 120, duration: 8.2, ease: "none" }, 0);
+    // Shiver & react right before Hero VO (4.25s)
+    tl.to("#hero-head", { x: -3, duration: 0.08, repeat: 7, yoyo: true, ease: "sine.inOut" }, 3.4);
+    tl.to("#hero-head", { y: -6, duration: 0.14, ease: "power2.out" }, 4.0);
+    tl.to("#hero-head", { y: 0, duration: 0.16, ease: "power2.out" }, 4.14);
+    tl.set("#eyes-tired", { opacity: 0 }, 4.1);
+    tl.set("#eyes-wide", { opacity: 1 }, 4.1);
+    // Mouth lip-sync during Hero VO (4.25s -> 7.77s)
+    tl.set("#mouth-flat", { opacity: 0 }, 4.25);
+    tl.set("#mouth-open", { opacity: 1 }, 4.25);
+    tl.to("#mouth-open", { scaleY: 0.45, duration: 0.14, repeat: 24, yoyo: true, transformOrigin: "center" }, 4.25);
+    tl.set("#mouth-open", { opacity: 0 }, 7.75);
+    tl.set("#mouth-flat", { opacity: 1 }, 7.75);
+    // Ghost shadow creeps up behind hero
+    tl.fromTo("#s1-ghost-shadow", { opacity: 0, y: 40 }, { opacity: 0.85, y: 0, duration: 1.4, ease: "power2.out" }, 5.0);
+    // Cut-the-curve exit (LEFT) at 8.2s
+    tl.to("#s1-stage", { x: -130, duration: 0.28, ease: "power4.in" }, 7.92);
+    tl.to("#s1-stage", { opacity: 0, duration: 0.24, ease: "none" }, 7.96);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,224 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #fdf6ec;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+    }
+    .views-card {
+      position: absolute;
+      left: 110px;
+      top: 300px;
+      width: 680px;
+      background: #1A2238;
+      border: 5px solid #1E1916;
+      border-radius: 26px;
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 25;
+    }
+    .views-label { font-size: 28px; font-weight: 700; color: #94a3b8; }
+    .views-num { font-size: 44px; font-weight: 700; color: #22D3EE; }
+    .promo-pill {
+      position: absolute;
+      left: 110px;
+      top: 430px;
+      background: #F4977E;
+      color: #1E1916;
+      border: 5px solid #1E1916;
+      border-radius: 20px;
+      padding: 12px 26px;
+      font-size: 32px;
+      font-weight: 700;
+      z-index: 25;
+    }
+    .dlg-wrap {
+      position: absolute;
+      left: 110px;
+      width: 680px;
+      top: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      z-index: 30;
+    }
+    .spk-tag {
+      background: #22D3EE;
+      color: #1E1916;
+      border: 4px solid #1E1916;
+      border-radius: 14px;
+      padding: 4px 20px;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: -10px;
+      z-index: 2;
+    }
+    .dlg-pill {
+      width: 100%;
+      background: #1A2238;
+      border: 4px solid #1E1916;
+      border-radius: 24px;
+      padding: 18px 26px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+    .hl-cyan { color: #22D3EE; }
+  </style>
+  <div id="root" data-composition-id="s3-viral" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
+        <g id="s3-bg-far">
+          <rect x="-120" y="-120" width="1320" height="2160" fill="#fef5e7" />
+        </g>
+
+        <g id="s3-mid-world">
+          <rect x="0" y="1280" width="1080" height="640" fill="#d4a373" stroke="#1E1916" stroke-width="6" />
+          <rect x="0" y="1280" width="1080" height="36" fill="#e6be94" stroke="#1E1916" stroke-width="6" />
+
+          <g transform="translate(290, 1290) scale(1.32)">
+            <g id="s3-tuk">
+              <ellipse cx="0" cy="4" rx="70" ry="15" fill="rgba(15,23,42,0.22)" />
+              <path d="M-50,-332 C-76,-280 -80,-185 -58,-150 C-30,-140 30,-140 58,-150 C80,-185 76,-280 50,-332 Z" fill="#855336" stroke="#1E1916" stroke-width="6" />
+              <path d="M-56,-260 Q-66,-205 -54,-162 M56,-260 Q66,-205 54,-162" stroke="#5C341E" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M-44,-245 Q-52,-200 -42,-168 M44,-245 Q52,-200 42,-168" stroke="#A47152" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <path d="M-40,-148 L-44,-22 L-6,-22 L-4,-104 L4,-104 L6,-22 L44,-22 L40,-148 Z" fill="#F5DFC6" stroke="#1E1916" stroke-width="6" />
+              <path d="M-48,-22 C-52,-4 -44,4 -24,4 L-6,4 C-2,4 -2,-10 -8,-22 Z" fill="#FFFFFF" stroke="#1E1916" stroke-width="6" />
+              <path d="M8,-22 C2,-10 2,4 6,4 L24,4 C44,4 52,-4 48,-22 Z" fill="#FFFFFF" stroke="#1E1916" stroke-width="6" />
+
+              <path d="M-28,-248 L28,-248 L44,-146 Q0,-138 -44,-146 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" stroke-linejoin="round" />
+
+              <g id="s3-arm-l">
+                <path d="M-36,-226 C-56,-190 -44,-162 -16,-148 L-8,-164 C-28,-174 -34,-192 -24,-210 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <circle cx="-12" cy="-156" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="5.5" />
+                <path d="M-24,-250 C-44,-254 -56,-242 -52,-220 L-22,-214 C-16,-230 -16,-244 -24,-250 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" />
+              </g>
+              <g id="s3-arm-r">
+                <path d="M36,-226 C74,-214 92,-192 86,-166 L70,-172 C74,-188 60,-200 28,-210 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <rect x="72" y="-204" width="24" height="44" rx="5" fill="#1e293b" stroke="#1E1916" stroke-width="4.5" />
+                <circle cx="76" cy="-168" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="5.5" />
+                <path d="M24,-250 C44,-254 56,-242 52,-220 L22,-214 C16,-230 16,-244 24,-250 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" />
+              </g>
+
+              <g id="s3-head">
+                <circle cx="-58" cy="-304" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <circle cx="58" cy="-304" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <path d="M-58,-322 C-62,-258 -30,-244 0,-244 C30,-244 62,-258 58,-322 C58,-382 -58,-382 -58,-322 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <ellipse cx="-22" cy="-314" rx="14" ry="18" fill="#FFFFFF" stroke="#1E1916" stroke-width="4.5" />
+                <ellipse cx="22" cy="-314" rx="14" ry="18" fill="#FFFFFF" stroke="#1E1916" stroke-width="4.5" />
+                <ellipse cx="-34" cy="-292" rx="10" ry="6" fill="#F472B6" opacity="0.55" />
+                <ellipse cx="34" cy="-292" rx="10" ry="6" fill="#F472B6" opacity="0.55" />
+                <ellipse cx="-18" cy="-314" rx="7.5" ry="9.5" fill="#1E1916" />
+                <ellipse cx="26" cy="-314" rx="7.5" ry="9.5" fill="#1E1916" />
+                <circle cx="-21" cy="-318" r="3" fill="#FFFFFF" />
+                <circle cx="23" cy="-318" r="3" fill="#FFFFFF" />
+                <path d="M-2,-298 L2,-294" stroke="#1E1916" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M-12,-276 Q0,-260 12,-276" stroke="#1E1916" stroke-width="5" stroke-linecap="round" fill="none" />
+                <path d="M-60,-318 C-66,-364 -42,-400 0,-402 C42,-400 66,-364 60,-318 C48,-346 28,-362 6,-358 C-16,-352 -40,-340 -60,-318 Z" fill="#855336" stroke="#1E1916" stroke-width="6" />
+                <path d="M-28,-382 Q0,-392 28,-378" stroke="#A47152" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <path d="M-44,-358 Q-18,-372 4,-364 M14,-372 Q36,-368 48,-348" stroke="#5C341E" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+          </g>
+
+          <g id="s3-stack" transform="translate(650, 1200)">
+            <rect id="s3-b1" x="-90" y="-20" width="150" height="100" rx="10" fill="#fef3c7" stroke="#1E1916" stroke-width="6" />
+            <rect id="s3-b2" x="75" y="-20" width="150" height="100" rx="10" fill="#fde68a" stroke="#1E1916" stroke-width="6" />
+            <rect id="s3-b3" x="-15" y="-120" width="150" height="100" rx="10" fill="#fed7aa" stroke="#1E1916" stroke-width="6" />
+            <rect id="s3-b4" x="0" y="-220" width="130" height="100" rx="10" fill="#fecaca" stroke="#1E1916" stroke-width="6" />
+          </g>
+
+          <g id="s3-candle" transform="translate(465, 1210)">
+            <rect x="-32" y="-15" width="64" height="80" rx="10" fill="#fffbeb" stroke="#1E1916" stroke-width="6" />
+            <path id="s3-flame" d="M0,-48 Q16,-25 0,-15 Q-16,-25 0,-48 Z" fill="#f59e0b" stroke="#1E1916" stroke-width="3.5" />
+          </g>
+
+          <g id="s3-phone-chat" transform="translate(615, 760)" opacity="0">
+            <rect x="-185" y="-220" width="370" height="440" rx="34" fill="#1e293b" stroke="#1E1916" stroke-width="6" />
+            <rect x="-165" y="-190" width="330" height="380" rx="22" fill="#f8fafc" stroke="#334155" stroke-width="3" />
+            <rect x="-165" y="-190" width="330" height="58" rx="18" fill="#1A2238" />
+            <text x="0" y="-152" text-anchor="middle" fill="#22D3EE" font-size="28" font-weight="700">แชทลูกค้า (99+)</text>
+            <g id="s3-msg-1">
+              <rect x="-142" y="-110" width="284" height="72" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" />
+              <text x="0" y="-65" text-anchor="middle" fill="#0f172a" font-size="28" font-weight="700">เปิดขายอีกเมื่อไหร่คะ?</text>
+            </g>
+            <g id="s3-msg-2">
+              <rect x="-142" y="-20" width="284" height="72" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4" />
+              <text x="0" y="25" text-anchor="middle" fill="#0f172a" font-size="28" font-weight="700">รอสั่งอยู่น้าา 🔥</text>
+            </g>
+            <g id="s3-msg-3">
+              <rect x="-142" y="70" width="284" height="72" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="4" />
+              <text x="0" y="115" text-anchor="middle" fill="#0f172a" font-size="28" font-weight="700">ของเข้าวันไหนคะ?</text>
+            </g>
+          </g>
+        </g>
+
+        <g id="s3-fg-props"></g>
+      </svg>
+    </div>
+
+    <div id="s3-views" class="views-card">
+      <div class="views-label">ยอดวิวคลิปเทียนกลิ่นใหม่</div>
+      <div id="s3-views-num" class="views-num">64.2K Views</div>
+    </div>
+
+    <div id="s3-promo" class="promo-pill">นัดเปิดขาย 20:00 น.</div>
+
+    <div id="s3-sub1" class="dlg-wrap">
+      <div class="dlg-pill">ช่วงแรก ทุกอย่างไปได้สวย! ลูกค้าจ่ายเงิน ออเดอร์ก็ขึ้นในระบบ</div>
+    </div>
+    <div id="s3-sub2" class="dlg-wrap">
+      <div class="dlg-pill">จนคลิปเทียนกลิ่นใหม่ถูกแชร์ต่อ คนเริ่มถามว่าจะเปิดขายอีกเมื่อไหร่</div>
+    </div>
+    <div id="s3-sub3" class="dlg-wrap">
+      <div class="dlg-pill">ตั๊กเลยเตรียมของเพิ่ม แล้วนัดเปิดขายตอน <span class="hl-cyan">สองทุ่ม!</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cam", { scale: 1.09, y: 20 }, { scale: 1.0, y: -25, duration: 13.8, ease: "none" }, 0);
+    tl.fromTo("#s3-bg-far", { x: 0 }, { x: -20, duration: 13.8, ease: "none" }, 0);
+
+    tl.fromTo("#s3-arm-r", { rotation: 6 }, { rotation: -12, transformOrigin: "20% 25%", duration: 0.6, ease: "power2.out" }, 1.2);
+    tl.fromTo("#s3-arm-r", { rotation: -12 }, { rotation: -4, transformOrigin: "20% 25%", duration: 0.6, ease: "power2.inOut", immediateRender: false }, 4.8);
+    tl.fromTo("#s3-head", { rotation: 0 }, { rotation: 5, transformOrigin: "50% 92%", duration: 0.45 }, 4.2);
+    tl.fromTo("#s3-head", { rotation: 5 }, { rotation: -3, transformOrigin: "50% 92%", duration: 0.5, immediateRender: false }, 8.5);
+    tl.fromTo("#s3-flame", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 1.25, duration: 0.4, ease: "power1.inOut" }, 3.0);
+
+    tl.fromTo("#s3-b1", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 1.0);
+    tl.fromTo("#s3-b2", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 2.2);
+    tl.fromTo("#s3-b3", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 4.0);
+    tl.fromTo("#s3-b4", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 6.2);
+
+    tl.fromTo("#s3-phone-chat", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 5.4);
+    tl.fromTo("#s3-msg-1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 5.65);
+    tl.fromTo("#s3-msg-2", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 6.3);
+    tl.fromTo("#s3-msg-3", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 6.95);
+
+    tl.fromTo("#s3-views", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 4.2);
+    tl.fromTo("#s3-promo", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 9.6);
+
+    tl.fromTo("#s3-sub1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22 }, 0.2);
+    tl.fromTo("#s3-sub1", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 4.3);
+    tl.fromTo("#s3-sub2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, immediateRender: false }, 4.45);
+    tl.fromTo("#s3-sub2", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 8.9);
+    tl.fromTo("#s3-sub3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, immediateRender: false }, 9.05);
+
+    window.__timelines["s3-viral"] = tl;
+    tl.seek(0);
+  </script>
+</template>

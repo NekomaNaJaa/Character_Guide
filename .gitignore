@@ -1,0 +1,11 @@
+# Local secrets written by `elevenlabs onboard`
+/.env
+
+# Rendered video files (excluded)
+*.mp4
+*.mov
+*.webm
+
+# Dependencies and HyperFrames render cache
+node_modules/
+.hyperframes/

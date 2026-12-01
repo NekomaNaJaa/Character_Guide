@@ -1,0 +1,187 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #fef8f0;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 55%;
+    }
+    .badge-time {
+      position: absolute;
+      left: 110px;
+      top: 300px;
+      background: #1A2238;
+      color: #22D3EE;
+      border: 5px solid #1E1916;
+      border-radius: 20px;
+      padding: 14px 28px;
+      font-size: 32px;
+      font-weight: 700;
+      z-index: 25;
+    }
+    .dlg-wrap {
+      position: absolute;
+      left: 110px;
+      width: 680px;
+      top: 1120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      z-index: 30;
+    }
+    .spk-tag {
+      background: #22D3EE;
+      color: #1E1916;
+      border: 4px solid #1E1916;
+      border-radius: 14px;
+      padding: 4px 20px;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: -10px;
+      z-index: 2;
+    }
+    .dlg-pill {
+      width: 100%;
+      background: #1A2238;
+      border: 4px solid #1E1916;
+      border-radius: 24px;
+      padding: 18px 26px;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+    .hl-cyan { color: #22D3EE; }
+  </style>
+  <div id="root" data-composition-id="s2-first-order" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
+        <g id="s2-bg-far">
+          <rect x="-120" y="-120" width="1320" height="2160" fill="#fef5e7" />
+          <rect x="110" y="420" width="260" height="22" rx="8" fill="#d4a373" stroke="#1E1916" stroke-width="5.5" />
+          <rect x="145" y="356" width="52" height="64" rx="8" fill="#F4977E" stroke="#1E1916" stroke-width="5.5" />
+          <rect x="220" y="366" width="46" height="54" rx="8" fill="#fde68a" stroke="#1E1916" stroke-width="5.5" />
+        </g>
+
+        <g id="s2-mid-world">
+          <rect x="0" y="1280" width="1080" height="640" fill="#d4a373" stroke="#1E1916" stroke-width="6" />
+          <rect x="0" y="1280" width="1080" height="36" fill="#e6be94" stroke="#1E1916" stroke-width="6" />
+
+          <g transform="translate(300, 1290) scale(1.32)">
+            <g id="s2-tuk">
+              <ellipse cx="0" cy="4" rx="70" ry="15" fill="rgba(15,23,42,0.22)" />
+              <path d="M-50,-332 C-76,-280 -80,-185 -58,-150 C-30,-140 30,-140 58,-150 C80,-185 76,-280 50,-332 Z" fill="#855336" stroke="#1E1916" stroke-width="6" />
+              <path d="M-56,-260 Q-66,-205 -54,-162 M56,-260 Q66,-205 54,-162" stroke="#5C341E" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M-44,-245 Q-52,-200 -42,-168 M44,-245 Q52,-200 42,-168" stroke="#A47152" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <path d="M-40,-148 L-44,-22 L-6,-22 L-4,-104 L4,-104 L6,-22 L44,-22 L40,-148 Z" fill="#F5DFC6" stroke="#1E1916" stroke-width="6" />
+              <path d="M-48,-22 C-52,-4 -44,4 -24,4 L-6,4 C-2,4 -2,-10 -8,-22 Z" fill="#FFFFFF" stroke="#1E1916" stroke-width="6" />
+              <path d="M8,-22 C2,-10 2,4 6,4 L24,4 C44,4 52,-4 48,-22 Z" fill="#FFFFFF" stroke="#1E1916" stroke-width="6" />
+
+              <path d="M-28,-248 L28,-248 L44,-146 Q0,-138 -44,-146 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" stroke-linejoin="round" />
+              <path d="M-32,-220 L32,-220 L38,-110 L-38,-110 Z" fill="#fffbeb" stroke="#1E1916" stroke-width="5" />
+
+              <g id="s2-arm-l">
+                <path d="M-36,-226 C-56,-190 -44,-162 -16,-148 L-8,-164 C-28,-174 -34,-192 -24,-210 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <circle cx="-12" cy="-156" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="5.5" />
+                <path d="M-24,-250 C-44,-254 -56,-242 -52,-220 L-22,-214 C-16,-230 -16,-244 -24,-250 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" />
+              </g>
+              <g id="s2-arm-r">
+                <path d="M36,-226 C68,-206 76,-176 60,-154 L46,-164 C58,-180 50,-196 26,-210 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <path d="M54,-172 L90,-176 L94,-138 L58,-138 Z" fill="#94a3b8" stroke="#1E1916" stroke-width="5" />
+                <path d="M90,-168 L104,-172 L92,-160 Z" fill="#fef08a" stroke="#1E1916" stroke-width="3.5" />
+                <circle cx="53" cy="-158" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="5.5" />
+                <path d="M24,-250 C44,-254 56,-242 52,-220 L22,-214 C16,-230 16,-244 24,-250 Z" fill="#F4977E" stroke="#1E1916" stroke-width="6" />
+              </g>
+
+              <g id="s2-head">
+                <circle cx="-58" cy="-304" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <circle cx="58" cy="-304" r="13" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <path d="M-58,-322 C-62,-258 -30,-244 0,-244 C30,-244 62,-258 58,-322 C58,-382 -58,-382 -58,-322 Z" fill="#FCD5B5" stroke="#1E1916" stroke-width="6" />
+                <ellipse cx="-22" cy="-314" rx="14" ry="18" fill="#FFFFFF" stroke="#1E1916" stroke-width="4.5" />
+                <ellipse cx="22" cy="-314" rx="14" ry="18" fill="#FFFFFF" stroke="#1E1916" stroke-width="4.5" />
+                <ellipse cx="-34" cy="-292" rx="10" ry="6" fill="#F472B6" opacity="0.55" />
+                <ellipse cx="34" cy="-292" rx="10" ry="6" fill="#F472B6" opacity="0.55" />
+                <ellipse cx="-18" cy="-314" rx="7.5" ry="9.5" fill="#1E1916" />
+                <ellipse cx="26" cy="-314" rx="7.5" ry="9.5" fill="#1E1916" />
+                <circle cx="-21" cy="-318" r="3" fill="#FFFFFF" />
+                <circle cx="23" cy="-318" r="3" fill="#FFFFFF" />
+                <path d="M-2,-298 L2,-294" stroke="#1E1916" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M-12,-276 Q0,-260 12,-276" stroke="#1E1916" stroke-width="5" stroke-linecap="round" fill="none" />
+                <path d="M-60,-318 C-66,-364 -42,-400 0,-402 C42,-400 66,-364 60,-318 C48,-346 28,-362 6,-358 C-16,-352 -40,-340 -60,-318 Z" fill="#855336" stroke="#1E1916" stroke-width="6" />
+                <path d="M-28,-382 Q0,-392 28,-378" stroke="#A47152" stroke-width="4.5" stroke-linecap="round" fill="none" />
+                <path d="M-44,-358 Q-18,-372 4,-364 M14,-372 Q36,-368 48,-348" stroke="#5C341E" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+          </g>
+
+          <g id="s2-phone-zoom" transform="translate(615, 730)">
+            <rect x="-175" y="-210" width="350" height="420" rx="34" fill="#1e293b" stroke="#1E1916" stroke-width="6" />
+            <rect x="-155" y="-182" width="310" height="364" rx="22" fill="#f8fafc" stroke="#334155" stroke-width="3" />
+            <rect x="-155" y="-182" width="310" height="58" rx="18" fill="#1A2238" />
+            <text x="0" y="-143" text-anchor="middle" fill="#22D3EE" font-size="28" font-weight="700">แจ้งเตือนออเดอร์</text>
+            <rect x="-132" y="-96" width="264" height="124" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" />
+            <text x="0" y="-50" text-anchor="middle" fill="#0f172a" font-size="28" font-weight="700">สวัสดีค่ะ สั่งเทียนหอม</text>
+            <text x="0" y="-10" text-anchor="middle" fill="#0284c7" font-size="28" font-weight="700">1 ชิ้น โอนแล้วค่ะ ♥</text>
+            <rect x="-105" y="54" width="210" height="62" rx="16" fill="#10b981" stroke="#1E1916" stroke-width="4" />
+            <text x="0" y="94" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">ออเดอร์ #001 ✓</text>
+          </g>
+
+          <g id="s2-card-pack" transform="translate(660, 1210)">
+            <rect x="-90" y="-40" width="180" height="110" rx="12" fill="#fef3c7" stroke="#1E1916" stroke-width="6" />
+            <g id="s2-thank-card">
+              <rect x="-75" y="-110" width="150" height="72" rx="8" fill="#ffffff" stroke="#1E1916" stroke-width="4.5" />
+              <text x="0" y="-64" text-anchor="middle" fill="#F4977E" font-size="28" font-weight="700">Thank You ♥</text>
+            </g>
+          </g>
+        </g>
+
+        <g id="s2-fg-props"></g>
+      </svg>
+    </div>
+
+    <div id="s2-badge" class="badge-time">2 สัปดาห์ก่อน</div>
+
+    <div id="s2-sub1" class="dlg-wrap">
+      <div class="dlg-pill">สองสัปดาห์ก่อน <span class="hl-cyan">ตั๊กเปิดรับออเดอร์เทียนหอม</span> เป็นครั้งแรก!</div>
+    </div>
+    <div id="s2-sub2" class="dlg-wrap">
+      <div class="dlg-pill">พอเห็นแจ้งเตือนว่ามีคนสั่ง เธอก็รีบหยิบกล่องมาแพ็ก</div>
+    </div>
+    <div id="s2-sub3" class="dlg-wrap">
+      <div class="dlg-pill">แล้วเขียนการ์ดขอบคุณใส่ไปด้วย</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.08, duration: 9.0, ease: "none" }, 0);
+    tl.fromTo("#s2-bg-far", { x: 0 }, { x: -24, duration: 9.0, ease: "none" }, 0);
+
+    tl.fromTo("#s2-arm-r", { rotation: 0 }, { rotation: 14, transformOrigin: "20% 15%", duration: 0.7, ease: "power2.inOut" }, 0.4);
+    tl.fromTo("#s2-arm-r", { rotation: 14 }, { rotation: -8, transformOrigin: "20% 15%", duration: 0.6, ease: "power2.out", immediateRender: false }, 2.2);
+    tl.fromTo("#s2-head", { rotation: 0 }, { rotation: 5, transformOrigin: "50% 92%", duration: 0.35, ease: "back.out(1.4)" }, 2.3);
+    tl.fromTo("#s2-head", { rotation: 5 }, { rotation: -3, transformOrigin: "50% 92%", duration: 0.45, immediateRender: false }, 5.0);
+
+    tl.fromTo("#s2-badge", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s2-phone-zoom", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.2);
+    tl.fromTo("#s2-thank-card", { y: -45, opacity: 0 }, { y: 20, opacity: 1, duration: 0.55, ease: "power3.out" }, 5.6);
+
+    tl.fromTo("#s2-sub1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22 }, 0.2);
+    tl.fromTo("#s2-sub1", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 3.4);
+    tl.fromTo("#s2-sub2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, immediateRender: false }, 3.55);
+    tl.fromTo("#s2-sub2", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 6.3);
+    tl.fromTo("#s2-sub3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, immediateRender: false }, 6.45);
+
+    window.__timelines["s2-first-order"] = tl;
+    tl.seek(0);
+  </script>
+</template>
