@@ -1,0 +1,634 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 1,
+    "infoCount": 7,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 8.036,
+        "selector": "#art-bag > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 726.76,
+          "top": 1156.77,
+          "right": 770.16,
+          "bottom": 1201.38,
+          "width": 43.4,
+          "height": 44.61
+        },
+        "containerSelector": "#c3",
+        "text": "26",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1.html",
+        "bbox": {
+          "x": 726.76,
+          "y": 1156.77,
+          "width": 43.4,
+          "height": 44.61
+        },
+        "firstSeen": 8.036,
+        "lastSeen": 8.802,
+        "occurrences": 3,
+        "heldMs": 766,
+        "times": [
+          8.036,
+          8.419,
+          8.802
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 19.028,
+        "selector": "#s2-empty-bag > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 589.72,
+          "top": 1131.31,
+          "right": 612.26,
+          "bottom": 1167.06,
+          "width": 22.54,
+          "height": 35.75
+        },
+        "containerSelector": "#c5 > span:nth-of-type(1)",
+        "text": "!?",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2.html",
+        "bbox": {
+          "x": 589.72,
+          "y": 1131.31,
+          "width": 22.54,
+          "height": 35.75
+        },
+        "firstSeen": 12.246,
+        "lastSeen": 26.022,
+        "occurrences": 33,
+        "heldMs": 6888,
+        "times": [
+          12.246,
+          12.628,
+          13.011,
+          13.394,
+          13.777,
+          14.159,
+          14.542,
+          14.925,
+          15.307,
+          15.69,
+          16.073,
+          16.455,
+          16.838,
+          17.221,
+          17.603,
+          17.986,
+          18.369,
+          18.751,
+          19.028,
+          19.134,
+          20.282,
+          21.813,
+          22.196,
+          22.578,
+          22.961,
+          23.344,
+          23.726,
+          24.109,
+          24.492,
+          24.874,
+          25.257,
+          25.64,
+          26.022
+        ]
+      },
+      {
+        "selector": "#art-bag > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1.html",
+        "bbox": {
+          "x": 993.17,
+          "y": 1158.13,
+          "width": 43.62,
+          "height": 44.83
+        },
+        "time": 11.417,
+        "rect": {
+          "left": 993.17,
+          "top": 1158.13,
+          "right": 1036.79,
+          "bottom": 1202.96,
+          "width": 43.62,
+          "height": 44.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "26",
+        "message": "<text> \"26\" is outside the safe area: Instagram Reels (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.417,
+        "lastSeen": 11.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.417
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 3.806,
+        "selector": "#s1-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -17.98,
+          "top": -29.3,
+          "right": 1097.98,
+          "bottom": 1954.63,
+          "width": 1115.96,
+          "height": 1983.94
+        },
+        "containerSelector": "#scene-1 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 17.98,
+          "right": 17.98,
+          "top": 29.3,
+          "bottom": 34.63
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1.html",
+        "bbox": {
+          "x": -17.98,
+          "y": -29.3,
+          "width": 1115.96,
+          "height": 1983.94
+        },
+        "firstSeen": 3.806,
+        "lastSeen": 11.417,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.806,
+          11.417
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 19.028,
+        "selector": "#s2-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -27.81,
+          "top": -45.32,
+          "right": 1107.81,
+          "bottom": 1973.56,
+          "width": 1135.62,
+          "height": 2018.88
+        },
+        "containerSelector": "#scene-2 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 27.81,
+          "right": 27.81,
+          "top": 45.32,
+          "bottom": 53.56
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2.html",
+        "bbox": {
+          "x": -27.81,
+          "y": -45.32,
+          "width": 1135.62,
+          "height": 2018.88
+        },
+        "firstSeen": 19.028,
+        "lastSeen": 19.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.028
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 26.639,
+        "selector": "#s3-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 77.6,
+          "top": 0,
+          "right": 1157.6,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#scene-3 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 77.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3.html",
+        "bbox": {
+          "x": 77.6,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 26.639,
+        "lastSeen": 34.25,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.639,
+          34.25
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 41.861,
+        "selector": "#s4-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -1.24,
+          "top": -2.02,
+          "right": 1081.24,
+          "bottom": 1922.39,
+          "width": 1082.48,
+          "height": 1924.42
+        },
+        "containerSelector": "#scene-4 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 2.02,
+          "bottom": 2.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4.html",
+        "bbox": {
+          "x": -1.24,
+          "y": -2.02,
+          "width": 1082.48,
+          "height": 1924.42
+        },
+        "firstSeen": 41.861,
+        "lastSeen": 49.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          41.861,
+          49.472
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 49.472,
+        "selector": "#s4-stage > svg:nth-of-type(1) > g:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -360.25,
+          "top": 717.93,
+          "right": -99.25,
+          "bottom": 1406.2,
+          "width": 261,
+          "height": 688.27
+        },
+        "containerSelector": "#s4-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -28.3,
+          "top": -46.11,
+          "right": 1108.3,
+          "bottom": 1974.5,
+          "width": 1136.59,
+          "height": 2020.61
+        },
+        "overflow": {
+          "left": 331.95
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4.html",
+        "bbox": {
+          "x": -360.25,
+          "y": 717.93,
+          "width": 261,
+          "height": 688.27
+        },
+        "firstSeen": 49.472,
+        "lastSeen": 49.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          49.472
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 57.083,
+        "selector": "#s5-stage",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -17.98,
+          "top": -29.3,
+          "right": 1097.98,
+          "bottom": 1954.63,
+          "width": 1115.96,
+          "height": 1983.94
+        },
+        "containerSelector": "#scene-5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 17.98,
+          "right": 17.98,
+          "top": 29.3,
+          "bottom": 34.63
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5.html",
+        "bbox": {
+          "x": -17.98,
+          "y": -29.3,
+          "width": 1115.96,
+          "height": 1983.94
+        },
+        "firstSeen": 57.083,
+        "lastSeen": 64.694,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          57.083,
+          64.694
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 57.083,
+        "selector": "#s5-stage > svg:nth-of-type(1) > g:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 771.46,
+          "top": 541.69,
+          "right": 1103.15,
+          "bottom": 1272.65,
+          "width": 331.69,
+          "height": 730.96
+        },
+        "containerSelector": "#s5-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -17.98,
+          "top": -29.3,
+          "right": 1097.98,
+          "bottom": 1954.63,
+          "width": 1115.96,
+          "height": 1983.94
+        },
+        "overflow": {
+          "right": 5.17
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5.html",
+        "bbox": {
+          "x": 771.46,
+          "y": 541.69,
+          "width": 331.69,
+          "height": 730.96
+        },
+        "firstSeen": 57.083,
+        "lastSeen": 64.694,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          57.083,
+          64.694
+        ]
+      }
+    ],
+    "duration": 68.5,
+    "samples": [
+      3.806,
+      11.417,
+      19.028,
+      26.639,
+      34.25,
+      41.861,
+      49.472,
+      57.083,
+      64.694
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.41:1; WCAG AA requires 3:1.",
+        "text": "Odoo ตอนที่ 1: เช้าวันเสาร์ที่ผ้าหาย",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(226,217,193)",
+        "ratio": 1.41,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(123,123,123)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div > div",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1.html",
+        "bbox": {
+          "x": 106.01400756835938,
+          "y": 291.01898193359375,
+          "width": 785.3079833984375,
+          "height": 56.831512451171875
+        },
+        "time": 3.806,
+        "times": [
+          3.806
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.77:1; WCAG AA requires 3:1.",
+        "text": "เช้าวันเสาร์อันสดใส คุณทำอะไรกันครับ? ส่วนผม อาร์ท",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(63,170,174)",
+        "ratio": 2.77,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(78,78,78)",
+        "large": true,
+        "selector": "#c1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 120,
+          "y": 1120,
+          "width": 760,
+          "height": 114.375
+        },
+        "time": 3.806,
+        "times": [
+          3.806
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      3.806,
+      19.028,
+      34.25,
+      49.472,
+      64.694
+    ],
+    "checked": 15,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"26 ตัว\" renders at 26 px for 8.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "26 ตัว",
+        "selector": "#s3-phone > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3.html",
+        "bbox": {
+          "x": 395.13,
+          "y": 1013,
+          "width": 67.31,
+          "height": 31
+        },
+        "time": 26.75,
+        "times": [
+          26.75
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 8.25,
+        "elements": [
+          {
+            "selector": "#s3-phone > text:nth-of-type(1)",
+            "text": "26 ตัว",
+            "fontPx": 26,
+            "time": 26.75,
+            "seconds": 8.25
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 548
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
