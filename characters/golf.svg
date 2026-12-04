@@ -1,0 +1,73 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GOLF (กอล์ฟ) - Standard Character Rig (Scale 1.0) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Blue Tee: #2563eb | Pants: #1e293b -->
+  <g id="golf-character" transform="translate(200, 340)">
+    <ellipse id="golf-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="golf-leg-l">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="golf-leg-r">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="golf-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Blue Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="golf-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" />
+        <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#1d4ed8" opacity="0.55" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="golf-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Styled Short-Medium Black Hair -->
+        <path d="M-100,-18 C-108,-88 -58,-122 0,-122 C58,-122 108,-88 100,-18 C88,-32 76,-34 64,-30 C44,-44 20,-48 -6,-34 C-32,-46 -58,-44 -76,-28 C-86,-34 -94,-28 -100,-18 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-46,-88 Q0,-106 46,-86 Q0,-90 -46,-88 Z" fill="#475569" opacity="0.72" />
+        <!-- Eyes -->
+        <g id="golf-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="golf-mouth" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="golf-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

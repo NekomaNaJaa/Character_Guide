@@ -1,0 +1,137 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelaUI";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "LeelaUI";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "LeelaUI", "LeelawadeeLocal", sans-serif;
+    }
+    .cap-group {
+      position: absolute;
+      left: 100px;
+      top: 1540px;
+      width: 880px;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+      opacity: 0;
+      visibility: hidden;
+      text-shadow:
+        -4px -4px 0 #0f172a,
+         4px -4px 0 #0f172a,
+        -4px  4px 0 #0f172a,
+         4px  4px 0 #0f172a,
+         0px -4px 0 #0f172a,
+         0px  4px 0 #0f172a,
+        -4px  0px 0 #0f172a,
+         4px  0px 0 #0f172a,
+         0px  6px 14px rgba(0, 0, 0, 0.85);
+    }
+    .cap-group .hl {
+      color: #f6c343;
+    }
+    .cap-group .cyan {
+      color: #22d3ee;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="66.8" data-width="1080" data-height="1920">
+    <!-- Scene 0 -->
+    <div id="c0a" class="cap-group">สวัสดีครับ <span class="hl">ผมอาร์ทครับ!</span></div>
+    <div id="c0b" class="cap-group">ตอนที่แล้วออกไปซักผ้าตอนดึก แล้วเจอผีหลอก</div>
+    <div id="c0c" class="cap-group">จนไม่กล้าซักผ้าหลายวัน ผ้าเหม็นเต็มห้อง...</div>
+    <div id="c0d" class="cap-group">แล้วอยู่ๆ ก็มีคนมาเคาะประตู!</div>
+
+    <!-- Scene 1 -->
+    <div id="c1" class="cap-group">ผะ... ผีป่ะเนี่ย?!</div>
+    <div id="c2" class="cap-group">ไม่ใช่ผี ตั๊กเอง</div>
+    <div id="c3" class="cap-group">ได้กลิ่นแรงมาก เลยแวะมาดู</div>
+
+    <!-- Scene 2 -->
+    <div id="c4" class="cap-group">ตั๊กเป็น COO ของ <span class="cyan">CX ซักไว</span></div>
+    <div id="c5" class="cap-group">บริการรับส่งซักผ้าผ่าน LINE OA</div>
+    <div id="c6" class="cap-group">คือผมทำงานทั้งวัน ไม่ว่างซักตอนกลางวัน</div>
+    <div id="c7" class="cap-group">พอไปซักตอนดึกก็<span class="hl">เจอผีหลอก!</span></div>
+
+    <!-- Scene 3 -->
+    <div id="c8" class="cap-group">ใช้ CX ซักไว สิ ไม่ต้องโหลดแอป</div>
+    <div id="c9" class="cap-group">แค่ทัก <span class="cyan">LINE OA</span></div>
+    <div id="c10" class="cap-group">มีไรเดอร์มารับผ้าถึงหน้าห้อง</div>
+    <div id="c11" class="cap-group">ซัก อบ พับ เสร็จก็ส่งคืนให้เลย</div>
+    <div id="c12" class="cap-group">อ้าว แค่แอดไลน์อย่างเดียวเลยเหรอ?</div>
+    <div id="c13" class="cap-group">ใช่ แค่นั้นเลย</div>
+
+    <!-- Scene 4 -->
+    <div id="c14" class="cap-group">สบายเลย คืนนี้นอนดูซีรีส์ยาวๆ</div>
+    <div id="c15" class="cap-group">ไม่ต้องหอบผ้าไปซักตอนดึกแล้ว</div>
+
+    <!-- Scene 5 -->
+    <div id="c16" class="cap-group">ตั้งแต่มี <span class="cyan">CX ซักไว</span></div>
+    <div id="c17" class="cap-group">ไม่มีใครออกมาซักผ้าดึกเลย ตกงานแล้วเนี่ย...</div>
+    <div id="c18" class="cap-group">ไม่อยากเสี่ยงเจอผีตอนดึก</div>
+    <div id="c19" class="cap-group">ทัก LINE OA ของ <span class="cyan">CX ซักไว</span> ได้เลยนะ</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function cue(id, start, end) {
+      tl.set(id, { autoAlpha: 1 }, start);
+      tl.set(id, { autoAlpha: 0 }, end);
+    }
+
+    // Scene 0
+    cue("#c0a", 0.30, 2.50);
+    cue("#c0b", 2.50, 5.50);
+    cue("#c0c", 5.50, 8.20);
+    cue("#c0d", 8.20, 10.55);
+
+    // Scene 1
+    cue("#c1", 15.90, 17.25);
+    cue("#c2", 17.30, 19.00);
+    cue("#c3", 19.00, 21.70);
+
+    // Scene 2
+    cue("#c4", 22.30, 24.80);
+    cue("#c5", 24.80, 27.60);
+    cue("#c6", 27.80, 30.20);
+    cue("#c7", 30.20, 32.70);
+
+    // Scene 3
+    cue("#c8", 33.30, 35.80);
+    cue("#c9", 35.80, 38.00);
+    cue("#c10", 38.00, 40.60);
+    cue("#c11", 40.60, 43.15);
+    cue("#c12", 43.35, 45.20);
+    cue("#c13", 45.40, 46.90);
+
+    // Scene 4
+    cue("#c14", 47.80, 50.00);
+    cue("#c15", 50.00, 52.00);
+
+    // Scene 5
+    cue("#c16", 55.00, 57.80);
+    cue("#c17", 57.80, 61.25);
+    cue("#c18", 61.60, 63.60);
+    cue("#c19", 63.60, 66.00);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

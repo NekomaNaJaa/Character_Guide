@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #captions-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "Leelawadee", sans-serif;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 50%;
+      top: 1525px;
+      width: 960px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-badge {
+      padding: 4px 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    /* Smooth 8-way text-shadow outline instead of -webkit-text-stroke (prevents miter spikes on Thai) */
+    .cap-line {
+      color: #ffffff;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-shadow:
+        -3px -3px 0 #1b2230,
+         3px -3px 0 #1b2230,
+        -3px  3px 0 #1b2230,
+         3px  3px 0 #1b2230,
+         0px -3px 0 #1b2230,
+         0px  3px 0 #1b2230,
+        -3px  0px 0 #1b2230,
+         3px  0px 0 #1b2230,
+         0px  6px 14px rgba(0, 0, 0, 0.55);
+    }
+    .kw-cyan { color: #38bdf8; }
+    .kw-red { color: #f87171; }
+    .kw-green { color: #4ade80; }
+  </style>
+
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-stage">
+      <!-- George frantic (2.5s -> 7.62s) -->
+      <div id="cap-0" class="cap-group"><div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div><div class="cap-line">เห้ยๆ ทำไมลูกค้าสั่งของ</div></div>
+      <div id="cap-1" class="cap-group"><div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div><div class="cap-line">มาพร้อมกันเยอะๆ</div></div>
+      <div id="cap-2" class="cap-group"><div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div><div class="cap-line">แล้ว<span class="kw-red">ระบบมันค้าง</span></div></div>
+      <div id="cap-3" class="cap-group"><div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div><div class="cap-line"><span class="kw-red">ออเดอร์หายหมดแล้วเนี่ย</span></div></div>
+
+      <!-- Per bold rescue (9.9s -> 15.66s) -->
+      <div id="cap-4" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">หลบไป เดี๋ยวจัดการให้!</div></div>
+      <div id="cap-5" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">ไม่ใช่แค่หน้าเว็บใช้งานได้</div></div>
+      <div id="cap-6" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">แล้วจะดี</div></div>
+      <div id="cap-7" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line"><span class="kw-cyan">รากฐาน</span>ของมันต้องดีด้วย</div></div>
+
+      <!-- Narrator Results (18.1s -> 25.62s) -->
+      <div id="cap-8" class="cap-group"><div class="cap-line">ระบบกลับมา<span class="kw-green">เสถียร</span></div></div>
+      <div id="cap-9" class="cap-group"><div class="cap-line">ดูแลต่อได้ง่าย</div></div>
+      <div id="cap-10" class="cap-group"><div class="cap-line">รองรับลูกค้าได้อีกสิบเท่า</div></div>
+      <div id="cap-11" class="cap-group"><div class="cap-line">โดยธุรกิจ<span class="kw-green">ไม่ต้องหยุดเดิน</span></div></div>
+
+      <!-- Per Strategy & Method (26.3s -> 32.94s) -->
+      <div id="cap-12" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">เราแยกทุกส่วนให้ชัด</div></div>
+      <div id="cap-13" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">ไล่เช็ค ออกแบบ เขียนใหม่</div></div>
+      <div id="cap-14" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">เทสต์จนชัวร์ ค่อยขึ้นระบบจริง</div></div>
+
+      <!-- Narrator Call + Goal (33.7s -> 38.74s) -->
+      <div id="cap-15" class="cap-group"><div class="cap-line">อย่าปล่อยให้วันที่ขายดีที่สุด</div></div>
+      <div id="cap-16" class="cap-group"><div class="cap-line">ต้องมานั่งล่กเพราะ<span class="kw-red">ระบบพัง</span></div></div>
+
+      <!-- Per CTA (39.5s -> 42.54s) -->
+      <div id="cap-17" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">อยากโตแบบระบบไม่พัง</div></div>
+      <div id="cap-18" class="cap-group"><div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div><div class="cap-line">ทักหา <span class="kw-cyan">Customix</span> ได้เลย</div></div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#cap-0",  2.50,  3.75],
+      ["#cap-1",  3.80,  4.95],
+      ["#cap-2",  5.00,  6.20],
+      ["#cap-3",  6.25,  7.65],
+      ["#cap-4",  9.90, 11.45],
+      ["#cap-5", 11.50, 13.05],
+      ["#cap-6", 13.10, 14.00],
+      ["#cap-7", 14.05, 15.70],
+      ["#cap-8", 18.10, 19.90],
+      ["#cap-9", 19.95, 21.60],
+      ["#cap-10",21.65, 23.60],
+      ["#cap-11",23.65, 25.65],
+      ["#cap-12",26.30, 28.20],
+      ["#cap-13",28.25, 30.60],
+      ["#cap-14",30.65, 32.95],
+      ["#cap-15",33.70, 36.10],
+      ["#cap-16",36.15, 38.75],
+      ["#cap-17",39.50, 41.00],
+      ["#cap-18",41.05, 42.60],
+    ];
+
+    for (const [sel, s, e] of cues) {
+      tl.set(sel, { visibility: "visible", opacity: 0, y: 10 }, s);
+      tl.to(sel, { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, s);
+      tl.to(sel, { opacity: 0, y: -6, duration: 0.10, ease: "power2.in" }, e - 0.10);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, e);
+    }
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

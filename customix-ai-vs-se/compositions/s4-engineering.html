@@ -1,0 +1,529 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fef7e8;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+    }
+    .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .wall-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fffaf0 0%, #fdefd8 64%, #f4e4c8 100%);
+    }
+    .wall-trim {
+      position: absolute;
+      left: 0;
+      top: 1210px;
+      width: 1080px;
+      height: 16px;
+      background: #e2cfa9;
+      border-top: 5px solid #1b2230;
+      border-bottom: 5px solid #1b2230;
+    }
+    .tiled-floor {
+      position: absolute;
+      left: -80px;
+      top: 1226px;
+      width: 1240px;
+      height: 750px;
+      background-color: #f6ebd5;
+      background-image:
+        linear-gradient(rgba(27, 34, 48, 0.12) 3px, transparent 3px),
+        linear-gradient(90deg, rgba(27, 34, 48, 0.12) 3px, transparent 3px);
+      background-size: 130px 130px;
+    }
+    .header-pill {
+      position: absolute;
+      left: 115px;
+      top: 238px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #0b1528;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .tv-mount {
+      position: absolute;
+      left: 115px;
+      top: 318px;
+      width: 650px;
+      height: 390px;
+      border-radius: 26px;
+      background: #0f172a;
+      border: 8px solid #1b2230;
+      padding: 16px;
+      box-shadow: 0 22px 0 rgba(27, 34, 48, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .tv-screen {
+      flex: 1;
+      border-radius: 14px;
+      background: #fff1f2;
+      border: 4px solid #334155;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .tv-topbar {
+      height: 50px;
+      background: #0f172a;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .tv-err-badge {
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .tv-err-body {
+      flex: 1;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .tv-err-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 3px solid #ef4444;
+      color: #b91c1c;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .wall-clock { position: absolute; left: 815px; top: 235px; width: 175px; height: 175px; }
+    .wall-shelf-wrap { position: absolute; left: 795px; top: 455px; width: 225px; height: 195px; }
+    .side-drawer-wrap { position: absolute; left: 24px; top: 1030px; width: 210px; height: 340px; }
+    .plant-stand-wrap { position: absolute; right: 20px; top: 1035px; width: 210px; height: 335px; }
+    #s4-george-wrap { position: absolute; left: 145px; top: 830px; width: 410px; height: 670px; }
+    #s4-per-wrap { position: absolute; left: 495px; top: 815px; width: 430px; height: 690px; opacity: 0; }
+
+    /* Underground Dark Navy Backend Chamber (Reference Style) */
+    #s4-underhouse {
+      position: absolute;
+      inset: 0;
+      background: #0b1528;
+      opacity: 0;
+    }
+    .uh-title {
+      position: absolute;
+      left: 0;
+      top: 285px;
+      width: 1080px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 42px;
+      font-weight: 700;
+    }
+    .uh-rack {
+      position: absolute;
+      left: 80px;
+      top: 365px;
+      width: 920px;
+      height: 440px;
+    }
+    #s4-step-hud {
+      position: absolute;
+      left: 95px;
+      top: 825px;
+      width: 890px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: #13223d;
+      border: 3px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hud-step-label { color: #f8fafc; font-size: 28px; font-weight: 700; }
+    .hud-step-tag {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    #s4-per-repair {
+      position: absolute;
+      left: 378px;
+      top: 830px;
+      width: 400px;
+      height: 560px;
+    }
+    .per-badge {
+      position: absolute;
+      left: 40.4%;
+      bottom: -22px;
+      transform: translateX(-50%);
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #0284c7;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-engineering" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div id="bg-far" class="layer">
+        <div class="wall-bg"></div>
+        <div class="wall-trim"></div>
+        <div class="tiled-floor"></div>
+      </div>
+
+      <div id="mid-world" class="layer">
+        <div id="s4-office-props">
+          <div class="header-pill">ทีม CUSTOMIX เข้าตรวจสอบ</div>
+
+          <div class="tv-mount">
+            <div class="tv-screen">
+              <div class="tv-topbar">
+                <span>MY-SHOP.AI</span>
+                <span class="tv-err-badge">500 SYSTEM ERROR</span>
+              </div>
+              <div class="tv-err-body">
+                <div class="tv-err-box"><span>หน้าสินค้า / ตะกร้า</span><span>ERR_LAYOUT</span></div>
+                <div class="tv-err-box"><span>ระบบชำระเงิน</span><span>DB_CONNECTION_FAIL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wall-clock">
+            <svg viewBox="0 0 180 180" width="175" height="175" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="94" cy="96" r="76" fill="#1b2230" opacity="0.14" />
+              <circle cx="90" cy="90" r="76" fill="#ffffff" stroke="#1b2230" stroke-width="8" />
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#e2cfa9" stroke-width="4" />
+              <line x1="90" y1="26" x2="90" y2="38" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+              <line x1="154" y1="90" x2="142" y2="90" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+              <line x1="90" y1="154" x2="90" y2="142" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+              <line x1="26" y1="90" x2="38" y2="90" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+              <g id="s4-clock-hour"><line x1="90" y1="90" x2="90" y2="54" stroke="#1b2230" stroke-width="7" stroke-linecap="round" /></g>
+              <g id="s4-clock-min"><line x1="90" y1="90" x2="124" y2="90" stroke="#1b2230" stroke-width="5" stroke-linecap="round" /></g>
+              <g id="s4-clock-sec"><line x1="90" y1="96" x2="90" y2="34" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" /></g>
+              <circle cx="90" cy="90" r="7" fill="#1b2230" />
+            </svg>
+          </div>
+
+          <div class="wall-shelf-wrap">
+            <svg viewBox="0 0 225 195" width="225" height="195" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="156" width="198" height="22" rx="8" fill="#d99b66" stroke="#1b2230" stroke-width="6" />
+              <rect x="34" y="178" width="16" height="14" fill="#b87a48" stroke="#1b2230" stroke-width="4" />
+              <rect x="176" y="178" width="16" height="14" fill="#b87a48" stroke="#1b2230" stroke-width="4" />
+              <rect x="28" y="88" width="26" height="68" rx="4" fill="#38bdf8" stroke="#1b2230" stroke-width="5" />
+              <rect x="56" y="98" width="24" height="58" rx="4" fill="#fbbf24" stroke="#1b2230" stroke-width="5" />
+              <g id="s4-vase-flowers">
+                <path d="M150,92 Q138,52 126,38" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+                <path d="M154,92 Q158,48 164,30" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+                <path d="M158,92 Q174,56 186,44" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+                <circle cx="126" cy="36" r="11" fill="#f472b6" stroke="#1b2230" stroke-width="4" />
+                <circle cx="164" cy="28" r="12" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+                <circle cx="186" cy="42" r="10" fill="#fb7185" stroke="#1b2230" stroke-width="4" />
+              </g>
+              <path d="M134,92 L174,92 L182,126 Q184,156 154,156 Q124,156 126,126 Z" fill="#fef3c7" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              <rect x="132" y="84" width="44" height="12" rx="5" fill="#fde68a" stroke="#1b2230" stroke-width="5" />
+            </svg>
+          </div>
+
+          <div class="side-drawer-wrap">
+            <svg viewBox="0 0 210 340" width="210" height="340" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="105" cy="322" rx="82" ry="14" fill="#1b2230" opacity="0.18" />
+              <rect x="34" y="280" width="20" height="40" rx="6" fill="#b87a48" stroke="#1b2230" stroke-width="6" />
+              <rect x="156" y="280" width="20" height="40" rx="6" fill="#b87a48" stroke="#1b2230" stroke-width="6" />
+              <rect x="24" y="150" width="162" height="134" rx="14" fill="#d99b66" stroke="#1b2230" stroke-width="6" />
+              <rect x="18" y="140" width="174" height="22" rx="8" fill="#e5b17e" stroke="#1b2230" stroke-width="6" />
+              <rect x="40" y="172" width="130" height="44" rx="8" fill="#f3cfa4" stroke="#1b2230" stroke-width="5" />
+              <circle cx="105" cy="194" r="6" fill="#1b2230" />
+              <rect x="40" y="226" width="130" height="44" rx="8" fill="#f3cfa4" stroke="#1b2230" stroke-width="5" />
+              <circle cx="105" cy="248" r="6" fill="#1b2230" />
+              <ellipse cx="105" cy="134" rx="34" ry="10" fill="#cbd5e1" stroke="#1b2230" stroke-width="5" />
+              <rect x="99" y="98" width="12" height="36" fill="#94a3b8" stroke="#1b2230" stroke-width="5" />
+              <g id="s4-fan-head">
+                <circle cx="105" cy="68" r="46" fill="#e0f2fe" fill-opacity="0.45" stroke="#1b2230" stroke-width="5" />
+                <g id="s4-fan-blades">
+                  <ellipse cx="105" cy="46" rx="10" ry="19" fill="#38bdf8" stroke="#1b2230" stroke-width="4" />
+                  <ellipse cx="105" cy="46" rx="10" ry="19" transform="rotate(120 105 68)" fill="#38bdf8" stroke="#1b2230" stroke-width="4" />
+                  <ellipse cx="105" cy="46" rx="10" ry="19" transform="rotate(240 105 68)" fill="#38bdf8" stroke="#1b2230" stroke-width="4" />
+                </g>
+                <circle cx="105" cy="68" r="10" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="plant-stand-wrap">
+            <svg viewBox="0 0 210 335" width="210" height="335" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="105" cy="318" rx="72" ry="14" fill="#1b2230" opacity="0.18" />
+              <rect x="52" y="236" width="16" height="80" rx="6" fill="#b87a48" stroke="#1b2230" stroke-width="6" />
+              <rect x="142" y="236" width="16" height="80" rx="6" fill="#b87a48" stroke="#1b2230" stroke-width="6" />
+              <rect x="38" y="218" width="134" height="24" rx="10" fill="#d99b66" stroke="#1b2230" stroke-width="6" />
+              <g id="s4-plant-leaves">
+                <path d="M105,134 Q78,82 52,66 Q84,54 105,108" fill="#22c55e" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M105,134 Q132,78 162,64 Q134,48 105,104" fill="#16a34a" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M105,134 Q104,54 108,28 Q128,62 110,122" fill="#4ade80" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M98,136 Q58,108 38,104 Q66,86 100,124" fill="#4ade80" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M112,136 Q152,108 172,104 Q146,86 110,124" fill="#22c55e" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              </g>
+              <polygon points="62,134 148,134 136,218 74,218" fill="#f97316" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+              <rect x="54" y="122" width="102" height="18" rx="7" fill="#fb923c" stroke="#1b2230" stroke-width="6" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="s4-george-wrap">
+          <svg viewBox="0 0 400 720" width="410" height="670" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(200, 340)">
+              <ellipse cx="0" cy="340" rx="88" ry="20" fill="#1b2230" opacity="0.22" />
+              <g transform="translate(0, -172)"><path d="M-98,-12 L-110,56 Q-90,48 -74,64 L-62,34 L62,34 L74,64 Q90,48 110,56 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+              <g transform="translate(-28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(-68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#cbd5e1" stroke-width="6" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#cbd5e1" opacity="0.48" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#fef08a" stroke-width="7" stroke-linecap="round" opacity="0.55" /></g>
+              <g transform="translate(0, -172)">
+                <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                <path d="M-104,-8 C-108,-98 -50,-122 -2,-122 L0,-68 L2,-122 C50,-122 108,-98 104,-8 C90,-26 84,18 76,30 C70,-12 46,-36 16,-44 L0,-56 L-16,-44 C-46,-36 -70,-12 -76,30 C-84,18 -90,-26 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-56,-80 Q-30,-98 -10,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                <path d="M10,-82 Q30,-98 56,-80" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" /><ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+                <circle cx="-38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" /><circle cx="38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+                <path d="M-11,2 Q0,-6 11,2" fill="none" stroke="#1b2230" stroke-width="6" />
+                <path id="s4-george-mouth-rest" d="M-16,48 Q0,40 16,48" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                <ellipse id="s4-george-mouth-talk" cx="0" cy="50" rx="15" ry="17" fill="#991b1b" stroke="#1b2230" stroke-width="6" opacity="0" />
+              </g>
+              <g transform="translate(68, -22)"><g id="s4-george-arm-r"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g></g>
+            </g>
+          </svg>
+        </div>
+
+        <div id="s4-per-wrap">
+          <svg viewBox="0 0 400 720" width="430" height="690" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(200, 340)">
+              <ellipse cx="0" cy="340" rx="88" ry="20" fill="#1b2230" opacity="0.22" />
+              <g transform="translate(0, -172)"><path d="M-98,-12 L-112,58 Q-92,50 -76,66 L-64,34 L64,34 L76,66 Q92,50 112,58 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+              <g transform="translate(-28, 152)"><path d="M-20,-12 L20,-12 L21,76 L32,162 L-34,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(28, 152)"><path d="M-20,-12 L20,-12 L21,76 L34,162 L-32,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(-68, -22)"><g id="s4-per-arm-l"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g></g>
+              <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#0f172a" opacity="0.52" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#fef08a" stroke-width="7" stroke-linecap="round" opacity="0.45" /><path d="M-56,6 L68,186" fill="none" stroke="#c084fc" stroke-width="14" stroke-linecap="round" /></g>
+              <g transform="translate(76, 134)">
+                <rect x="-36" y="-24" width="72" height="64" rx="16" fill="#f472b6" stroke="#1b2230" stroke-width="7" />
+                <polygon points="-24,-22 -14,-44 -2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="24,-22 14,-44 2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M-12,-24 L0,-48 L12,-24 Z" fill="#fde047" stroke="#1b2230" stroke-width="4" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(0, -172)">
+                <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                <path d="M-104,-8 C-108,-98 -50,-124 0,-124 C50,-124 108,-98 104,-8 C90,-26 84,20 76,34 C72,-10 56,-34 38,-46 C18,-22 4,-34 -12,-50 C-26,-26 -44,-32 -60,-46 C-76,-22 -82,18 -86,34 C-94,16 -94,-22 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-54,-78 Q-8,-104 44,-82 Q8,-84 -54,-78 Z" fill="#4b586e" opacity="0.85" />
+                <ellipse cx="-38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+                <ellipse cx="38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+                <path id="s4-per-mouth-rest" d="M-18,44 Q0,56 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                <ellipse id="s4-per-mouth-talk" cx="0" cy="48" rx="15" ry="17" fill="#991b1b" stroke="#1b2230" stroke-width="6" opacity="0" />
+              </g>
+              <g transform="translate(68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Phase 2: Dark Navy Backend Patch Panel + Per with Wrench (Reference Style) -->
+        <div id="s4-underhouse">
+          <div id="s4-uh-title" class="uh-title">ระบบหลังบ้าน</div>
+
+          <svg class="uh-rack" viewBox="0 0 920 440" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="900" height="420" rx="22" fill="#13223d" stroke="#334155" stroke-width="6" />
+
+            <!-- Broken Tangled Wires (fades out) -->
+            <g id="s4-broken-layer">
+              <path d="M40,80 C280,320 560,40 870,150" fill="none" stroke="#ef4444" stroke-width="7" />
+              <path d="M40,210 C320,40 580,380 870,90" fill="none" stroke="#fbbf24" stroke-width="7" />
+              <path d="M40,320 C390,90 480,390 870,290" fill="none" stroke="#22d3ee" stroke-width="7" />
+              <path d="M160,40 C240,380 680,70 760,390" fill="none" stroke="#a855f7" stroke-width="6" />
+              <g transform="translate(130, 80) rotate(-10)"><rect width="175" height="48" rx="6" fill="#fde047" stroke="#1b2230" stroke-width="4" /><text x="87" y="31" text-anchor="middle" fill="#1b2230" font-size="21" font-weight="700">COPY / PASTE</text></g>
+              <g transform="translate(460, 170) rotate(8)"><rect width="160" height="48" rx="6" fill="#fde047" stroke="#1b2230" stroke-width="4" /><text x="80" y="31" text-anchor="middle" fill="#1b2230" font-size="21" font-weight="700">QUICK FIX</text></g>
+              <g transform="translate(220, 290) rotate(6)"><rect width="120" height="46" rx="6" fill="#fde047" stroke="#1b2230" stroke-width="4" /><text x="60" y="30" text-anchor="middle" fill="#1b2230" font-size="21" font-weight="700">TEMP</text></g>
+            </g>
+
+            <!-- Clean Organized Patch Panel (Reference Style: Frontend, Backend, Database, APIs, Services, Monitoring) -->
+            <g id="s4-fixed-layer" opacity="0">
+              <g fill="#f8fafc" stroke="#334155" stroke-width="3">
+                <rect x="40" y="36" width="210" height="46" rx="8" />
+                <rect x="40" y="98" width="210" height="46" rx="8" />
+                <rect x="40" y="160" width="210" height="46" rx="8" />
+                <rect x="40" y="222" width="210" height="46" rx="8" />
+                <rect x="40" y="284" width="210" height="46" rx="8" />
+                <rect x="40" y="346" width="210" height="46" rx="8" />
+              </g>
+              <g fill="#1b2230" font-size="23" font-weight="700">
+                <text x="62" y="67">Frontend</text>
+                <text x="62" y="129">Backend</text>
+                <text x="62" y="191">Database</text>
+                <text x="62" y="253">APIs</text>
+                <text x="62" y="315">Services</text>
+                <text x="62" y="377">Monitoring</text>
+              </g>
+              <!-- Straight Organized Cables to Server Ports -->
+              <line x1="250" y1="59" x2="770" y2="59" stroke="#38bdf8" stroke-width="7" />
+              <line x1="250" y1="121" x2="770" y2="121" stroke="#34d399" stroke-width="7" />
+              <line x1="250" y1="183" x2="770" y2="183" stroke="#fbbf24" stroke-width="7" />
+              <line x1="250" y1="245" x2="770" y2="245" stroke="#a78bfa" stroke-width="7" />
+              <line x1="250" y1="307" x2="770" y2="307" stroke="#22d3ee" stroke-width="7" />
+              <line x1="250" y1="369" x2="770" y2="369" stroke="#10b981" stroke-width="7" />
+              <!-- Server Port Blocks -->
+              <rect x="770" y="36" width="110" height="356" rx="12" fill="#0b1528" stroke="#475569" stroke-width="4" />
+              <circle cx="805" cy="59" r="9" fill="#38bdf8" /><circle cx="845" cy="59" r="9" fill="#10b981" />
+              <circle cx="805" cy="121" r="9" fill="#34d399" /><circle cx="845" cy="121" r="9" fill="#10b981" />
+              <circle cx="805" cy="183" r="9" fill="#fbbf24" /><circle cx="845" cy="183" r="9" fill="#10b981" />
+              <circle cx="805" cy="245" r="9" fill="#a78bfa" /><circle cx="845" cy="245" r="9" fill="#10b981" />
+              <circle cx="805" cy="307" r="9" fill="#22d3ee" /><circle cx="845" cy="307" r="9" fill="#10b981" />
+              <circle cx="805" cy="369" r="9" fill="#10b981" /><circle cx="845" cy="369" r="9" fill="#10b981" />
+            </g>
+          </svg>
+
+          <div id="s4-step-hud">
+            <div id="s4-hud-text" class="hud-step-label">1. วิเคราะห์และตรวจสอบโค้ดเดิม</div>
+            <div id="s4-hud-badge" class="hud-step-tag">STEP 1/5</div>
+          </div>
+
+          <div id="s4-per-repair">
+            <svg viewBox="-20 0 520 720" width="400" height="580" style="overflow: visible" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(190, 340)">
+                <ellipse cx="0" cy="340" rx="92" ry="22" fill="#020617" opacity="0.55" />
+                <g transform="translate(0, -172)"><path d="M-98,-12 L-112,58 Q-92,50 -76,66 L-64,34 L64,34 L76,66 Q92,50 112,58 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+                <g transform="translate(-28, 152)"><path d="M-20,-12 L20,-12 L21,76 L32,162 L-34,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+                <g transform="translate(28, 152)"><path d="M-20,-12 L20,-12 L21,76 L34,162 L-32,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+                <g transform="translate(-68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+                <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#0f172a" opacity="0.55" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" opacity="0.7" /><path d="M-56,6 L68,186" fill="none" stroke="#c084fc" stroke-width="14" stroke-linecap="round" /></g>
+                <g transform="translate(76, 134)">
+                  <rect x="-36" y="-24" width="72" height="64" rx="16" fill="#f472b6" stroke="#1b2230" stroke-width="7" />
+                  <polygon points="-24,-22 -14,-44 -2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                  <polygon points="24,-22 14,-44 2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                  <path d="M-12,-24 L0,-48 L12,-24 Z" fill="#fde047" stroke="#1b2230" stroke-width="4" stroke-linejoin="round" />
+                </g>
+                <g transform="translate(0, -172)">
+                  <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                  <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                  <path d="M-104,-8 C-108,-98 -50,-124 0,-124 C50,-124 108,-98 104,-8 C90,-26 84,20 76,34 C72,-10 56,-34 38,-46 C18,-22 4,-34 -12,-50 C-26,-26 -44,-32 -60,-46 C-76,-22 -82,18 -86,34 C-94,16 -94,-22 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-54,-78 Q-8,-104 44,-82 Q8,-84 -54,-78 Z" fill="#4b586e" opacity="0.85" />
+                  <ellipse cx="-38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+                  <ellipse cx="38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+                  <path id="s4-per-mouth-rest" d="M-18,44 Q0,56 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                <ellipse id="s4-per-mouth-talk" cx="0" cy="48" rx="15" ry="17" fill="#991b1b" stroke="#1b2230" stroke-width="6" opacity="0" />
+                </g>
+                <g transform="translate(68, -22)">
+                  <g id="s4-repair-arm">
+                    <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+                    <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+                    <g id="s4-wrench" transform="translate(8, 108) rotate(112)">
+                      <rect x="-11" y="-112" width="22" height="122" rx="10" fill="#cbd5e1" stroke="#1b2230" stroke-width="7" />
+                      <path d="M-28,-168 L-12,-168 L-12,-136 L12,-136 L12,-168 L28,-168 C34,-144 30,-114 14,-108 L-14,-108 C-30,-114 -34,-144 -28,-168 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+                    </g>
+                    <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <div class="per-badge">PER · CUSTOMIX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function addTalk(restSel, talkSel, start, end) {
+      tl.set(restSel, { opacity: 0 }, start);
+      tl.set(talkSel, { opacity: 1, transformOrigin: "50% 50%" }, start);
+      for (let t = start; t < end - 0.14; t += 0.16) {
+        tl.to(talkSel, { scaleY: 1.0, scaleX: 1.0, duration: 0.08 }, t);
+        tl.to(talkSel, { scaleY: 0.25, scaleX: 1.15, duration: 0.08 }, t + 0.08);
+      }
+      tl.set(talkSel, { opacity: 0 }, end);
+      tl.set(restSel, { opacity: 1 }, end);
+    }
+
+    tl.fromTo("#cam", { scale: 1.0, x: 10 }, { scale: 1.05, x: -10, duration: 21.8, ease: "power1.inOut" }, 0);
+    addTalk("#s4-george-mouth-rest", "#s4-george-mouth-talk", 0.30, 3.18);
+    addTalk("#s4-per-mouth-rest", "#s4-per-mouth-talk", 3.50, 7.42);
+    tl.to("#s4-george-arm-r", { rotation: -75, svgOrigin: "0 0", duration: 0.35, ease: "power2.out" }, 0.3);
+    tl.fromTo("#s4-per-wrap", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 3.2);
+    tl.to("#s4-per-arm-l", { rotation: 65, svgOrigin: "0 0", duration: 0.4, ease: "power2.out" }, 3.8);
+
+    // Animated Office Props in Phase 1 (0s -> 8.0s)
+    tl.to("#s4-fan-blades", { rotation: 360 * 8, svgOrigin: "105 68", duration: 8.0, ease: "none" }, 0);
+    for (let t = 0; t < 7.8; t += 2.8) {
+      tl.to("#s4-fan-head", { rotation: 10, svgOrigin: "105 98", duration: 1.4, ease: "sine.inOut" }, t);
+      tl.to("#s4-fan-head", { rotation: -10, svgOrigin: "105 98", duration: 1.4, ease: "sine.inOut" }, t + 1.4);
+    }
+    for (let sec = 0; sec < 8; sec += 1) {
+      tl.to("#s4-clock-sec", { rotation: (sec + 1) * 6, svgOrigin: "90 90", duration: 0.12, ease: "back.out(2)" }, sec + 0.05);
+    }
+    tl.to("#s4-clock-min", { rotation: 14, svgOrigin: "90 90", duration: 8.0, ease: "none" }, 0);
+    for (let t = 0; t < 7.6; t += 2.4) {
+      tl.to("#s4-plant-leaves", { rotation: 4, svgOrigin: "105 134", duration: 1.2, ease: "sine.inOut" }, t);
+      tl.to("#s4-plant-leaves", { rotation: -3, svgOrigin: "105 134", duration: 1.2, ease: "sine.inOut" }, t + 1.2);
+      tl.to("#s4-vase-flowers", { rotation: 3.5, svgOrigin: "154 92", duration: 1.2, ease: "sine.inOut" }, t);
+      tl.to("#s4-vase-flowers", { rotation: -3.5, svgOrigin: "154 92", duration: 1.2, ease: "sine.inOut" }, t + 1.2);
+    }
+
+    // Phase 2: Underground Backend Chamber (8.0s = 46.6s master)
+    tl.to(["#s4-george-wrap", "#s4-per-wrap", "#s4-office-props"], { opacity: 0, duration: 0.3 }, 7.9);
+    tl.fromTo("#s4-underhouse", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.0);
+    tl.fromTo("#s4-per-repair", { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 8.1);
+
+    // Wrench repair swings across 5 steps
+    tl.to("#s4-repair-arm", { rotation: -75, svgOrigin: "0 0", duration: 0.3 }, 8.6);
+    tl.to("#s4-repair-arm", { rotation: -30, svgOrigin: "0 0", duration: 0.25 }, 9.2);
+
+    tl.set("#s4-hud-text", { textContent: "2. ออกแบบโครงสร้างระบบใหม่" }, 9.8);
+    tl.set("#s4-hud-badge", { textContent: "STEP 2/5" }, 9.8);
+    tl.to("#s4-repair-arm", { rotation: -85, svgOrigin: "0 0", duration: 0.28 }, 10.4);
+    tl.to("#s4-repair-arm", { rotation: -35, svgOrigin: "0 0", duration: 0.25 }, 10.8);
+
+    tl.set("#s4-hud-text", { textContent: "3. จัดระเบียบ Frontend / Backend / API / DB" }, 11.4);
+    tl.set("#s4-hud-badge", { textContent: "STEP 3/5" }, 11.4);
+    tl.to("#s4-broken-layer", { opacity: 0.3, duration: 0.5 }, 11.5);
+    tl.to("#s4-fixed-layer", { opacity: 0.6, duration: 0.5 }, 11.5);
+
+    tl.set("#s4-hud-text", { textContent: "4. Refactor และปรับปรุงโค้ด" }, 13.0);
+    tl.set("#s4-hud-badge", { textContent: "STEP 4/5" }, 13.0);
+    tl.to("#s4-broken-layer", { opacity: 0, duration: 0.5 }, 13.6);
+    tl.to("#s4-fixed-layer", { opacity: 1, duration: 0.5 }, 13.6);
+    tl.set("#s4-uh-title", { textContent: "ระบบหลังบ้านจัดระเบียบแล้ว" }, 13.8);
+
+    tl.set("#s4-hud-text", { textContent: "5. Testing และตรวจสอบความถูกต้อง" }, 14.6);
+    tl.set("#s4-hud-badge", { textContent: "100% DONE" }, 14.6);
+
+    window.__timelines["s4-engineering"] = tl;
+  </script>
+</template>

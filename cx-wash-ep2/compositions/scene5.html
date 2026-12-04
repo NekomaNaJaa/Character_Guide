@@ -1,0 +1,165 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0b111e;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .cta-card {
+      position: absolute;
+      left: 120px;
+      top: 230px;
+      width: 840px;
+      padding: 20px 34px 28px;
+      background: #172740;
+      border: 5px solid #38bdf8;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    .cta-logo {
+      display: block;
+      width: 440px;
+      height: auto;
+      margin: -24px auto -28px;
+    }
+    .cta-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+    .cta-line {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 12px 32px;
+      background: #047857;
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 38px;
+      font-weight: 700;
+      border: 4px solid #ffffff;
+    }
+    .cta-web {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-start="54.2" data-duration="12.6" data-width="1080" data-height="1920">
+    <div class="stage" id="s5-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090e1a" />
+            <stop offset="100%" stop-color="#172236" />
+          </linearGradient>
+          <radialGradient id="s5-lamp" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Empty Night Alley -->
+        <rect width="1080" height="1320" fill="url(#s5-sky)" />
+        <rect x="0" y="1320" width="1080" height="600" fill="#111827" />
+        <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#334155" stroke-width="6" />
+
+        <!-- Streetlamp -->
+        <g transform="translate(220, 440)">
+          <circle cx="90" cy="80" r="320" fill="url(#s5-lamp)" />
+          <rect x="-12" y="0" width="24" height="880" fill="#334155" stroke="#0f172a" stroke-width="6" />
+          <path d="M0,20 Q60,-30 110,15" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" />
+          <ellipse cx="105" cy="30" rx="34" ry="18" fill="#fef08a" stroke="#0f172a" stroke-width="5" />
+        </g>
+
+        <!-- Unemployed Ghost Holding Cardboard Sign -->
+        <g transform="translate(560, 1050) scale(0.92)">
+          <g id="s5-ghost">
+          <ellipse cx="0" cy="365" rx="95" ry="18" fill="#04060c" opacity="0.45" />
+          <g transform="translate(-76, -24)"><rect x="-18" y="-10" width="36" height="145" rx="16" fill="#f8fafc" stroke="#0f172a" stroke-width="7" /><circle cx="0" cy="140" r="17" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" /></g>
+          <g transform="translate(76, -24)"><rect x="-18" y="-10" width="36" height="145" rx="16" fill="#f8fafc" stroke="#0f172a" stroke-width="7" /><circle cx="0" cy="140" r="17" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" /></g>
+          <path d="M-66,-48 L66,-48 L108,358 Q55,342 0,360 Q-55,342 -108,358 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+          <path d="M-24,-40 L-44,352 M24,-40 L44,352" stroke="#cbd5e1" stroke-width="5" opacity="0.7" />
+          <path d="M-98,-155 C-110,-265 110,-265 98,-155 L112,85 Q75,65 55,95 L-55,95 Q-75,65 -112,85 Z" fill="#0f172a" stroke="#04060c" stroke-width="7" stroke-linejoin="round" />
+          <g transform="translate(0, -162)">
+            <g id="s5-ghost-head">
+              <rect x="-92" y="-92" width="184" height="184" rx="80" fill="#e2e8f0" stroke="#0f172a" stroke-width="8" />
+              <!-- Sad Droopy Eyes (Unemployed!) -->
+              <g id="s5-ghost-eyes">
+                <ellipse cx="-36" cy="-4" rx="18" ry="20" fill="#ef4444" stroke="#0f172a" stroke-width="5" />
+                <circle cx="-36" cy="2" r="7" fill="#0f172a" />
+                <path d="M-58,-26 L-18,-14" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+                <ellipse cx="36" cy="-4" rx="18" ry="20" fill="#ef4444" stroke="#0f172a" stroke-width="5" />
+                <circle cx="36" cy="2" r="7" fill="#0f172a" />
+                <path d="M58,-26 L18,-14" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+              </g>
+              <!-- Sad Frown + Talking/Sobbing Mouth -->
+              <path id="s5-ghost-mouth-closed" d="M-32,48 Q0,26 32,48" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round" />
+              <g transform="translate(0, 46)">
+                <ellipse id="s5-ghost-mouth-open" cx="0" cy="0" rx="14" ry="10" fill="#18080b" stroke="#0f172a" stroke-width="5" style="opacity: 0; visibility: hidden;" />
+              </g>
+              <path d="M-94,-18 C-98,-88 -46,-108 0,-108 C46,-108 98,-88 94,-18 C72,-48 40,-68 0,-72 C-40,-68 -72,-48 -94,-18 Z" fill="#0f172a" />
+            </g>
+          </g>
+
+          <!-- Cardboard Sign Held by Ghost -->
+          <g transform="translate(0, 110)">
+            <g id="s5-sign">
+            <rect x="-210" y="-65" width="420" height="146" rx="14" fill="#d97706" stroke="#1b2230" stroke-width="7" />
+            <rect x="-196" y="-52" width="392" height="120" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="4" />
+            <text x="0" y="-4" text-anchor="middle" font-size="40" font-weight="700" fill="#dc2626">ตกงาน!</text>
+            <text x="0" y="46" text-anchor="middle" font-size="34" font-weight="700" fill="#1b2230">รับจ้างหลอกคน</text>
+            </g>
+          </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- CX Wash LINE OA Ending CTA Card -->
+      <div class="cta-card" id="s5-cta">
+        <img class="cta-logo" src="assets/customix-logo.png" alt="Customix" />
+        <div class="cta-title">ซัก อบ พับ รับส่งถึงหน้าห้อง</div>
+        <div class="cta-line">LINE OA: @cxwash</div>
+        <div class="cta-web">wash.customix.co</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Entry mid-flight + slow zoom-out on sad unemployed ghost
+    tl.fromTo("#s5-stage", { x: 65, scale: 1.06 }, { x: 0, duration: 0.55, ease: "power4.out" }, 0);
+    tl.to("#s5-stage", { scale: 1.0, duration: 11.4, ease: "power1.inOut" }, 0.55);
+
+    // Ghost slumps, sniffles, blinks & talks sadly
+    tl.to("#s5-ghost", { y: 18, duration: 1.4, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s5-sign", { rotation: -4 }, { rotation: 2, duration: 0.4, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.2);
+    tl.set("#s5-ghost-mouth-closed", { autoAlpha: 0 }, 0.8);
+    tl.set("#s5-ghost-mouth-open", { autoAlpha: 1 }, 0.8);
+    tl.fromTo("#s5-ghost-mouth-open", { scaleY: 0.25, transformOrigin: "50% 50%" }, { scaleY: 1.0, duration: 0.16, yoyo: true, repeat: 37, ease: "power1.inOut", immediateRender: false }, 0.8);
+    tl.set("#s5-ghost-mouth-open", { autoAlpha: 0 }, 7.0);
+    tl.set("#s5-ghost-mouth-closed", { autoAlpha: 1 }, 7.0);
+    tl.to("#s5-ghost-head", { rotation: -2.5, transformOrigin: "0px 90px", duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.2);
+    tl.to("#s5-ghost-eyes", { scaleY: 0.1, transformOrigin: "0px -4px", duration: 0.1, yoyo: true, repeat: 1 }, 3.4);
+
+    // CTA Card drops in cleanly at 7.0s
+    tl.fromTo("#s5-cta", { autoAlpha: 0, y: -40, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.65, ease: "back.out(1.4)" }, 7.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene5"] = tl;
+    tl.seek(0);
+  </script>
+</template>

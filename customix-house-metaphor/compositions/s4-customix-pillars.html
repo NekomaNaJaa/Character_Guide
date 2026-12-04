@@ -1,0 +1,237 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0b1528;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+    }
+    .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .above-ground {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 670px;
+      background: linear-gradient(180deg, #fffaf0 0%, #fdefd8 100%);
+    }
+    .ground-slab {
+      position: absolute;
+      left: 0;
+      top: 660px;
+      width: 1080px;
+      height: 24px;
+      background: #d99b66;
+      border-top: 6px solid #1b2230;
+      border-bottom: 6px solid #1b2230;
+    }
+    .underground {
+      position: absolute;
+      left: 0;
+      top: 684px;
+      width: 1080px;
+      height: 1236px;
+      background: #0b1528;
+    }
+    .title-pill {
+      position: absolute;
+      left: 50%;
+      top: 235px;
+      transform: translateX(-50%);
+      padding: 12px 34px;
+      border-radius: 999px;
+      background: #0284c7;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 4;
+    }
+    #s4-hud {
+      position: absolute;
+      left: 95px;
+      top: 715px;
+      width: 890px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: #13223d;
+      border: 3px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hud-label { color: #f8fafc; font-size: 26px; font-weight: 700; }
+    .hud-tag { padding: 6px 18px; border-radius: 999px; background: #10b981; color: #ffffff; font-size: 22px; font-weight: 700; }
+    #s4-per-repair {
+      position: absolute;
+      left: 378px;
+      top: 900px;
+      width: 400px;
+      height: 520px;
+    }
+    .per-badge {
+      position: absolute;
+      left: 40.4%;
+      bottom: -22px;
+      transform: translateX(-50%);
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #0284c7;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-customix-pillars" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div id="bg-far" class="layer">
+        <div class="above-ground"></div>
+        <div class="ground-slab"></div>
+        <div class="underground"></div>
+      </div>
+
+      <div id="mid-world" class="layer">
+        <div class="title-pill">จัดระเบียบ... โดยไม่หยุดธุรกิจ</div>
+
+        <!-- Upstairs House Open & Running Smoothly While Fixing Below -->
+        <svg viewBox="0 0 1080 670" width="1080" height="670" style="position:absolute;top:0;left:0;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="210" y="370" width="660" height="292" rx="16" fill="#ffffff" stroke="#1b2230" stroke-width="8" />
+          <polygon points="155,382 540,260 925,382" fill="#fb923c" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+          <rect x="355" y="325" width="370" height="46" rx="12" fill="#10b981" stroke="#1b2230" stroke-width="5" />
+          <text x="540" y="356" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700">OPEN 24/7 ระบบเดินต่อไม่สะดุด</text>
+          <g transform="translate(340, 560)"><circle cx="0" cy="-35" r="26" fill="#fcd5b5" stroke="#1b2230" stroke-width="5" /><rect x="-24" y="-8" width="48" height="64" rx="14" fill="#38bdf8" stroke="#1b2230" stroke-width="5" /></g>
+          <g transform="translate(540, 560)"><circle cx="0" cy="-35" r="26" fill="#fcd5b5" stroke="#1b2230" stroke-width="5" /><rect x="-24" y="-8" width="48" height="64" rx="14" fill="#f472b6" stroke="#1b2230" stroke-width="5" /></g>
+          <g transform="translate(740, 560)"><circle cx="0" cy="-35" r="26" fill="#fcd5b5" stroke="#1b2230" stroke-width="5" /><rect x="-24" y="-8" width="48" height="64" rx="14" fill="#34d399" stroke="#1b2230" stroke-width="5" /></g>
+        </svg>
+
+        <div id="s4-hud">
+          <div id="s4-hud-text" class="hud-label">1. วางเสาเข็มโครงสร้างใหม่</div>
+          <div id="s4-hud-badge" class="hud-tag">ZERO DOWNTIME</div>
+        </div>
+
+        <!-- Underground Chamber: Tangled -> Solid CUSTOMIX Pillars + Clean Conduits -->
+        <svg viewBox="0 0 1080 540" width="1080" height="540" style="position:absolute;top:790px;left:0;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="70" y="10" width="940" height="500" rx="26" fill="#13223d" stroke="#334155" stroke-width="5" />
+          <!-- Old Tangled Layer (Fades out) -->
+          <g id="s4-broken-layer">
+            <path d="M120,120 C350,360 520,40 940,180" fill="none" stroke="#ef4444" stroke-width="10" />
+            <path d="M120,260 C380,60 660,420 940,130" fill="none" stroke="#fbbf24" stroke-width="10" />
+            <path d="M120,400 C400,190 580,460 940,330" fill="none" stroke="#a855f7" stroke-width="10" />
+          </g>
+          <!-- New Solid CUSTOMIX Pillars & Clean Architecture (Fades in) -->
+          <g id="s4-fixed-layer" opacity="0">
+            <!-- 3 Solid Steel/Concrete Pillars -->
+            <rect x="195" y="10" width="54" height="500" rx="8" fill="#38bdf8" stroke="#0f172a" stroke-width="6" />
+            <rect x="513" y="10" width="54" height="500" rx="8" fill="#38bdf8" stroke="#0f172a" stroke-width="6" />
+            <rect x="831" y="10" width="54" height="500" rx="8" fill="#38bdf8" stroke="#0f172a" stroke-width="6" />
+            <!-- Clean Horizontal Conduits -->
+            <rect x="115" y="75" width="230" height="54" rx="10" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+            <rect x="115" y="160" width="230" height="54" rx="10" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+            <rect x="115" y="245" width="230" height="54" rx="10" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+            <rect x="115" y="330" width="230" height="54" rx="10" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+            <text x="230" y="110" text-anchor="middle" fill="#1b2230" font-size="24" font-weight="700">Frontend</text>
+            <text x="230" y="195" text-anchor="middle" fill="#1b2230" font-size="24" font-weight="700">Backend</text>
+            <text x="230" y="280" text-anchor="middle" fill="#1b2230" font-size="24" font-weight="700">Database</text>
+            <text x="230" y="365" text-anchor="middle" fill="#1b2230" font-size="24" font-weight="700">APIs</text>
+            <line x1="345" y1="102" x2="945" y2="102" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+            <line x1="345" y1="187" x2="945" y2="187" stroke="#34d399" stroke-width="10" stroke-linecap="round" />
+            <line x1="345" y1="272" x2="945" y2="272" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" />
+            <line x1="345" y1="357" x2="945" y2="357" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <!-- Per Holding Unclipped Open-End Wrench -->
+        <div id="s4-per-repair">
+          <svg viewBox="0 0 560 720" width="400" height="520" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(226, 340)">
+              <ellipse cx="0" cy="340" rx="88" ry="20" fill="#000000" opacity="0.35" />
+              <g transform="translate(0, -172)"><path d="M-98,-12 L-112,58 Q-92,50 -76,66 L-64,34 L64,34 L76,66 Q92,50 112,58 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+              <g transform="translate(-28, 152)"><path d="M-20,-12 L20,-12 L21,76 L32,162 L-34,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(28, 152)"><path d="M-20,-12 L20,-12 L21,76 L34,162 L-32,162 L-21,76 Z" fill="#334155" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /><ellipse cx="0" cy="168" rx="30" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(-68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#0f172a" opacity="0.5" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" opacity="0.55" /><path d="M-56,6 L68,186" fill="none" stroke="#c084fc" stroke-width="14" stroke-linecap="round" /></g>
+              <g transform="translate(76, 134)">
+                <rect x="-36" y="-24" width="72" height="64" rx="16" fill="#f472b6" stroke="#1b2230" stroke-width="7" />
+                <polygon points="-24,-22 -14,-44 -2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="24,-22 14,-44 2,-22" fill="#f9a8d4" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M-12,-24 L0,-48 L12,-24 Z" fill="#fde047" stroke="#1b2230" stroke-width="4" stroke-linejoin="round" />
+              </g>
+              <g transform="translate(0, -172)">
+                <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                <path d="M-104,-8 C-108,-98 -50,-124 0,-124 C50,-124 108,-98 104,-8 C90,-26 84,20 76,34 C72,-10 56,-34 38,-46 C18,-22 4,-34 -12,-50 C-26,-26 -44,-32 -60,-46 C-76,-22 -82,18 -86,34 C-94,16 -94,-22 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-54,-78 Q-8,-104 44,-82 Q8,-84 -54,-78 Z" fill="#4b586e" opacity="0.85" />
+                <ellipse cx="-38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+                <ellipse cx="38" cy="2" rx="13" ry="17" fill="#1b2230" /><circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+                <path id="s4-per-mouth-rest" d="M-18,44 Q0,58 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                <ellipse id="s4-per-mouth-talk" cx="0" cy="48" rx="15" ry="17" fill="#991b1b" stroke="#1b2230" stroke-width="6" opacity="0" />
+              </g>
+              <g transform="translate(68, -22)">
+                <g id="s4-repair-arm">
+                  <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+                  <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+                  <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+                  <g transform="translate(0, 108) rotate(35)">
+                    <rect x="-12" y="14" width="24" height="125" rx="9" fill="#cbd5e1" stroke="#1b2230" stroke-width="6" />
+                    <path d="M-24,136 C-28,164 -16,184 -8,184 L-8,154 L8,154 L8,184 C16,184 28,164 24,136 Z" fill="#e2e8f0" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function addTalk(restSel, talkSel, start, end) {
+      tl.set(restSel, { opacity: 0 }, start);
+      tl.set(talkSel, { opacity: 1, transformOrigin: "50% 50%" }, start);
+      for (let t = start; t < end - 0.14; t += 0.16) {
+        tl.to(talkSel, { scaleY: 1.0, scaleX: 1.0, duration: 0.08 }, t);
+        tl.to(talkSel, { scaleY: 0.25, scaleX: 1.15, duration: 0.08 }, t + 0.08);
+      }
+      tl.set(talkSel, { opacity: 0 }, end);
+      tl.set(restSel, { opacity: 1 }, end);
+    }
+
+    tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 12.8, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s4-per-repair", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.15);
+
+    addTalk("#s4-per-mouth-rest", "#s4-per-mouth-talk", 0.40, 4.50);
+
+    // Wrench repair swings & foundation swap
+    tl.to("#s4-repair-arm", { rotation: -75, svgOrigin: "0 0", duration: 0.3 }, 1.2);
+    tl.to("#s4-repair-arm", { rotation: -30, svgOrigin: "0 0", duration: 0.25 }, 1.8);
+    tl.to("#s4-repair-arm", { rotation: -85, svgOrigin: "0 0", duration: 0.28 }, 3.4);
+    tl.to("#s4-repair-arm", { rotation: -35, svgOrigin: "0 0", duration: 0.25 }, 4.0);
+
+    tl.set("#s4-hud-text", { textContent: "2. จัดระเบียบโค้ดและฐานข้อมูล" }, 4.8);
+    tl.to("#s4-broken-layer", { opacity: 0.2, duration: 0.6 }, 5.0);
+    tl.to("#s4-fixed-layer", { opacity: 0.65, duration: 0.6 }, 5.0);
+
+    tl.set("#s4-hud-text", { textContent: "3. เสริมโครงสร้างแข็งแรง พร้อมโต" }, 8.4);
+    tl.to("#s4-broken-layer", { opacity: 0, duration: 0.5 }, 8.6);
+    tl.to("#s4-fixed-layer", { opacity: 1, duration: 0.5 }, 8.6);
+    tl.to("#s4-repair-arm", { rotation: -105, svgOrigin: "0 0", duration: 0.35 }, 9.0);
+
+    window.__timelines["s4-customix-pillars"] = tl;
+  </script>
+</template>

@@ -1,0 +1,303 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fef7e8;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+    }
+    .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .wall-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fffaf0 0%, #fdefd8 64%, #f4e4c8 100%);
+    }
+    .wall-trim {
+      position: absolute;
+      left: 0;
+      top: 1210px;
+      width: 1080px;
+      height: 16px;
+      background: #e2cfa9;
+      border-top: 5px solid #1b2230;
+      border-bottom: 5px solid #1b2230;
+    }
+    .tiled-floor {
+      position: absolute;
+      left: -80px;
+      top: 1226px;
+      width: 1240px;
+      height: 750px;
+      background-color: #f6ebd5;
+      background-image:
+        linear-gradient(rgba(27, 34, 48, 0.12) 3px, transparent 3px),
+        linear-gradient(90deg, rgba(27, 34, 48, 0.12) 3px, transparent 3px);
+      background-size: 130px 130px;
+    }
+    .office-window {
+      position: absolute;
+      left: 90px;
+      top: 230px;
+      width: 340px;
+      height: 360px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 100%);
+      border: 6px solid #1b2230;
+    }
+    .shelf-box {
+      position: absolute;
+      right: 90px;
+      top: 250px;
+      width: 320px;
+      height: 280px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 6px solid #1b2230;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .shelf-row { height: 14px; background: #1b2230; border-radius: 7px; }
+    .desk-top {
+      position: absolute;
+      left: 70px;
+      top: 1215px;
+      width: 940px;
+      height: 44px;
+      border-radius: 16px;
+      background: #d99b66;
+      border: 6px solid #1b2230;
+    }
+    .desk-leg {
+      position: absolute;
+      top: 1259px;
+      width: 30px;
+      height: 165px;
+      background: #b87a48;
+      border: 6px solid #1b2230;
+    }
+    .monitor-frame {
+      position: absolute;
+      left: 105px;
+      top: 815px;
+      width: 555px;
+      height: 396px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 7px solid #1b2230;
+      overflow: hidden;
+      box-shadow: 0 18px 0 rgba(27, 34, 48, 0.12);
+    }
+    .mon-header {
+      height: 48px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      gap: 10px;
+      border-bottom: 5px solid #1b2230;
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid #1b2230; }
+    .mon-url { margin-left: 10px; color: #1b2230; font-size: 20px; font-weight: 700; }
+    .mon-body-ok { padding: 26px; }
+    .mon-ok-bar { height: 26px; width: 250px; border-radius: 10px; background: #38bdf8; border: 4px solid #1b2230; margin-bottom: 18px; }
+    .mon-ok-cards { display: flex; gap: 14px; }
+    .mon-ok-card { flex: 1; height: 180px; border-radius: 14px; background: #f1f5f9; border: 4px solid #1b2230; }
+    .mon-crash {
+      position: absolute;
+      inset: 48px 0 0 0;
+      background: #fee2e2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+    }
+    .err-badge {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #ef4444;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .err-title { color: #991b1b; font-size: 42px; font-weight: 700; text-align: center; margin-bottom: 10px; }
+    .err-log {
+      font-family: monospace;
+      color: #7f1d1d;
+      font-size: 19px;
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 3px solid #1b2230;
+    }
+    /* George grounded on floor (feet at ~1445px, below desk leg bottom 1424px!) */
+    #george-wrap {
+      position: absolute;
+      left: 550px;
+      top: 830px;
+      width: 420px;
+      height: 670px;
+      transform-origin: 50% 80%;
+    }
+    .title-overlay {
+      position: absolute;
+      left: 100px;
+      top: 320px;
+      width: 880px;
+      padding: 22px 28px;
+      border-radius: 22px;
+      background: #0b1528;
+      border: 5px solid #1b2230;
+      box-shadow: 0 18px 40px rgba(27, 34, 48, 0.25);
+      opacity: 0;
+    }
+    .hero-h1 { font-size: 52px; font-weight: 700; color: #ffffff; line-height: 1.25; }
+    .hero-h1 span { color: #fbbf24; }
+    .red-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.25), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-crash" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div id="bg-far" class="layer">
+        <div class="wall-bg"></div>
+        <div class="office-window"></div>
+        <div class="shelf-box">
+          <div style="display:flex;gap:16px;justify-content:center">
+            <div style="width:52px;height:68px;border-radius:10px;background:#38bdf8;border:4px solid #1b2230"></div>
+            <div style="width:52px;height:68px;border-radius:10px;background:#fbbf24;border:4px solid #1b2230"></div>
+            <div style="width:52px;height:68px;border-radius:10px;background:#f472b6;border:4px solid #1b2230"></div>
+          </div>
+          <div class="shelf-row"></div>
+          <div style="display:flex;gap:16px;justify-content:center">
+            <div style="width:74px;height:54px;border-radius:10px;background:#34d399;border:4px solid #1b2230"></div>
+            <div style="width:74px;height:54px;border-radius:10px;background:#a78bfa;border:4px solid #1b2230"></div>
+          </div>
+          <div class="shelf-row"></div>
+        </div>
+        <div class="wall-trim"></div>
+        <div class="tiled-floor"></div>
+      </div>
+
+      <div id="mid-world" class="layer">
+        <div class="desk-leg" style="left: 115px"></div>
+        <div class="desk-leg" style="right: 115px"></div>
+        <div class="desk-top"></div>
+
+        <div id="s1-monitor" class="monitor-frame">
+          <div class="mon-header">
+            <div class="dot" style="background:#ef4444"></div>
+            <div class="dot" style="background:#f59e0b"></div>
+            <div class="dot" style="background:#22c55e"></div>
+            <div class="mon-url">my-business.app</div>
+          </div>
+          <div class="mon-body-ok">
+            <div class="mon-ok-bar"></div>
+            <div class="mon-ok-cards"><div class="mon-ok-card"></div><div class="mon-ok-card"></div><div class="mon-ok-card"></div></div>
+          </div>
+          <div id="s1-crash-screen" class="mon-crash">
+            <div class="err-badge">500 SERVER ERROR</div>
+            <div class="err-title">ระบบหลังบ้านล่ม!</div>
+            <div class="err-log">ERR_DB_DEADLOCK :: OrderService.ts:412</div>
+          </div>
+        </div>
+
+        <div id="george-wrap">
+          <svg viewBox="0 0 400 720" width="420" height="670" xmlns="http://www.w3.org/2000/svg">
+            <g id="s1-george" transform="translate(200, 340)">
+              <ellipse cx="0" cy="340" rx="88" ry="20" fill="#1b2230" opacity="0.22" />
+              <g transform="translate(0, -172)"><path d="M-98,-12 L-110,56 Q-90,48 -74,64 L-62,34 L62,34 L74,64 Q90,48 110,56 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+              <g transform="translate(-28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(-68, -22)"><g id="s1-george-arm-l"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g></g>
+              <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#cbd5e1" opacity="0.52" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round" opacity="0.65" /></g>
+              <g transform="translate(0, -172)">
+                <g id="s1-george-head">
+                  <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                  <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                  <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" /><ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+                  <path d="M-104,-8 C-108,-98 -50,-122 -2,-122 L0,-68 L2,-122 C50,-122 108,-98 104,-8 C90,-26 84,18 76,30 C70,-12 46,-36 16,-44 L0,-56 L-16,-44 C-46,-36 -70,-12 -76,30 C-84,18 -90,-26 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                  <path d="M-56,-80 Q-30,-98 -10,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                  <path d="M10,-82 Q30,-98 56,-80" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                  <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" /><circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+                  <ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" /><circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+                  <circle cx="-38" cy="2" r="27" fill="#fee2e2" fill-opacity="0.35" stroke="#1b2230" stroke-width="6" /><circle cx="38" cy="2" r="27" fill="#fee2e2" fill-opacity="0.35" stroke="#1b2230" stroke-width="6" />
+                  <path d="M-11,2 Q0,-6 11,2" fill="none" stroke="#1b2230" stroke-width="6" />
+                  <path id="s1-george-mouth" d="M-16,44 Q0,54 16,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                  <ellipse id="s1-george-mouth-shock" cx="0" cy="52" rx="18" ry="20" fill="#991b1b" stroke="#1b2230" stroke-width="7" opacity="0" />
+                </g>
+              </g>
+              <g transform="translate(68, -22)"><g id="s1-george-arm-r"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="fg-props" class="layer">
+        <div id="s1-title" class="title-overlay">
+          <div class="hero-h1"><span>AI VIBE CODING</span><br />ปัญหาของธุรกิจคุณ</div>
+        </div>
+        <div id="s1-red-flash" class="red-flash"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function addTalk(restSel, talkSel, start, end) {
+      tl.set(restSel, { opacity: 0 }, start);
+      tl.set(talkSel, { opacity: 1, transformOrigin: "50% 50%" }, start);
+      for (let t = start; t < end - 0.14; t += 0.16) {
+        tl.to(talkSel, { scaleY: 1.0, scaleX: 1.0, duration: 0.08 }, t);
+        tl.to(talkSel, { scaleY: 0.25, scaleX: 1.15, duration: 0.08 }, t + 0.08);
+      }
+      tl.to(talkSel, { scaleY: 0.85, scaleX: 1.0, duration: 0.1 }, end);
+    }
+
+    tl.fromTo("#cam", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: -16, y: 10, duration: 9.8, ease: "power1.inOut" }, 0);
+    tl.to("#bg-far", { x: -14, duration: 9.8, ease: "none" }, 0);
+
+    tl.to("#s1-crash-screen", { opacity: 1, duration: 0.08 }, 0.30);
+    tl.fromTo("#s1-red-flash", { opacity: 0.75 }, { opacity: 0.08, duration: 0.55, ease: "power2.out" }, 0.30);
+    tl.to("#s1-monitor", { x: -10, duration: 0.05 }, 0.30);
+    tl.to("#s1-monitor", { x: 10, duration: 0.05 }, 0.35);
+    tl.to("#s1-monitor", { x: -6, duration: 0.05 }, 0.40);
+    tl.to("#s1-monitor", { x: 0, duration: 0.06 }, 0.45);
+
+    tl.to("#s1-george-head", { rotation: -8, y: -10, svgOrigin: "0 90", duration: 0.22, ease: "back.out(1.6)" }, 0.35);
+    tl.to("#s1-george-arm-l", { rotation: -125, svgOrigin: "0 0", duration: 0.28, ease: "back.out(1.5)" }, 0.38);
+    tl.to("#s1-george-arm-r", { rotation: 115, svgOrigin: "0 0", duration: 0.30, ease: "back.out(1.5)" }, 0.40);
+
+    // Lip-sync George (0.80s -> 4.00s)
+    addTalk("#s1-george-mouth", "#s1-george-mouth-shock", 0.80, 4.00);
+
+    tl.to("#s1-george-head", { rotation: 7, duration: 0.35, ease: "power2.inOut" }, 1.6);
+    tl.to("#s1-george-arm-l", { rotation: -95, duration: 0.3, ease: "power2.out" }, 1.6);
+    tl.to("#s1-george-head", { rotation: -5, duration: 0.4, ease: "power2.inOut" }, 2.7);
+
+    tl.fromTo("#s1-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.8);
+
+    window.__timelines["s1-crash"] = tl;
+  </script>
+</template>

@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "historyId": "6c4d076e-4d55-49ca-a462-fdce095e8b3a",
+  "currentRevision": "cf0e5b6d-4022-4adb-aeef-ab2bd3f29d2c",
+  "pendingChanges": false,
+  "files": {
+    "assets/audio/bgm_act1.mp3": {
+      "hash": "4dc0502e0ad50096c66c0304a06f7800965a1406bd497e11d582cdd9bf25a0d7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4d\\4dc0502e0ad50096c66c0304a06f7800965a1406bd497e11d582cdd9bf25a0d7"
+    },
+    "assets/audio/bgm_act2.mp3": {
+      "hash": "80d5dc13ed35da805e2543c7ab64b5de0711978d2cefbcebc52bb63e5eb4e225",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\80\\80d5dc13ed35da805e2543c7ab64b5de0711978d2cefbcebc52bb63e5eb4e225"
+    },
+    "assets/audio/bgm_act3.mp3": {
+      "hash": "6393966430ca4676cf8853c0a93502841f1803a0183cfefe41f780ee243e36d8",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\63\\6393966430ca4676cf8853c0a93502841f1803a0183cfefe41f780ee243e36d8"
+    },
+    "assets/audio/sfx_boom_sparkle.mp3": {
+      "hash": "cc6c0628efedeb585795dee6fd7043499b2eb682965c44f5dbc4d91ce0e5708b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\cc\\cc6c0628efedeb585795dee6fd7043499b2eb682965c44f5dbc4d91ce0e5708b"
+    },
+    "assets/audio/sfx_crack_alert.mp3": {
+      "hash": "18fed25cdf2e3078cf81d58c483c1deca7347cf293d8efe627d095a520a4aecd",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\18\\18fed25cdf2e3078cf81d58c483c1deca7347cf293d8efe627d095a520a4aecd"
+    },
+    "assets/audio/sfx_cta_chime.mp3": {
+      "hash": "ee2268b11f9853f6a8aec92b3b450911b7b1b81ce193fc612ae384c613a0101a",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ee\\ee2268b11f9853f6a8aec92b3b450911b7b1b81ce193fc612ae384c613a0101a"
+    },
+    "assets/audio/sfx_whoosh.mp3": {
+      "hash": "8511873ec4a90c4a35759fe767fa81045d2c0ec87e2f790643f0818e2b308ef1",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\8511873ec4a90c4a35759fe767fa81045d2c0ec87e2f790643f0818e2b308ef1"
+    },
+    "assets/audio/sfx_wrench.mp3": {
+      "hash": "38c20445573956cd33a060702a31e10d4bbf4762063d528acee69dc62e3b3627",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\38\\38c20445573956cd33a060702a31e10d4bbf4762063d528acee69dc62e3b3627"
+    },
+    "assets/audio/vo_01_george.json": {
+      "hash": "d93f87615373dcf6f8ea1efade87b0fee476ccd850f08a75961aa8e6b958099b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d9\\d93f87615373dcf6f8ea1efade87b0fee476ccd850f08a75961aa8e6b958099b"
+    },
+    "assets/audio/vo_01_george.mp3": {
+      "hash": "e4d51f94c608ba05885cd18ec5010368e86f29a565921e0f5b4a9042b1f572e8",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e4\\e4d51f94c608ba05885cd18ec5010368e86f29a565921e0f5b4a9042b1f572e8"
+    },
+    "assets/audio/vo_02_narrator.json": {
+      "hash": "02cc7c78e3cf42935875a464dd4eda4bc8bc77a947d866814b59ed0ec4a7ea98",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\02\\02cc7c78e3cf42935875a464dd4eda4bc8bc77a947d866814b59ed0ec4a7ea98"
+    },
+    "assets/audio/vo_02_narrator.mp3": {
+      "hash": "7b07058f10ff513969cf908c57fecae9b5d4ba784fe8731258e0999ef786b09d",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7b\\7b07058f10ff513969cf908c57fecae9b5d4ba784fe8731258e0999ef786b09d"
+    },
+    "assets/audio/vo_03_george.json": {
+      "hash": "acf31fbb3379cd77348d087e37d218af018b3ce13b5d5459989771c7c886c9f4",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ac\\acf31fbb3379cd77348d087e37d218af018b3ce13b5d5459989771c7c886c9f4"
+    },
+    "assets/audio/vo_03_george.mp3": {
+      "hash": "697bc01f9ef46114b32d57516d8a93379bc75119903a1150ff5602d15a683865",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\69\\697bc01f9ef46114b32d57516d8a93379bc75119903a1150ff5602d15a683865"
+    },
+    "assets/audio/vo_04_per.json": {
+      "hash": "c14136e054d1bf5bee159fd99f0b0714776ee7c56adb021429ea80df3946818b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c1\\c14136e054d1bf5bee159fd99f0b0714776ee7c56adb021429ea80df3946818b"
+    },
+    "assets/audio/vo_04_per.mp3": {
+      "hash": "d924bb78de9be25b03e261e63e0c5eba32f4847f5027faf186f64a649a35ce8b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d9\\d924bb78de9be25b03e261e63e0c5eba32f4847f5027faf186f64a649a35ce8b"
+    },
+    "assets/audio/vo_05_narrator.json": {
+      "hash": "6140ed69a942d55a0f5bcb08e8e8dd7d60dfccab1b86debb78ee2e033a67c023",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\61\\6140ed69a942d55a0f5bcb08e8e8dd7d60dfccab1b86debb78ee2e033a67c023"
+    },
+    "assets/audio/vo_05_narrator.mp3": {
+      "hash": "5e9e39f3456debd8397983037f09fe260467eef9341047701ce2171a3b52de1c",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5e\\5e9e39f3456debd8397983037f09fe260467eef9341047701ce2171a3b52de1c"
+    },
+    "assets/audio/vo_06_per.json": {
+      "hash": "8dfb2700e67043909ab7fd5151b205d842e5fc55625b2d51c0d1d62ceba8dc47",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\8d\\8dfb2700e67043909ab7fd5151b205d842e5fc55625b2d51c0d1d62ceba8dc47"
+    },
+    "assets/audio/vo_06_per.mp3": {
+      "hash": "a22e3b851feb685b66be680fef2e5e02bf8dc8531e82fc04edb35259fac0295f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\a2\\a22e3b851feb685b66be680fef2e5e02bf8dc8531e82fc04edb35259fac0295f"
+    },
+    "assets/audio/vo_07_narrator.json": {
+      "hash": "c7a5b453ba76da2b216b70db03bf48479522c17446c9d12602a7e643b8eac0fc",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c7\\c7a5b453ba76da2b216b70db03bf48479522c17446c9d12602a7e643b8eac0fc"
+    },
+    "assets/audio/vo_07_narrator.mp3": {
+      "hash": "ac47b43b2a873a7d54ef9b9e061e0ca6b1760f0be45ee955c6f87f22e748dfee",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ac\\ac47b43b2a873a7d54ef9b9e061e0ca6b1760f0be45ee955c6f87f22e748dfee"
+    },
+    "assets/customix-logo.png": {
+      "hash": "e05d9cc81944439f043756dc87cb008953d0b65cb896ceb3de1f200222305b75",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e0\\e05d9cc81944439f043756dc87cb008953d0b65cb896ceb3de1f200222305b75"
+    },
+    "compositions/captions.html": {
+      "hash": "1aa2537b71b96c8769fbb3afb14484f656358ce0be2f0a2006d4246116d11263",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\1a\\1aa2537b71b96c8769fbb3afb14484f656358ce0be2f0a2006d4246116d11263"
+    },
+    "compositions/s1-house-boom.html": {
+      "hash": "0f44cfc0020ead9b37594e33e725e0d7c192f97c1f3a1c7769a5c391ead979cc",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\0f\\0f44cfc0020ead9b37594e33e725e0d7c192f97c1f3a1c7769a5c391ead979cc"
+    },
+    "compositions/s2-weak-foundation.html": {
+      "hash": "192871bc3fe5a340799a7fbff52ac6bd4b323563c2eecfcd33579337412a68a1",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\19\\192871bc3fe5a340799a7fbff52ac6bd4b323563c2eecfcd33579337412a68a1"
+    },
+    "compositions/s3-shake-collapse.html": {
+      "hash": "eb93b943217c63c3922085e02ac26aa8e95ffc0058e15bb2e22a4048327c303b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\eb\\eb93b943217c63c3922085e02ac26aa8e95ffc0058e15bb2e22a4048327c303b"
+    },
+    "compositions/s4-customix-pillars.html": {
+      "hash": "3f808c79bd6cc51d1c42979d62e76a80771977a5cf837ca07c17b137acc8fc0f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\3f\\3f808c79bd6cc51d1c42979d62e76a80771977a5cf837ca07c17b137acc8fc0f"
+    },
+    "compositions/s5-scale-cta.html": {
+      "hash": "80b53ea7364695d8641c1fabfa47094ad89f1be91cf7da25cfea947f8f20c16f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\80\\80b53ea7364695d8641c1fabfa47094ad89f1be91cf7da25cfea947f8f20c16f"
+    },
+    "generate_audio.py": {
+      "hash": "e803e551bc486376d63d234c62aedb5db539826f4744997b2ae043d2124d73e0",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e8\\e803e551bc486376d63d234c62aedb5db539826f4744997b2ae043d2124d73e0"
+    },
+    "index.html": {
+      "hash": "7f97fbf8f168adfdbb9acd892e362771aeaa03c1cc293bcd6eeaed30cc2d7640",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7f\\7f97fbf8f168adfdbb9acd892e362771aeaa03c1cc293bcd6eeaed30cc2d7640"
+    },
+    "make_sfx_bgm.py": {
+      "hash": "dff9fa43cb27461c1ce75cc41d7ce366497c9746ba13a4a220c0c6783364002b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\df\\dff9fa43cb27461c1ce75cc41d7ce366497c9746ba13a4a220c0c6783364002b"
+    },
+    "package.json": {
+      "hash": "9fb15b68a4d41f3a910ac047a87c454f4b9065861dbec32b3314b6197af3a24d",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\9f\\9fb15b68a4d41f3a910ac047a87c454f4b9065861dbec32b3314b6197af3a24d"
+    },
+    "assets/fonts/leelawad.ttf": {
+      "hash": "4bbcda89375cac003f4fea06ec83934716cad0c63061447cc173b7d5c363b5be",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4b\\4bbcda89375cac003f4fea06ec83934716cad0c63061447cc173b7d5c363b5be"
+    },
+    "assets/fonts/leelawdb.ttf": {
+      "hash": "d24b407201bd5f95c7e18f8161e00e3371aa4a0c64e1f08cac7afe35e7d1a025",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d2\\d24b407201bd5f95c7e18f8161e00e3371aa4a0c64e1f08cac7afe35e7d1a025"
+    },
+    "assets/audio/vo_02_george.json": {
+      "hash": "46ee7bb9ef7e1426ef0012d6797e04686e76579feca063e4e9e0a7c25509a21f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\46\\46ee7bb9ef7e1426ef0012d6797e04686e76579feca063e4e9e0a7c25509a21f"
+    },
+    "assets/audio/vo_02_george.mp3": {
+      "hash": "69ece75e35dab74656f02b4fb39b1a244cb80d8c10038425670e1def34c4a1b3",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\69\\69ece75e35dab74656f02b4fb39b1a244cb80d8c10038425670e1def34c4a1b3"
+    },
+    "__pycache__/generate_audio.cpython-315.pyc": {
+      "hash": "85bff90bc1fbb47c51811a4f7b9f33da2c1c1574fed7e34a4e6a1e59ee080909",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\85bff90bc1fbb47c51811a4f7b9f33da2c1c1574fed7e34a4e6a1e59ee080909"
+    },
+    "assets/audio/sfx_brake_screech.mp3": {
+      "hash": "a6e52bec63c727faaf75eb2f8d71c0140ac0071f9d3a361440396da82d6ffba7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\a6\\a6e52bec63c727faaf75eb2f8d71c0140ac0071f9d3a361440396da82d6ffba7"
+    },
+    "assets/audio/vo_03b_per_intro.mp3": {
+      "hash": "7f9803e534b1b691665dd4930f4951f6dbb8921286aa8b344b04b1f7b6d1a169",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7f\\7f9803e534b1b691665dd4930f4951f6dbb8921286aa8b344b04b1f7b6d1a169"
+    }
+  },
+  "revisions": {
+    "d69b544c-1680-451c-8016-b4a377c3c32e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796199884383,
+      "endedAt": 1796199884451,
+      "files": {
+        "assets/fonts/leelawad.ttf": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4b\\4bbcda89375cac003f4fea06ec83934716cad0c63061447cc173b7d5c363b5be"
+        },
+        "assets/fonts/leelawdb.ttf": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d2\\d24b407201bd5f95c7e18f8161e00e3371aa4a0c64e1f08cac7afe35e7d1a025"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4c\\4c38e8d358520b905fe980bfa37e5c2215479d4a13f5ac1354d10c242b872209",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\6c\\6c04935ba04383851b8d75e65c9c06ac367715f1e5e395d98ae5103610022d87"
+        }
+      }
+    },
+    "90f32337-eb0f-4d95-9bf7-f91cb46d7e39": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796208481238,
+      "endedAt": 1796208481465,
+      "files": {
+        "assets/audio/bgm_act1.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\80\\802a6c6ef3dcd1181174a9f6e052d8d9e900ff1ce8e45c0c46bc0c485391d719",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4d\\4dc0502e0ad50096c66c0304a06f7800965a1406bd497e11d582cdd9bf25a0d7"
+        },
+        "assets/audio/bgm_act2.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\97\\977add9aa3affbdd7c552f52b086dd444b6ea689f321860cb0b7b09becebc569",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\91\\91bda03282a0d954cd1099ef608b98d1c5fdb664e9d60fcf4d31bb3913372a17"
+        },
+        "assets/audio/bgm_act3.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\6d\\6d8869d00728c6ef0faa98ec1e5b1f55c38c1d655af44bf6ee3b93beb05228d9",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\63\\6393966430ca4676cf8853c0a93502841f1803a0183cfefe41f780ee243e36d8"
+        },
+        "assets/audio/sfx_boom_sparkle.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\fd\\fd8358ebc0b65f213046067f2e9b3da78e78407e6562afcfa8239286e15edecd",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\cc\\cc6c0628efedeb585795dee6fd7043499b2eb682965c44f5dbc4d91ce0e5708b"
+        },
+        "assets/audio/sfx_crack_alert.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\99\\9964044d8ffd844bdb03c22356fa2a33d75eea190cae197e8f9979aa936a23b1",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\18\\18fed25cdf2e3078cf81d58c483c1deca7347cf293d8efe627d095a520a4aecd"
+        },
+        "assets/audio/sfx_cta_chime.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\bd\\bda3756a19d52cb099c5e3d11d44406db0c6529058aeb8920843a7e41bbc578b",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ee\\ee2268b11f9853f6a8aec92b3b450911b7b1b81ce193fc612ae384c613a0101a"
+        },
+        "assets/audio/sfx_whoosh.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\b6\\b63cd77d813fe3f7c7859845e89b0869df2a838a20d3fc515b8f8c6d38b591c1",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\8511873ec4a90c4a35759fe767fa81045d2c0ec87e2f790643f0818e2b308ef1"
+        },
+        "assets/audio/sfx_wrench.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\61\\61360d4605b596479803e1b7ef22dd896aaa54f77a27585932a4953d56a39425",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\38\\38c20445573956cd33a060702a31e10d4bbf4762063d528acee69dc62e3b3627"
+        },
+        "assets/audio/vo_01_george.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\13\\1307ca770f07f234026b55400bc3b240663dbe00a5827ac293ec047f7eeab676",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d9\\d93f87615373dcf6f8ea1efade87b0fee476ccd850f08a75961aa8e6b958099b"
+        },
+        "assets/audio/vo_01_george.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\76\\76bc11dd0c31824e66b3402d27af644e646b1295b451bd3aa0125cb0eef9a865",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\cc\\cc08e472f49aae535553f16ea0cf540baa10d16fddb6454388f563bdea7af651"
+        },
+        "assets/audio/vo_02_george.json": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\46\\46ee7bb9ef7e1426ef0012d6797e04686e76579feca063e4e9e0a7c25509a21f"
+        },
+        "assets/audio/vo_02_george.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\88\\889a68e46de8db535753d2b98112a32b54ff27ef9037a4161f88b59c93086a1d"
+        },
+        "assets/audio/vo_03_george.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\6d\\6d4c3e06493f8e08b22308d6c6d0502cfaeb5a022c7e4691abb2a82cece1bac7",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ac\\acf31fbb3379cd77348d087e37d218af018b3ce13b5d5459989771c7c886c9f4"
+        },
+        "assets/audio/vo_03_george.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\93\\932c3486c218b3e74512103aeb5eac534bf7a2a45b4f12c2dd39835f74c0d131",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\69\\697bc01f9ef46114b32d57516d8a93379bc75119903a1150ff5602d15a683865"
+        },
+        "assets/audio/vo_04_per.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ae\\ae3c2d0c0b5e3f5e2e9c62acbeeb08da63750219cfd837518044075a76c73ac9",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c1\\c14136e054d1bf5bee159fd99f0b0714776ee7c56adb021429ea80df3946818b"
+        },
+        "assets/audio/vo_04_per.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d5\\d5efbd4604724d2853c4c959482afc7486f42d2f5b3e87cce5826a5e72366292",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e6\\e6d058ca0168db5da5bf219a5da47ca0d90e699e7960780f6b7ad83781c11c6a"
+        },
+        "assets/audio/vo_05_narrator.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\30\\302f9221756b363eb9d2ce691d0a1d1244461ee8417aab37f13affc0f4afb6f3",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\61\\6140ed69a942d55a0f5bcb08e8e8dd7d60dfccab1b86debb78ee2e033a67c023"
+        },
+        "assets/audio/vo_05_narrator.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\99\\99d4ad987685913c750ef545a67647f357821e81f89bd9ec80d39b065b69e5fa",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5e\\5e9e39f3456debd8397983037f09fe260467eef9341047701ce2171a3b52de1c"
+        },
+        "assets/audio/vo_06_per.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e4\\e416337ee57a6a6329dcaa0f25174196182ea92074906fc096f4bb9839d1537b",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\8d\\8dfb2700e67043909ab7fd5151b205d842e5fc55625b2d51c0d1d62ceba8dc47"
+        },
+        "assets/audio/vo_06_per.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\25\\2528df4644320ee0579588fa650437157582d4dfc93eab93a1df859c0aed5da2",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\a2\\a22e3b851feb685b66be680fef2e5e02bf8dc8531e82fc04edb35259fac0295f"
+        },
+        "assets/audio/vo_07_narrator.json": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d1\\d10a312e14f47b76f4c85044463fe4273c93d53cc59218b006e6b6ac633d57a3",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c7\\c7a5b453ba76da2b216b70db03bf48479522c17446c9d12602a7e643b8eac0fc"
+        },
+        "assets/audio/vo_07_narrator.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\48\\4848ce29d39906dbbdee18da96d618020583a48c65e7bfb30f94a29e2c48cd69",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ac\\ac47b43b2a873a7d54ef9b9e061e0ca6b1760f0be45ee955c6f87f22e748dfee"
+        },
+        "compositions/captions.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\49\\49a226466fc236e0d90e44e52d10ddea4180ed7096942f20ec777feb31c2d125",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d0\\d02b5c0aa820fe2e074a88ff46ca643eedd50096a1d144ae58b78c4f698fe448"
+        },
+        "compositions/s4-customix-pillars.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c9\\c9406920aad58278e91f8c75ddc77972a9f1d249575a63aa7c84c4183074671c",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\18\\1875c1f474c87264a699fae5c47de88480546d6cef03dae102e53f73ae18d0ce"
+        },
+        "compositions/s5-scale-cta.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\f9\\f927a327e6fde85b3d993d6e0e30a403ea0186087f86533e9cac486d04ace92a",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\80\\80b53ea7364695d8641c1fabfa47094ad89f1be91cf7da25cfea947f8f20c16f"
+        },
+        "generate_audio.py": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\0b\\0b7fecd87fa6f0fb5a9bedc99cd27d99c23a8d13fc8588dc624efd5fdd87d9ae",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\78\\782793267601ff0f143004cd419890d68fac705d4aac239cf7235b5c5c674beb"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\6c\\6c04935ba04383851b8d75e65c9c06ac367715f1e5e395d98ae5103610022d87",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\854fdea0f034a9af87b78a2d4393fdd57596bf3e6fcf64b2c0882c50ccd1a402"
+        }
+      }
+    },
+    "b34d696d-3684-4324-85e0-731361bb1ef4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796209043258,
+      "endedAt": 1796209043294,
+      "files": {
+        "assets/audio/vo_02_george.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\88\\889a68e46de8db535753d2b98112a32b54ff27ef9037a4161f88b59c93086a1d",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\69\\69ece75e35dab74656f02b4fb39b1a244cb80d8c10038425670e1def34c4a1b3"
+        },
+        "compositions/captions.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d0\\d02b5c0aa820fe2e074a88ff46ca643eedd50096a1d144ae58b78c4f698fe448",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c9\\c990e306eb3c2972982806308389c9226405c8155e138afc876ff1f8b3352833"
+        },
+        "compositions/s1-house-boom.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\ee\\ee2436c62263c142c4a2810f932200ca2bf7cd18b37ac61d21e5a6afb4370ac9",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5e\\5e4cfc5e72ad778b4a6eb3b26c7d05e5cac796b120321824d80c4d68225888b9"
+        },
+        "compositions/s2-weak-foundation.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\4e\\4e97e4be21979fb7514ba6727ff1d7a1a64c8dac85bf4760174d37b855964107",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\19\\192871bc3fe5a340799a7fbff52ac6bd4b323563c2eecfcd33579337412a68a1"
+        },
+        "compositions/s3-shake-collapse.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c4\\c4533da6d7b352f91bbc73d3abd2047a6ca6a574fd88dc79ded44d17b6fca424",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5d\\5d72e68a6a12f68e467d31ef6941ce8a6fc60f55d60657fdcc3792db47a70d8c"
+        },
+        "generate_audio.py": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\78\\782793267601ff0f143004cd419890d68fac705d4aac239cf7235b5c5c674beb",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\11\\1120603d5b795462e63f1cd357ae80f551b151b62a43d8ca7d211c1390e3b4e5"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\854fdea0f034a9af87b78a2d4393fdd57596bf3e6fcf64b2c0882c50ccd1a402",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\02\\02268871a2506fcdaf493a6fe45a9e79cee515ac9e78f90e88a520a816e25fd9"
+        },
+        "__pycache__/generate_audio.cpython-315.pyc": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7b\\7b8c891c780739b73da68e3da0bd696d2c28824d40f53865cfdee0b8127809a6"
+        }
+      }
+    },
+    "cf0e5b6d-4022-4adb-aeef-ab2bd3f29d2c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796209722054,
+      "endedAt": 1796209722143,
+      "files": {
+        "assets/audio/bgm_act2.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\91\\91bda03282a0d954cd1099ef608b98d1c5fdb664e9d60fcf4d31bb3913372a17",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\80\\80d5dc13ed35da805e2543c7ab64b5de0711978d2cefbcebc52bb63e5eb4e225"
+        },
+        "assets/audio/sfx_brake_screech.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\a6\\a6e52bec63c727faaf75eb2f8d71c0140ac0071f9d3a361440396da82d6ffba7"
+        },
+        "assets/audio/vo_01_george.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\cc\\cc08e472f49aae535553f16ea0cf540baa10d16fddb6454388f563bdea7af651",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e4\\e4d51f94c608ba05885cd18ec5010368e86f29a565921e0f5b4a9042b1f572e8"
+        },
+        "assets/audio/vo_03b_per_intro.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7f\\7f9803e534b1b691665dd4930f4951f6dbb8921286aa8b344b04b1f7b6d1a169"
+        },
+        "assets/audio/vo_04_per.mp3": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e6\\e6d058ca0168db5da5bf219a5da47ca0d90e699e7960780f6b7ad83781c11c6a",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\d9\\d924bb78de9be25b03e261e63e0c5eba32f4847f5027faf186f64a649a35ce8b"
+        },
+        "compositions/captions.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\c9\\c990e306eb3c2972982806308389c9226405c8155e138afc876ff1f8b3352833",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\1a\\1aa2537b71b96c8769fbb3afb14484f656358ce0be2f0a2006d4246116d11263"
+        },
+        "compositions/s1-house-boom.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5e\\5e4cfc5e72ad778b4a6eb3b26c7d05e5cac796b120321824d80c4d68225888b9",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\0f\\0f44cfc0020ead9b37594e33e725e0d7c192f97c1f3a1c7769a5c391ead979cc"
+        },
+        "compositions/s3-shake-collapse.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\5d\\5d72e68a6a12f68e467d31ef6941ce8a6fc60f55d60657fdcc3792db47a70d8c",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\eb\\eb93b943217c63c3922085e02ac26aa8e95ffc0058e15bb2e22a4048327c303b"
+        },
+        "compositions/s4-customix-pillars.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\18\\1875c1f474c87264a699fae5c47de88480546d6cef03dae102e53f73ae18d0ce",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\3f\\3f808c79bd6cc51d1c42979d62e76a80771977a5cf837ca07c17b137acc8fc0f"
+        },
+        "generate_audio.py": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\11\\1120603d5b795462e63f1cd357ae80f551b151b62a43d8ca7d211c1390e3b4e5",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\e8\\e803e551bc486376d63d234c62aedb5db539826f4744997b2ae043d2124d73e0"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\02\\02268871a2506fcdaf493a6fe45a9e79cee515ac9e78f90e88a520a816e25fd9",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7f\\7f97fbf8f168adfdbb9acd892e362771aeaa03c1cc293bcd6eeaed30cc2d7640"
+        },
+        "__pycache__/generate_audio.cpython-315.pyc": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\7b\\7b8c891c780739b73da68e3da0bd696d2c28824d40f53865cfdee0b8127809a6",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\6c4d076e-4d55-49ca-a462-fdce095e8b3a\\blobs\\85\\85bff90bc1fbb47c51811a4f7b9f33da2c1c1574fed7e34a4e6a1e59ee080909"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-4"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-0",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888045,
+        "contentHash": "93e19e03852707e088c7c797299486f05fe300bb5fdb83309fc13afa60304092",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-1",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-01-at-11s.png",
+        "time": 11,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "5390d6d885582398f25c1338d52067cc1d56afd408942ba7190e71bd2ebca51d",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-2",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-02-at-18s.png",
+        "time": 18,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "ca2e589203cb9dd3e6b155ccd50e93eff7da47455c7d42a5825189ba3b423d76",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-3",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-03-at-28s.png",
+        "time": 28,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "bdeac66407e27bf3e8e7a6d0a050a8a2b516c1c32548bf06b6c2932426e3b57f",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-4",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-04-at-38s.png",
+        "time": 38,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "b78c43b1164b19734a4df98b7c45978618b9ddb1b8ebe09ecba2decb3c1ea6fe",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-5",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-05-at-46s.png",
+        "time": 46,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "3ceaf575f5b1c984673d48cce5db5fb05bb355d99e75dd05189de721d295f647",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "37fa8eca-50bf-4fea-9011-888ba60e4de8-6",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify\\frame-06-at-48.25s.png",
+        "time": 48.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796199888046,
+        "contentHash": "bd5547d0dff7291659ef6e22ca87129b00079f283848998f603b0c3dbf72f0ae",
+        "revision": null,
+        "inputFingerprint": "425db5dd317e46f2f4a52a13584d3baea4df74d4ebbaa22f3cd957579e0b5dd4",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-0",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify_latest\\frame-00-at-1s.png",
+        "time": 1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796209727070,
+        "contentHash": "2c631f6a3daae3ce5f742d6ae41930247883e7aa19e12c9fc0c3d7131ef4d39f",
+        "revision": null,
+        "inputFingerprint": "555368c99654bdf37a2a3592da86f981120d93d5f7d8bc378090d7b849c9a995",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-1",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify_latest\\frame-01-at-23.95s.png",
+        "time": 23.95,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796209727070,
+        "contentHash": "697d4dc38a43d432990334cd4c8f57374aac829360313869d1a50a88d628fde1",
+        "revision": null,
+        "inputFingerprint": "555368c99654bdf37a2a3592da86f981120d93d5f7d8bc378090d7b849c9a995",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-2",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify_latest\\frame-02-at-25.2s.png",
+        "time": 25.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796209727071,
+        "contentHash": "06dcd2f9ff96d871794442529e14f7e8975858b7450707fe2f275d3db83fc8c7",
+        "revision": null,
+        "inputFingerprint": "555368c99654bdf37a2a3592da86f981120d93d5f7d8bc378090d7b849c9a995",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-3",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify_latest\\frame-03-at-31s.png",
+        "time": 31,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796209727071,
+        "contentHash": "9a822b7afd74d96ca68c738b214cd2fddc11ab23813a3cacaa23071c08d4b138",
+        "revision": null,
+        "inputFingerprint": "555368c99654bdf37a2a3592da86f981120d93d5f7d8bc378090d7b849c9a995",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "17d6356d-cd74-4b2e-81d2-0ca2a24fc0cb-4",
+        "image": "d:\\Story Plan\\customix-house-metaphor\\.verify_latest\\frame-04-at-54.25s.png",
+        "time": 54.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796209727072,
+        "contentHash": "2e2d0a54db6ef0692260ec59490682daac1aff8f233509e7025e666c4b82f789",
+        "revision": null,
+        "inputFingerprint": "555368c99654bdf37a2a3592da86f981120d93d5f7d8bc378090d7b849c9a995",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "4f4e62f3-6002-4f64-babb-4f8e9cb0c0f7",
+      "completedAt": 1796209822838,
+      "output": "d:\\Story Plan\\customix-house-metaphor\\customix-house-metaphor.mp4",
+      "status": "completed",
+      "revision": "cf0e5b6d-4022-4adb-aeef-ab2bd3f29d2c"
+    },
+    "retainedRevisions": [
+      "cf0e5b6d-4022-4adb-aeef-ab2bd3f29d2c",
+      "b34d696d-3684-4324-85e0-731361bb1ef4"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
