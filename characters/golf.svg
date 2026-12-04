@@ -1,21 +1,38 @@
 <svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
   <!-- GOLF (กอล์ฟ) - Standard Character Rig (Scale 1.0), Grey Suit over Blue Inner Shirt -->
-  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Grey Suit: #64748b/#475569 | Blue Shirt: #2563eb | Pants: #1e293b -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Grey Suit: #64748b/#475569 | Blue Shirt: #2563eb | Washed Flared Jeans: #6d8091 -> #b4c5d2 -->
+  <defs>
+    <linearGradient id="golf-jeans-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d8091" />
+      <stop offset="45%" stop-color="#b4c5d2" />
+      <stop offset="75%" stop-color="#96abb9" />
+      <stop offset="100%" stop-color="#657889" />
+    </linearGradient>
+    <linearGradient id="golf-jeans-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a6c7c" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#cbd9e3" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#5a6c7c" stop-opacity="0.38" />
+    </linearGradient>
+  </defs>
   <g id="golf-character" transform="translate(200, 340)">
     <ellipse id="golf-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
 
-    <!-- Left Leg (Pivot at hip 0,0) -->
+    <!-- Left Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
     <g transform="translate(-28, 152)">
       <g id="golf-leg-l">
-        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
         <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
       </g>
     </g>
 
-    <!-- Right Leg (Pivot at hip 0,0) -->
+    <!-- Right Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
     <g transform="translate(28, 152)">
       <g id="golf-leg-r">
-        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
         <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
       </g>
     </g>
@@ -35,15 +52,15 @@
         <!-- Blue Inner Shirt -->
         <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
         <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" />
-        <!-- Grey Suit Jacket (Closed Bottom, V-Opening at Chest) -->
-        <path d="M-44,0 L0,96 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L-42,206 Q-74,206 -74,174 L-74,32 Q-74,0 -44,0 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
-        <!-- Center Seam & Suit Buttons -->
-        <line x1="0" y1="96" x2="0" y2="206" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+        <!-- Grey Suit Jacket (Unbuttoned, Separated Panels, V-Opening at Chest) -->
+        <path d="M-8,84 L-44,0 Q-74,0 -74,32 L-74,174 Q-74,206 -42,206 L-8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M8,84 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
         <!-- Suit Lapels -->
-        <polygon points="-44,0 0,96 -26,90 -52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
-        <polygon points="44,0 0,96 26,90 52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
-        <circle cx="0" cy="122" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
-        <circle cx="0" cy="158" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+        <polygon points="-44,0 -8,84 -29,88 -52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="44,0 8,84 29,88 52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <!-- 2 Suit Buttons (on left panel edge) -->
+        <circle cx="-19" cy="118" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+        <circle cx="-19" cy="154" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
       </g>
     </g>
 
