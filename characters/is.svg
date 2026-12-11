@@ -1,0 +1,102 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- IS (อิศร์) - Almost as Tall as Art (Scale 0.96), Squircle Double-Bridge Glasses, Middle-Part Hair, Thai Traditional Outfit (ชุดไทย) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Cream Raj Pattern Jacket: #fbf6e9 | Gold Trim: #eab308 | Chong Kraben: #0f766e -->
+  <g id="is-character" transform="translate(200, 354) scale(0.96)">
+    <ellipse id="is-shadow" cx="0" cy="340" rx="84" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Chong Kraben + Calf + Traditional Shoe, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="is-leg-l">
+        <rect x="-15" y="114" width="30" height="52" rx="12" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <path d="M-24,-12 Q-38,44 -28,96 L-18,132 L18,132 L22,74 Q22,20 18,-12 Z" fill="#0f766e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-16,24 Q-20,66 -12,110" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#5c3a21" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Chong Kraben + Calf + Traditional Shoe, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="is-leg-r">
+        <rect x="-15" y="114" width="30" height="52" rx="12" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <path d="M-18,-12 Q-22,20 -22,74 L-18,132 L18,132 L28,96 Q38,44 24,-12 Z" fill="#0f766e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M12,24 Q18,66 10,110" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#5c3a21" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Long Cream Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="is-arm-l">
+        <rect x="-20" y="-16" width="40" height="118" rx="20" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <rect x="-18" y="84" width="36" height="14" rx="5" fill="#e7dcc6" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Thai Raj Pattern Jacket + Mandarin Collar + Gold Buttons + Waist Sash) -->
+    <g transform="translate(0, -56)">
+      <g id="is-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <!-- Right-side shading -->
+        <path d="M46,10 Q70,10 70,100 L70,168 Q70,180 46,180 Z" fill="#e7dcc6" opacity="0.55" />
+        <!-- Standing Mandarin Collar (คอตั้ง) -->
+        <rect x="-32" y="-12" width="64" height="22" rx="9" fill="#fbf6e9" stroke="#1b2230" stroke-width="7" />
+        <!-- Center Placket & 5 Gold Buttons -->
+        <line x1="0" y1="10" x2="0" y2="162" stroke="#d6cbb5" stroke-width="5" stroke-linecap="round" />
+        <circle cx="0" cy="28" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="56" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="84" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="112" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="140" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <!-- Thai Waist Sash (ผ้าคาดเอว) -->
+        <rect x="-76" y="160" width="152" height="32" rx="10" fill="#0f766e" stroke="#1b2230" stroke-width="7" />
+        <line x1="-68" y1="168" x2="68" y2="168" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="-68" y1="184" x2="68" y2="184" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Center Chong Kraben Drape (หางกระเบน/จีบหน้า) -->
+        <path d="M-20,190 L20,190 L14,224 Q0,232 -14,224 Z" fill="#0f766e" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    <!-- Head (Middle-Parted Black Hair + Glasses, Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="is-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <!-- Middle-Parted Black Hair (ผมแสกกลาง) -->
+        <path d="M-104,-8 C-108,-96 -50,-118 -4,-118 L0,-72 L4,-118 C50,-118 108,-96 104,-8 C82,-32 36,-44 0,-68 C-36,-44 -82,-32 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-64,-78 Q-36,-98 -14,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <path d="M14,-82 Q36,-98 64,-78" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <!-- Eyes -->
+        <g id="is-eyes">
+          <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+          <ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+        </g>
+        <!-- Semi-Square / Squircle Double-Bridge Glasses (แว่นกึ่งเหลี่ยมกึ่งกลม คานคู่) -->
+        <g id="is-glasses">
+          <rect x="-65" y="-23" width="54" height="50" rx="18" ry="18" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <rect x="11" y="-23" width="54" height="50" rx="18" ry="18" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <path d="M-11,2 Q0,-5 11,2" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+          <path d="M-12,-12 Q0,-15 12,-12" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+          <line x1="-98" y1="-2" x2="-65" y2="0" stroke="#1b2230" stroke-width="5" />
+          <line x1="65" y1="0" x2="98" y2="-2" stroke="#1b2230" stroke-width="5" />
+        </g>
+        <!-- Mouth -->
+        <path id="is-mouth" d="M-18,44 Q0,56 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Long Cream Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="is-arm-r">
+        <rect x="-20" y="-16" width="40" height="118" rx="20" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <rect x="-18" y="84" width="36" height="14" rx="5" fill="#e7dcc6" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

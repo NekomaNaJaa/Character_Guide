@@ -1,0 +1,101 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- LITTLE (เติ้ล) - Female (Scale 0.94), Shoulder-Length Hair (No Bangs), Blue T-Shirt, Black Crossbody Bag, Light Blue Jeans -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #2c221e | Blue Tee: #38bdf8 | Bag: #1e293b | Jeans: #7ab8e8 -->
+  <g id="little-character" transform="translate(200, 354) scale(0.94)">
+    <ellipse id="little-shadow" cx="0" cy="340" rx="78" ry="19" fill="#1b2230" opacity="0.28" />
+
+    <!-- Back Hair (Solid Shoulder-Length Bob Behind Neck) -->
+    <g transform="translate(0, -166)">
+      <g id="little-hair-back">
+        <path d="M-98,-12 C-112,48 -118,118 -96,158 C-56,166 56,166 96,158 C118,118 112,48 98,-12 Z" fill="#2c221e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-84,48 C-92,94 -90,126 -80,144" fill="none" stroke="#57443c" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+        <path d="M84,48 C92,94 90,126 80,144" fill="none" stroke="#57443c" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+      </g>
+    </g>
+
+    <!-- Left Leg (Light Blue Jeans + White Sneaker, Pivot at hip 0,0) -->
+    <g transform="translate(-26, 152)">
+      <g id="little-leg-l">
+        <rect x="-26" y="-12" width="52" height="172" rx="14" fill="#7ab8e8" stroke="#1b2230" stroke-width="8" />
+        <line x1="-22" y1="138" x2="22" y2="138" stroke="#5b9bd5" stroke-width="4" />
+        <ellipse cx="0" cy="166" rx="28" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Light Blue Jeans + White Sneaker, Pivot at hip 0,0) -->
+    <g transform="translate(26, 152)">
+      <g id="little-leg-r">
+        <rect x="-26" y="-12" width="52" height="172" rx="14" fill="#7ab8e8" stroke="#1b2230" stroke-width="8" />
+        <line x1="-22" y1="138" x2="22" y2="138" stroke="#5b9bd5" stroke-width="4" />
+        <ellipse cx="0" cy="166" rx="28" ry="14" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Blue Short T-Shirt Sleeve + Bare Forearm, Pivot at shoulder 0,0) -->
+    <g transform="translate(-62, -20)">
+      <g id="little-arm-l">
+        <rect x="-16" y="34" width="32" height="72" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <rect x="-20" y="-14" width="40" height="58" rx="16" fill="#bae6fd" stroke="#1b2230" stroke-width="7" />
+        <line x1="-18" y1="36" x2="18" y2="36" stroke="#7dd3fc" stroke-width="4" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+
+    <!-- Torso (Light Blue Crew-Neck T-Shirt + Black Crossbody Bag) -->
+    <g transform="translate(0, -52)">
+      <g id="little-torso">
+        <rect x="-64" y="0" width="128" height="202" rx="28" fill="#bae6fd" stroke="#1b2230" stroke-width="8" />
+        <!-- Subtle side shading -->
+        <path d="M-64,145 Q0,155 64,145 L64,174 Q64,202 36,202 L-36,202 Q-64,202 -64,174 Z" fill="#7dd3fc" opacity="0.45" />
+        <!-- Crew-neck Collar -->
+        <path d="M-26,2 Q0,24 26,2" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" />
+        <!-- Jeans Waistband Hint -->
+        <path d="M-62,182 L62,182 L58,202 L-58,202 Z" fill="#7ab8e8" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+        <!-- Black Crossbody Bag Strap & Pouch -->
+        <path d="M-48,4 L54,168" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+        <path d="M-48,4 L54,168" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+        <rect x="34" y="146" width="48" height="52" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="6" />
+        <path d="M34,162 L82,162" stroke="#475569" stroke-width="4" />
+        <rect x="54" y="158" width="8" height="10" rx="2" fill="#cbd5e1" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -166)">
+      <g id="little-head">
+        <circle cx="-96" cy="10" r="18" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="96" cy="10" r="18" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <rect x="-94" y="-94" width="188" height="188" rx="82" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="-56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <!-- Hair Top (Smooth Arch — NO Bangs, No Center Point) -->
+        <path d="M-96,-8 C-102,-92 -48,-118 0,-118 C48,-118 102,-92 96,-8 C82,-48 50,-74 0,-74 C-50,-74 -82,-48 -96,-8 Z" fill="#2c221e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-48,-82 Q0,-102 48,-82 Q0,-86 -48,-82 Z" fill="#57443c" opacity="0.75" />
+        <!-- Eyes + Subtle Eyelashes -->
+        <g id="little-eyes">
+          <ellipse cx="-35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-39" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M-44,-6 L-55,-14 M-46,0 L-57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+          <ellipse cx="35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="31" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M44,-6 L55,-14 M46,0 L57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <!-- Mouth -->
+        <path id="little-mouth" d="M-16,44 Q0,56 16,44" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Character's Left Arm (Blue Short T-Shirt Sleeve + Bare Forearm + Black Watch on Wrist) -->
+    <g transform="translate(62, -20)">
+      <g id="little-arm-r">
+        <rect x="-16" y="34" width="32" height="72" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <rect x="-20" y="-14" width="40" height="58" rx="16" fill="#bae6fd" stroke="#1b2230" stroke-width="7" />
+        <line x1="-18" y1="36" x2="18" y2="36" stroke="#7dd3fc" stroke-width="4" />
+        <!-- Black Wristwatch -->
+        <rect x="-17" y="78" width="34" height="11" rx="3" fill="#0f172a" stroke="#1b2230" stroke-width="3" />
+        <rect x="-8" y="74" width="16" height="19" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+  </g>
+</svg>
