@@ -1,2 +1,15 @@
 # Local secrets written by `elevenlabs onboard`
+.env
 /.env
+
+# Rendered video clips & output folders
+*.mp4
+outputs/
+
+# HyperFrames & Node cache
+.hyperframes/
+node_modules/
+
+# OS & Python cache
+.DS_Store
+__pycache__/
