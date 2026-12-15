@@ -1,0 +1,328 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #18202c;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .knock-badge {
+      position: absolute;
+      left: 80px;
+      top: 490px;
+      padding: 14px 26px;
+      background: #fef08a;
+      border: 6px solid #1b2230;
+      border-radius: 20px;
+      font-size: 42px;
+      font-weight: 700;
+      color: #dc2626;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+    }
+    .cliff-card {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cliff-top {
+      position: absolute;
+      left: 140px;
+      top: 220px;
+      width: 800px;
+      text-align: center;
+    }
+    .cliff-logo {
+      display: block;
+      width: 360px;
+      height: auto;
+      margin: 0 auto 6px;
+    }
+    .cliff-bar {
+      width: 72px;
+      height: 6px;
+      border-radius: 3px;
+      background: #f4977e;
+      margin: 0 auto 14px;
+    }
+    .cliff-heading {
+      font-size: 62px;
+      font-weight: 700;
+      color: #fef3c7;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+    .cliff-center {
+      position: absolute;
+      left: 310px;
+      top: 615px;
+      width: 460px;
+      height: 460px;
+    }
+    .cliff-box {
+      position: absolute;
+      left: 140px;
+      top: 1110px;
+      width: 800px;
+      padding: 28px 32px;
+      background: #172740;
+      border: 4px solid #475569;
+      border-radius: 26px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-start="42.2" data-duration="16.0" data-width="1080" data-height="1920">
+    <div class="stage" id="s5-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1e7d5" />
+            <stop offset="100%" stop-color="#dfd0b6" />
+          </linearGradient>
+          <clipPath id="peephole-clip">
+            <circle cx="540" cy="860" r="290" />
+          </clipPath>
+        </defs>
+
+        <!-- ROOM VIEW: Door with Peephole + Green Stink Smoke + Art Shocked -->
+        <g id="s5-room-view">
+          <rect width="1080" height="1320" fill="url(#s5-wall-grad)" />
+          <rect x="0" y="1296" width="1080" height="26" fill="#cbb593" stroke="#1b2230" stroke-width="6" />
+          <rect x="0" y="1320" width="1080" height="600" fill="#c09565" />
+          <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#1b2230" stroke-width="7" />
+
+          <!-- Apartment Door with Peephole (ตาแมว) on Left -->
+          <g id="s5-door" transform="translate(110, 520)">
+            <rect x="0" y="0" width="250" height="794" rx="8" fill="#8b5e3c" stroke="#1b2230" stroke-width="8" />
+            <rect x="26" y="34" width="198" height="300" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+            <rect x="26" y="366" width="198" height="370" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+            <!-- Peephole (ตาแมว) -->
+            <circle cx="125" cy="195" r="20" fill="#d97706" stroke="#1b2230" stroke-width="4" />
+            <circle cx="125" cy="195" r="11" fill="#0f172a" />
+            <circle cx="121" cy="191" r="3.5" fill="#7dd3fc" opacity="0.8" />
+            <!-- Doorknob -->
+            <circle cx="212" cy="410" r="14" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+            <rect x="4" y="786" width="242" height="10" fill="#0f172a" />
+          </g>
+
+          <!-- Green Stink Smoke Drifting Under Door -->
+          <g id="s5-smoke-out" opacity="0.75">
+            <path d="M880,1295 Q680,1268 500,1300 Q340,1328 160,1306 Q60,1292 0,1315 L0,1340 Q120,1335 280,1335 Q480,1345 680,1322 Q800,1308 880,1322 Z" fill="#4ade80" opacity="0.48" />
+          </g>
+
+          <!-- ART on Right (shocked by knock, turns head toward door!) -->
+          <g transform="translate(0, 1020)">
+          <g id="s5-art" transform="translate(650, 0)">
+            <ellipse cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+            <g transform="translate(-28, 152)">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" />
+                <path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(28, 152)">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" />
+                <path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(-68, -22)">
+              <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(0, -56)">
+              <rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+              <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#161b24" opacity="0.45" />
+            </g>
+            <g transform="translate(0, -172)">
+              <g id="s5-art-head">
+                <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+                <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+                <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-44,-84 Q0,-98 44,-84 Q0,-86 -44,-84 Z" fill="#4b586e" opacity="0.7" />
+                <!-- Eyes looking left toward door on knock -->
+                <g id="s5-art-eyes-calm">
+                  <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+                  <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+                  <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+                  <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+                </g>
+                <g id="s5-art-eyes-shock" opacity="0">
+                  <circle cx="-38" cy="0" r="18" fill="#ffffff" stroke="#1b2230" stroke-width="5" />
+                  <circle cx="-44" cy="0" r="7" fill="#1b2230" />
+                  <circle cx="38" cy="0" r="18" fill="#ffffff" stroke="#1b2230" stroke-width="5" />
+                  <circle cx="32" cy="0" r="7" fill="#1b2230" />
+                  <path d="M74,-46 Q86,-26 76,-16 Q66,-26 74,-46 Z" fill="#7dd3fc" stroke="#1b2230" stroke-width="4" />
+                </g>
+                <ellipse id="s5-art-mouth" cx="0" cy="48" rx="12" ry="6" fill="#3a1c1c" stroke="#1b2230" stroke-width="5" />
+              </g>
+            </g>
+            <g transform="translate(68, -22)">
+              <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          </g>
+        </g>
+
+        <!-- PEEPHOLE CLOSE-UP VIEW (ตาแมว เห็นเป็นเงาคนดำๆ ยืนอยู่!) -->
+        <g id="s5-peephole-view" opacity="0">
+          <!-- Dark wooden door close-up surround -->
+          <rect width="1080" height="1920" fill="#2a1d14" />
+          <!-- Brass Peephole Outer Rim -->
+          <circle cx="540" cy="860" r="326" fill="#b45309" stroke="#0f172a" stroke-width="12" />
+          <circle cx="540" cy="860" r="302" fill="#78350f" stroke="#0f172a" stroke-width="8" />
+          <!-- Peephole Fisheye Interior -->
+          <g clip-path="url(#peephole-clip)">
+            <rect x="240" y="560" width="600" height="600" fill="#94a3b8" />
+            <rect x="240" y="990" width="600" height="200" fill="#475569" />
+            <!-- Eerie Dark Shadowy Figure Standing Outside (เงาคนดำๆ!) -->
+            <g id="s5-shadow-person" transform="translate(540, 880)">
+              <!-- Ponytail silhouette hint + Head + Hoodie/Body Silhouette in pure dark shadow -->
+              <path d="M55,-118 Q105,-96 96,-12 Q78,2 62,-22 Q62,-75 38,-102 Z" fill="#090d16" />
+              <circle cx="0" cy="-90" r="76" fill="#090d16" />
+              <rect x="-64" y="-18" width="128" height="210" rx="28" fill="#090d16" />
+              <rect x="-92" y="-12" width="36" height="145" rx="16" fill="#090d16" />
+              <rect x="56" y="-12" width="36" height="145" rx="16" fill="#090d16" />
+              <rect x="-46" y="182" width="36" height="130" rx="14" fill="#090d16" />
+              <rect x="10" y="182" width="36" height="130" rx="14" fill="#090d16" />
+            </g>
+            <!-- Subtle Green Stink Wisps & Fisheye Glass Vignette -->
+            <path d="M300,1030 Q420,990 540,1025 Q660,1055 780,1010 L780,1050 Q640,1080 520,1050 Q400,1025 300,1055 Z" fill="#4ade80" opacity="0.35" />
+            <circle cx="540" cy="860" r="290" fill="none" stroke="#090d16" stroke-width="50" opacity="0.55" />
+            <ellipse cx="420" cy="690" rx="64" ry="26" transform="rotate(-28 420 690)" fill="#ffffff" opacity="0.22" />
+          </g>
+        </g>
+
+        <!-- Dark Cliffhanger Blackout -->
+        <rect id="s5-blackout" width="1080" height="1920" fill="#18202c" opacity="0" />
+      </svg>
+
+      <div class="knock-badge" id="s5-knock-badge">ก๊อก! ก๊อก! ก๊อก!</div>
+
+      <!-- Cliffhanger End Card -->
+      <div class="cliff-card" id="s5-cliff">
+        <div class="cliff-top">
+          <img class="cliff-logo" src="assets/customix-logo.png" alt="CUSTOMIX" />
+          <div class="cliff-bar"></div>
+          <div class="cliff-heading">เจอกันตอนหน้า</div>
+        </div>
+
+        <div class="cliff-center">
+          <svg viewBox="0 0 520 520" width="460" height="460" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="japan-circle-clip">
+                <circle cx="260" cy="260" r="166" />
+              </clipPath>
+            </defs>
+
+            <g id="cliff-rings">
+              <circle cx="260" cy="260" r="206" fill="#323b54" stroke="#64708f" stroke-width="6" />
+              <circle cx="260" cy="260" r="172" fill="#3d4763" stroke="#8b96b3" stroke-width="4" />
+            </g>
+
+            <!-- Dark Shadowy Silhouette Centered Inside Inner Circle -->
+            <g clip-path="url(#japan-circle-clip)">
+              <g id="cliff-japan-face" transform="translate(256, 272) scale(1.25)">
+                <!-- Ponytail Silhouette -->
+                <path d="M56,-42 Q128,-24 120,96 Q98,112 78,86 Q78,10 50,-22 Z" fill="#090d16" stroke="#1e293b" stroke-width="5" />
+                <!-- Shoulders Silhouette -->
+                <path d="M-76,90 Q0,70 76,90 L94,165 L-94,165 Z" fill="#090d16" stroke="#1e293b" stroke-width="6" />
+                <!-- Head Silhouette -->
+                <rect x="-92" y="-92" width="184" height="184" rx="80" fill="#090d16" stroke="#1e293b" stroke-width="6" />
+                <!-- Subtle Question Mark on Silhouette -->
+                <text x="0" y="24" text-anchor="middle" font-size="84" font-weight="700" fill="#fcd34d" opacity="0.9">?</text>
+              </g>
+            </g>
+
+            <g transform="translate(86, 110)">
+              <path d="M0,-32 L9,-9 L32,0 L9,9 L0,32 L-9,9 L-32,0 L-9,-9 Z" fill="#fcd34d" />
+            </g>
+            <g transform="translate(442, 340)">
+              <path d="M0,-30 L8,-8 L30,0 L8,8 L0,30 L-8,8 L-30,0 L-8,-8 Z" fill="#f4977e" />
+            </g>
+            <g transform="translate(425, 118)">
+              <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z" fill="#fde68a" />
+            </g>
+            <g transform="translate(94, 370)">
+              <path d="M0,-14 L4,-4 L14,0 L4,4 L0,14 L-4,4 L-14,0 L-4,-4 Z" fill="#93c5fd" />
+            </g>
+            <circle cx="468" cy="230" r="5" fill="#cbd5e1" opacity="0.65" />
+            <circle cx="486" cy="264" r="4" fill="#cbd5e1" opacity="0.5" />
+            <circle cx="52" cy="250" r="4" fill="#cbd5e1" opacity="0.55" />
+          </svg>
+        </div>
+
+        <div class="cliff-box">ใคร! คือคนที่มาเคาะประตู</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-stage", { x: 130, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" }, 0);
+
+    // 0.0s–2.3s: Green stink smoke drifts under the door
+    tl.fromTo("#s5-smoke-out", { x: 80, opacity: 0.35 }, { x: -20, opacity: 0.85, duration: 2.3, ease: "power1.out" }, 0);
+
+    // 2.4s: KNOCK! KNOCK! KNOCK! Door shakes
+    tl.to("#s5-door", { x: 120, duration: 0.08, repeat: 5, yoyo: true }, 2.4);
+    tl.fromTo("#s5-knock-badge", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 2.4);
+    tl.to("#s5-knock-badge", { opacity: 0, duration: 0.2 }, 4.2);
+
+    // 2.9s: Camera ZOOMS tightly onto Art's shocked face (full-frame close-up!)
+    tl.set("#s5-art-eyes-calm", { opacity: 0 }, 2.65);
+    tl.set("#s5-art-eyes-shock", { opacity: 1 }, 2.65);
+    tl.to("#s5-art-mouth", { ry: 18, rx: 14, duration: 0.18 }, 2.65);
+    tl.to("#s5-stage", { scale: 3.4, x: -374, y: 108, duration: 0.55, ease: "power3.out" }, 2.9);
+
+    // 4.3s: Art turns his head to look at the door
+    tl.to("#s5-art-head", { rotation: -12, svgOrigin: "0 90", duration: 0.35, ease: "power2.out" }, 4.3);
+
+    // 5.2s–6.5s: Camera pans & zooms straight into the door's peephole!
+    tl.to("#s5-stage", { scale: 2.2, x: 420, y: 260, duration: 1.1, ease: "power2.inOut" }, 5.2);
+
+    // 6.4s: Reveal Peephole Close-Up showing the dark shadowy figure outside!
+    tl.set("#s5-stage", { scale: 1.0, x: 0, y: 0 }, 6.4);
+    tl.fromTo("#s5-peephole-view", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.35);
+    tl.to("#s5-stage", { scale: 1.08, duration: 4.5, ease: "power1.out" }, 6.7);
+
+    // 11.4s: Cut to dark cliffhanger ("ผู้หญิงคนนี้เป็นใคร? แล้วเธอต้องการอะไร? เจอกันตอนหน้าครับ")
+    tl.to("#s5-blackout", { opacity: 0.97, duration: 0.45, ease: "power2.out" }, 11.4);
+    tl.fromTo("#s5-cliff", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 11.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene5"] = tl;
+    tl.seek(0);
+  </script>
+</template>

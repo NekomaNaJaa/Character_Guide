@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #cfe0df;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 42.7%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Office team consulting characters positioned visibly on left & right of Golf, feet on y=1140 floor */
+    .team-art {
+      position: absolute;
+      left: 62px;
+      top: 850px;
+      width: 175px;
+      height: auto;
+      opacity: 0.94;
+      transform-origin: 50% 85%;
+    }
+    .team-george {
+      position: absolute;
+      left: 785px;
+      top: 840px;
+      width: 185px;
+      height: auto;
+      opacity: 0.94;
+      transform-origin: 50% 85%;
+    }
+    .desk-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .logo-wrap {
+      position: absolute;
+      left: 50%;
+      top: 175px;
+      transform: translateX(-50%);
+      width: 780px;
+      text-align: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(15, 35, 50, 0.16));
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(15, 35, 50, 0.35);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1" data-width="1080" data-height="1920">
+    <div id="s1-cam" class="cam clip" data-start="0" data-duration="4.783">
+      <!-- Customix Bright Daylight Office Background -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s1-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c3d8d9"/>
+            <stop offset="55%" stop-color="#e5ece7"/>
+            <stop offset="100%" stop-color="#f7efe2"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s1-wall)"/>
+
+        <!-- Office Windows with Daylight & Skyline -->
+        <g id="s1-windows">
+          <rect x="44" y="640" width="310" height="360" rx="18" fill="#8bb5ba" opacity="0.5"/>
+          <rect x="54" y="650" width="290" height="340" rx="12" fill="#d9eee9"/>
+          <line x1="199" y1="650" x2="199" y2="990" stroke="#9ec2c3" stroke-width="6"/>
+          <line x1="54" y1="820" x2="344" y2="820" stroke="#9ec2c3" stroke-width="5"/>
+
+          <rect x="385" y="640" width="310" height="360" rx="18" fill="#8bb5ba" opacity="0.5"/>
+          <rect x="395" y="650" width="290" height="340" rx="12" fill="#d9eee9"/>
+          <line x1="540" y1="650" x2="540" y2="990" stroke="#9ec2c3" stroke-width="6"/>
+          <line x1="395" y1="820" x2="685" y2="820" stroke="#9ec2c3" stroke-width="5"/>
+
+          <rect x="726" y="640" width="310" height="360" rx="18" fill="#8bb5ba" opacity="0.5"/>
+          <rect x="736" y="650" width="290" height="340" rx="12" fill="#d9eee9"/>
+          <line x1="881" y1="650" x2="881" y2="990" stroke="#9ec2c3" stroke-width="6"/>
+          <line x1="736" y1="820" x2="1026" y2="820" stroke="#9ec2c3" stroke-width="5"/>
+        </g>
+
+        <!-- Office Floor -->
+        <rect x="0" y="1140" width="1080" height="780" fill="#a5b6b7"/>
+        <rect x="0" y="1132" width="1080" height="14" fill="#899ea0"/>
+        <!-- Wall Customix Accent Stripe -->
+        <rect x="0" y="1020" width="1080" height="112" fill="#d4e2df" opacity="0.6"/>
+
+        <!-- Office Plant (left) & Whiteboard (right) -->
+        <g transform="translate(55, 1020)">
+          <rect x="0" y="50" width="56" height="65" rx="8" fill="#d9775e" stroke="#1e1916" stroke-width="3.5"/>
+          <path d="M28,50 C10,10 -10,20 4,0 C20,15 26,30 28,50 Z" fill="#10b981" stroke="#1e1916" stroke-width="3"/>
+          <path d="M28,50 C45,8 65,18 52,-4 C36,12 30,28 28,50 Z" fill="#059669" stroke="#1e1916" stroke-width="3"/>
+        </g>
+      </svg>
+
+      <!-- Consulting Team in Background: Art & George -->
+      <img id="s1-art" class="team-art" src="assets/art.png" alt="Art"/>
+      <img id="s1-george" class="team-george" src="assets/george.png" alt="George"/>
+
+      <!-- Shared Office Consultation Table, Laptops, Monitor & Animated Discussion Bubbles -->
+      <svg class="desk-overlay" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <!-- Table Legs & Top -->
+        <rect x="120" y="1025" width="16" height="175" rx="6" fill="#475569"/>
+        <rect x="944" y="1025" width="16" height="175" rx="6" fill="#475569"/>
+        <rect x="90" y="1005" width="900" height="32" rx="10" fill="#8b5e3c" stroke="#1e1916" stroke-width="4"/>
+        <rect x="90" y="1005" width="900" height="12" rx="6" fill="#b7845c"/>
+
+        <!-- Art's Laptop (left) -->
+        <rect x="165" y="938" width="110" height="68" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <rect x="172" y="945" width="96" height="54" rx="4" fill="#38bdf8" opacity="0.25"/>
+        <rect id="s1-code-a1" x="180" y="955" width="54" height="5" rx="2" fill="#5eead4"/>
+        <rect id="s1-code-a2" x="180" y="968" width="72" height="5" rx="2" fill="#bae6fd"/>
+        <rect id="s1-code-a3" x="180" y="981" width="42" height="5" rx="2" fill="#5eead4"/>
+
+        <!-- George's Laptop (right) -->
+        <rect x="785" y="938" width="110" height="68" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <rect x="792" y="945" width="96" height="54" rx="4" fill="#38bdf8" opacity="0.25"/>
+        <rect id="s1-code-g1" x="800" y="955" width="60" height="5" rx="2" fill="#fde047"/>
+        <rect id="s1-code-g2" x="800" y="968" width="44" height="5" rx="2" fill="#bae6fd"/>
+        <rect id="s1-code-g3" x="800" y="981" width="68" height="5" rx="2" fill="#5eead4"/>
+
+        <!-- Animated Consultation / Discussion Bubbles above Art, Chopper, George -->
+        <g transform="translate(175, 710)">
+          <g id="s1-bubble-1">
+            <rect x="0" y="0" width="84" height="44" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3.5"/>
+            <text x="42" y="30" text-anchor="middle" fill="#0d9488" font-size="22" font-weight="700">&lt;/&gt;</text>
+          </g>
+        </g>
+        <g transform="translate(740, 705)">
+          <g id="s1-bubble-2">
+            <rect x="0" y="0" width="92" height="44" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3.5"/>
+            <text x="46" y="30" text-anchor="middle" fill="#0284c7" font-size="22" font-weight="700">API ✓</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Foreground: Official Customix Logo -->
+      <div id="s1-logo" class="logo-wrap">
+        <img src="assets/intro-logo.png" alt="Customix"/>
+      </div>
+
+      <!-- Foreground: Golf -->
+      <div class="golf-wrap">
+        <div class="golf-shadow"></div>
+        <div id="s1-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="pose-0-0" src="assets/pose-0-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="pose-0-1" src="assets/pose-0-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-2" src="assets/pose-0-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-3" src="assets/pose-0-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Pull-back reveal from Scene 0's face zoom-in, then hold edge-aligned for seamless pan
+    tl.fromTo("#s1-cam", { scale: 4.2, x: 0 }, { scale: 1.0, x: 0, duration: 0.55, ease: "power3.out" }, 0);
+
+    // Hide standing Golf during the 0.75s walking transition at the end (3.583s..4.333s)
+    tl.to(".golf-wrap", { opacity: 0, duration: 0.01 }, 3.583);
+
+    // Logo entrance
+    tl.fromTo("#s1-logo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.45);
+
+    // Animated office consultation: Art leaning in, Chopper gesturing, George nodding & typing
+    tl.fromTo("#s1-art", { rotate: 0, x: 0 }, { rotate: 3.5, x: 10, duration: 1.4, ease: "power1.inOut" }, 0.4);
+    tl.to("#s1-art", { rotate: -1, x: 4, duration: 1.5, ease: "power1.inOut" }, 1.8);
+
+    tl.fromTo("#s1-chopper-arm", { rotate: 0 }, { rotate: -14, duration: 0.8, ease: "power2.out" }, 0.6);
+    tl.to("#s1-chopper-arm", { rotate: 4, duration: 0.9, ease: "power1.inOut" }, 1.4);
+    tl.to("#s1-chopper-arm", { rotate: -10, duration: 0.9, ease: "power1.inOut" }, 2.3);
+
+    tl.fromTo("#s1-george", { rotate: 0, x: 0 }, { rotate: -3.5, x: -10, duration: 1.3, ease: "power1.inOut" }, 0.5);
+    tl.to("#s1-george", { rotate: 1.5, x: -3, duration: 1.4, ease: "power1.inOut" }, 1.8);
+
+    // Code lines activity
+    tl.fromTo("#s1-code-a2", { scaleX: 0.4 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 0.5);
+    tl.fromTo("#s1-code-g2", { scaleX: 0.3 }, { scaleX: 1.1, duration: 0.9, ease: "power2.out" }, 1.0);
+
+    // Discussion bubbles popping up sequentially
+    tl.fromTo("#s1-bubble-1", { opacity: 0, y: 18, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.7);
+    tl.fromTo("#s1-bubble-2", { opacity: 0, y: 18, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.5);
+
+    // Golf lip-sync (local 0s corresponds to video 5.75s -> story 4.875s)
+    const golfWrap = document.getElementById("s1-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 4.333,
+      duration: 4.333,
+      ease: "none",
+      onUpdate() {
+        const videoT = 5.75 + state.t;
+        const storyT = Math.max(0, videoT - 0.875);
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.story) || [];
+        const k = Math.floor(Math.floor(storyT * 10) * 2.4);
+        const m = k >= 0 && k < mouthArr.length ? mouthArr[k] : 0;
+        showGolf(`pose-0-${m}`);
+      }
+    }, 0);
+
+    window.__timelines["scene-1"] = tl;
+  </script>
+</template>

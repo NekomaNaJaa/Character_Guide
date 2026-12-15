@@ -1,0 +1,480 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #102338;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Meeting participants seated around the conference table, feet on y=1230 floor */
+    .meet-art {
+      position: absolute;
+      left: 75px;
+      top: 960px;
+      width: 165px;
+      height: auto;
+      opacity: 0.96;
+      overflow: visible;
+    }
+    .meet-tuk {
+      position: absolute;
+      left: 225px;
+      top: 948px;
+      width: 165px;
+      height: auto;
+      opacity: 0.96;
+      overflow: visible;
+    }
+    .meet-george {
+      position: absolute;
+      left: 785px;
+      top: 948px;
+      width: 170px;
+      height: auto;
+      opacity: 0.96;
+      overflow: visible;
+    }
+    .table-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .panel-stage {
+      position: absolute;
+      left: 0;
+      top: 110px;
+      width: 1080px;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 32px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 0 46px;
+    }
+    .svc-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .mini-ui {
+      width: 124px;
+      height: 110px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-bar {
+      height: 18px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 6px;
+    }
+    .m-dot { width: 5px; height: 5px; border-radius: 50%; background: #94a3b8; }
+    .svc-name { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .svc-sub { font-size: 20px; color: #475569; }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(5, 14, 26, 0.45);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5" data-width="1080" data-height="1920">
+    <div id="s5-cam" class="cam clip" data-start="0" data-duration="7.325">
+      <!-- Customix Glass Meeting Room Background -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-wall" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#0f2238"/>
+            <stop offset="55%" stop-color="#1b3a5c"/>
+            <stop offset="100%" stop-color="#0d1b2d"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s5-wall)"/>
+
+        <!-- Glass Meeting Room Partition & Presentation TV -->
+        <rect x="44" y="645" width="992" height="585" rx="20" fill="#162d47" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="5"/>
+        <rect x="64" y="665" width="952" height="545" rx="14" fill="#1d3856"/>
+
+        <!-- Presentation TV Screen on Meeting Room Wall -->
+        <g transform="translate(300, 690)">
+          <rect x="0" y="0" width="480" height="200" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+          <rect x="12" y="12" width="456" height="176" rx="8" fill="#132b44"/>
+          <rect x="30" y="28" width="120" height="62" rx="8" fill="#2563eb" opacity="0.8"/>
+          <rect x="168" y="28" width="120" height="62" rx="8" fill="#0d9488" opacity="0.8"/>
+          <rect x="306" y="28" width="142" height="62" rx="8" fill="#7c3aed" opacity="0.8"/>
+          <rect id="s5-tv-bar" x="30" y="112" width="418" height="14" rx="7" fill="#22d3ee" opacity="0.75"/>
+          <rect x="30" y="140" width="290" height="10" rx="5" fill="#64748b"/>
+        </g>
+
+        <!-- Floor -->
+        <rect x="0" y="1230" width="1080" height="690" fill="#102133"/>
+        <rect x="0" y="1222" width="1080" height="10" fill="#25486b"/>
+      </svg>
+
+      <!-- Customix Team Seated in Meeting: Hybrid Original-PNG Art, Tuk, George -->
+      <svg id="s5-art" class="meet-art" viewBox="0 0 611 1100" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <clipPath id="s5-art-ll"><rect x="180" y="745" width="126" height="300"/></clipPath>
+          <clipPath id="s5-art-rl"><rect x="306" y="745" width="126" height="300"/></clipPath>
+          <clipPath id="s5-art-hd"><rect x="0" y="0" width="611" height="420"/></clipPath>
+        </defs>
+        <ellipse cx="305" cy="1050" rx="125" ry="26" fill="rgba(5, 12, 24, 0.35)"/>
+        <g transform="translate(262, 750)">
+          <g id="s5-art-leg-l">
+            <g transform="translate(-262, -750)">
+              <image href="assets/art.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-art-ll)"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(348, 750)">
+          <g id="s5-art-leg-r">
+            <g transform="translate(-348, -750)">
+              <image href="assets/art.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-art-rl)"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(192, 495)">
+          <g id="s5-art-arm-l">
+            <rect x="-26" y="55" width="52" height="115" rx="26" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-30" y="-22" width="60" height="105" rx="30" fill="#252c38" stroke="#1b2430" stroke-width="14"/>
+            <circle cx="0" cy="175" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+          </g>
+        </g>
+        <g transform="translate(418, 495)">
+          <g id="s5-art-arm-r">
+            <rect x="-26" y="55" width="52" height="115" rx="26" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-30" y="-22" width="60" height="105" rx="30" fill="#252c38" stroke="#1b2430" stroke-width="14"/>
+            <circle cx="0" cy="175" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+          </g>
+        </g>
+        <rect x="190" y="432" width="230" height="320" rx="64" fill="#252c38" stroke="#1b2430" stroke-width="14"/>
+        <path d="M260,438 Q305,478 350,438" fill="none" stroke="#475569" stroke-width="11" stroke-linecap="round"/>
+        <g transform="translate(305, 250)">
+          <g id="s5-art-head">
+            <g transform="translate(-305, -250)">
+              <image href="assets/art.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-art-hd)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <svg id="s5-tuk" class="meet-tuk" viewBox="0 0 611 1100" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <clipPath id="s5-tuk-ll"><rect x="200" y="908" width="106" height="145"/></clipPath>
+          <clipPath id="s5-tuk-rl"><rect x="306" y="908" width="106" height="145"/></clipPath>
+          <clipPath id="s5-tuk-hd"><polygon points="0,0 611,0 611,648 432,648 432,462 0,462"/></clipPath>
+        </defs>
+        <ellipse cx="305" cy="1050" rx="115" ry="24" fill="rgba(5, 12, 24, 0.35)"/>
+        <g transform="translate(270, 912)">
+          <g id="s5-tuk-leg-l">
+            <g transform="translate(-270, -912)">
+              <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-tuk-ll)"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(340, 912)">
+          <g id="s5-tuk-leg-r">
+            <g transform="translate(-340, -912)">
+              <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-tuk-rl)"/>
+            </g>
+          </g>
+        </g>
+        <path d="M206,742 L404,742 L422,916 Q305,930 188,916 Z" fill="#1e2530" stroke="#1b2430" stroke-width="14" stroke-linejoin="round"/>
+        <g transform="translate(206, 520)">
+          <g id="s5-tuk-arm-l">
+            <rect x="-26" y="-22" width="54" height="136" rx="26" fill="#f9a8d4" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-25" y="102" width="50" height="24" rx="7" fill="#f8fafc" stroke="#1b2430" stroke-width="10"/>
+            <circle cx="0" cy="148" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="13"/>
+          </g>
+        </g>
+        <g transform="translate(404, 520)">
+          <g id="s5-tuk-arm-r">
+            <rect x="-26" y="-22" width="54" height="136" rx="26" fill="#f9a8d4" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-25" y="102" width="50" height="24" rx="7" fill="#f8fafc" stroke="#1b2430" stroke-width="10"/>
+            <line x1="0" y1="148" x2="36" y2="208" stroke="#38bdf8" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="0" cy="148" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="13"/>
+          </g>
+        </g>
+        <rect x="218" y="472" width="174" height="278" rx="34" fill="#f8fafc" stroke="#1b2430" stroke-width="13"/>
+        <path d="M206,472 L278,472 L292,742 L206,742 Q192,615 206,472 Z" fill="#f9a8d4" stroke="#1b2430" stroke-width="13" stroke-linejoin="round"/>
+        <path d="M404,472 L332,472 L318,742 L404,742 Q418,615 404,472 Z" fill="#f9a8d4" stroke="#1b2430" stroke-width="13" stroke-linejoin="round"/>
+        <polygon points="248,472 292,472 268,576 226,554" fill="#f472b6" stroke="#1b2430" stroke-width="10" stroke-linejoin="round"/>
+        <polygon points="362,472 318,472 342,576 384,554" fill="#f472b6" stroke="#1b2430" stroke-width="10" stroke-linejoin="round"/>
+        <polygon points="264,472 298,496 266,524" fill="#f8fafc" stroke="#1b2430" stroke-width="9" stroke-linejoin="round"/>
+        <polygon points="346,472 312,496 344,524" fill="#f8fafc" stroke="#1b2430" stroke-width="9" stroke-linejoin="round"/>
+        <circle cx="305" cy="642" r="11" fill="#f8fafc" stroke="#1b2430" stroke-width="8"/>
+        <g transform="translate(305, 290)">
+          <g id="s5-tuk-head">
+            <g transform="translate(-305, -290)">
+              <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-tuk-hd)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <svg id="s5-george" class="meet-george" viewBox="0 0 611 1100" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <clipPath id="s5-george-ll"><rect x="180" y="745" width="126" height="300"/></clipPath>
+          <clipPath id="s5-george-rl"><rect x="306" y="745" width="126" height="300"/></clipPath>
+          <clipPath id="s5-george-hd"><rect x="0" y="0" width="611" height="420"/></clipPath>
+        </defs>
+        <ellipse cx="305" cy="1050" rx="125" ry="26" fill="rgba(5, 12, 24, 0.35)"/>
+        <g transform="translate(262, 750)">
+          <g id="s5-george-leg-l">
+            <g transform="translate(-262, -750)">
+              <image href="assets/george.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-george-ll)"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(348, 750)">
+          <g id="s5-george-leg-r">
+            <g transform="translate(-348, -750)">
+              <image href="assets/george.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-george-rl)"/>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(192, 495)">
+          <g id="s5-george-arm-l">
+            <rect x="-26" y="55" width="52" height="115" rx="26" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-30" y="-22" width="60" height="105" rx="30" fill="#f8fafc" stroke="#1b2430" stroke-width="14"/>
+            <circle cx="0" cy="175" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+          </g>
+        </g>
+        <g transform="translate(418, 495)">
+          <g id="s5-george-arm-r">
+            <rect x="-26" y="55" width="52" height="115" rx="26" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+            <rect x="-30" y="-22" width="60" height="105" rx="30" fill="#f8fafc" stroke="#1b2430" stroke-width="14"/>
+            <circle cx="0" cy="175" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="14"/>
+          </g>
+        </g>
+        <rect x="190" y="432" width="230" height="320" rx="64" fill="#f8fafc" stroke="#1b2430" stroke-width="14"/>
+        <path d="M260,438 Q305,478 350,438" fill="none" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round"/>
+        <g transform="translate(305, 250)">
+          <g id="s5-george-head">
+            <g transform="translate(-305, -250)">
+              <image href="assets/george.png" x="0" y="0" width="611" height="1100" clip-path="url(#s5-george-hd)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Conference Table, Laptops, Coffee Mugs & Discussion Bubbles -->
+      <svg class="table-overlay" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <!-- Conference Table -->
+        <rect x="85" y="1095" width="16" height="145" rx="6" fill="#334155"/>
+        <rect x="979" y="1095" width="16" height="145" rx="6" fill="#334155"/>
+        <rect x="60" y="1075" width="960" height="32" rx="12" fill="#946846" stroke="#1e1916" stroke-width="4"/>
+        <rect x="60" y="1075" width="960" height="11" rx="6" fill="#be8d66"/>
+
+        <!-- Laptops & Notebooks on Meeting Table (slim profile so team faces & arms show clearly) -->
+        <rect x="115" y="1051" width="95" height="25" rx="6" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+        <rect x="245" y="1055" width="76" height="20" rx="5" fill="#e2e8f0" stroke="#1e1916" stroke-width="2.5"/>
+        <rect x="730" y="1055" width="76" height="20" rx="5" fill="#fef3c7" stroke="#1e1916" stroke-width="2.5"/>
+        <rect x="850" y="1051" width="95" height="25" rx="6" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+
+        <!-- Discussion Bubbles -->
+        <g transform="translate(155, 765)">
+          <g id="s5-bub-1">
+            <rect x="0" y="0" width="96" height="42" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3"/>
+            <text x="48" y="29" text-anchor="middle" fill="#0284c7" font-size="20" font-weight="700">UI / App</text>
+          </g>
+        </g>
+        <g transform="translate(790, 760)">
+          <g id="s5-bub-2">
+            <rect x="0" y="0" width="96" height="42" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3"/>
+            <text x="48" y="29" text-anchor="middle" fill="#0d9488" font-size="20" font-weight="700">Plan ✓</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Foreground UI: 4 Real Mini-UI Service Cards -->
+      <div class="panel-stage" data-layout-ignore="true">
+        <div class="kicker">เว็บไซต์ แอป และระบบ</div>
+        <div class="title">งานที่เราทำ</div>
+        <div class="grid">
+          <div id="s5-c1" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;background:#eff6ff;flex:1;">
+                <div style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:4px;">COMPANY.CO</div>
+                <div style="height:26px;border-radius:5px;background:#2563eb;margin-bottom:6px;"></div>
+                <div style="display:flex;gap:4px;">
+                  <div style="flex:1;height:20px;border-radius:4px;background:#bfdbfe;"></div>
+                  <div style="flex:1;height:20px;border-radius:4px;background:#bfdbfe;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">เว็บไซต์ธุรกิจ</div><div class="svc-sub">ข้อมูลธุรกิจและบริการ</div></div>
+          </div>
+
+          <div id="s5-c2" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;flex:1;display:flex;gap:6px;align-items:center;">
+                <div style="width:44px;height:56px;border-radius:6px;background:#dbeafe;border:1px solid #93c5fd;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:700;color:#2563eb;margin-bottom:4px;">฿490</div>
+                  <div style="padding:3px 6px;border-radius:4px;background:#10b981;color:#fff;font-size:10px;font-weight:700;text-align:center;">สั่งซื้อ</div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">ร้านค้าออนไลน์</div><div class="svc-sub">เลือกสินค้าและสั่งซื้อ</div></div>
+          </div>
+
+          <div id="s5-c3" class="svc-card">
+            <div class="mini-ui" style="align-items:center;justify-content:center;background:#e2e8f0;">
+              <div style="width:54px;height:94px;border-radius:10px;background:#0f172a;padding:5px;display:flex;flex-direction:column;">
+                <div style="flex:1;border-radius:6px;background:#ffffff;padding:5px;">
+                  <div style="height:18px;border-radius:4px;background:#38bdf8;margin-bottom:4px;"></div>
+                  <div style="height:14px;border-radius:3px;background:#e2e8f0;margin-bottom:4px;"></div>
+                  <div style="height:14px;border-radius:3px;background:#e2e8f0;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">แอปมือถือ</div><div class="svc-sub">Android และ iOS</div></div>
+          </div>
+
+          <div id="s5-c4" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;flex:1;display:flex;flex-direction:column;gap:6px;">
+                <div style="height:46px;border-radius:6px;background:#1e3a8a;display:flex;align-items:center;justify-content:center;color:#38bdf8;font-size:18px;">▶</div>
+                <div style="height:7px;border-radius:4px;background:#e2e8f0;overflow:hidden;">
+                  <div style="width:65%;height:100%;background:#10b981;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">ระบบเรียนออนไลน์</div><div class="svc-sub">เปิดบทเรียนและลงคอร์ส</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground: Golf -->
+      <div class="golf-wrap">
+        <div id="s5-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="pose-0-0" src="assets/pose-0-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="pose-0-1" src="assets/pose-0-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-2" src="assets/pose-0-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-3" src="assets/pose-0-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-cam", { scale: 1.04, x: 10 }, { scale: 1.0, x: -16, duration: 7.325, ease: "none" }, 0);
+    tl.fromTo(".golf-wrap", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.75);
+    tl.to(".golf-wrap", { opacity: 0, duration: 0.01 }, 6.575);
+
+    // Meeting animations: articulated team raising arms above table & pointing toward TV (arms only)
+    tl.to("#s5-art-arm-r", { rotate: -120, duration: 0.45, ease: "power2.out", transformOrigin: "0px 0px" }, 0.7);
+    tl.to("#s5-art-arm-r", { rotate: -138, duration: 0.35, ease: "sine.inOut", repeat: 9, yoyo: true, transformOrigin: "0px 0px" }, 1.2);
+    tl.to("#s5-art-arm-l", { rotate: 112, duration: 0.45, ease: "power2.out", transformOrigin: "0px 0px" }, 1.1);
+    tl.to("#s5-art-arm-l", { rotate: 128, duration: 0.4, ease: "sine.inOut", repeat: 8, yoyo: true, transformOrigin: "0px 0px" }, 1.6);
+
+    tl.to("#s5-tuk-arm-r", { rotate: -126, duration: 0.45, ease: "power2.out", transformOrigin: "0px 0px" }, 1.0);
+    tl.to("#s5-tuk-arm-r", { rotate: -144, duration: 0.38, ease: "sine.inOut", repeat: 9, yoyo: true, transformOrigin: "0px 0px" }, 1.5);
+    tl.to("#s5-tuk-arm-l", { rotate: 24, duration: 0.32, ease: "sine.inOut", repeat: 12, yoyo: true, transformOrigin: "0px 0px" }, 0.9);
+
+    tl.to("#s5-george-arm-l", { rotate: 122, duration: 0.45, ease: "power2.out", transformOrigin: "0px 0px" }, 1.3);
+    tl.to("#s5-george-arm-l", { rotate: 142, duration: 0.38, ease: "sine.inOut", repeat: 8, yoyo: true, transformOrigin: "0px 0px" }, 1.8);
+    tl.to("#s5-george-arm-r", { rotate: -115, duration: 0.45, ease: "power2.out", transformOrigin: "0px 0px" }, 2.0);
+    tl.to("#s5-george-arm-r", { rotate: -132, duration: 0.4, ease: "sine.inOut", repeat: 6, yoyo: true, transformOrigin: "0px 0px" }, 2.5);
+    tl.fromTo("#s5-tv-bar", { scaleX: 0.35 }, { scaleX: 1, duration: 2.5, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s5-bub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 1.1);
+    tl.fromTo("#s5-bub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.2);
+    tl.to("#s5-bub-1", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 3.6);
+    tl.to("#s5-bub-2", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, 4.6);
+
+    tl.fromTo("#s5-c1", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+    tl.fromTo("#s5-c2", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.6);
+    tl.fromTo("#s5-c3", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.6);
+    tl.fromTo("#s5-c4", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.8);
+
+    const golfWrap = document.getElementById("s5-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 7.325,
+      duration: 7.325,
+      ease: "none",
+      onUpdate() {
+        const videoT = 41.690 + state.t;
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.video) || [];
+        const k = Math.floor(videoT * 30);
+        const m = k >= 0 && k < mouthArr.length ? mouthArr[k] : 0;
+        showGolf(`pose-0-${m}`);
+      }
+    }, 0);
+
+    window.__timelines["scene-5"] = tl;
+  </script>
+</template>

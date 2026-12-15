@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "LeelawadeeCustom";
+        src: url("assets/fonts/leelawad.ttf") format("truetype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "LeelawadeeCustom";
+        src: url("assets/fonts/leelawdb.ttf") format("truetype");
+        font-weight: 700;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #070b14;
+        font-family: "LeelawadeeCustom", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #070b14;
+      }
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #captions {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 50;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="82.00"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-layout-allow-overlap="true"
+    >
+      <!-- Scene 1: เปิดแฟ้มต้องสาป (0.00..12.00) -->
+      <div
+        id="scene-1"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="scene-1"
+        data-composition-src="compositions/scene-1.html"
+        data-start="0"
+        data-duration="12.00"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 2: คืนที่ทุกอย่างเริ่มผิดปกติ (12.00..27.50) -->
+      <div
+        id="scene-2"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="scene-2"
+        data-composition-src="compositions/scene-2.html"
+        data-start="12.00"
+        data-duration="15.50"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 3: สิ่งที่มองไม่เห็น (27.50..43.00) -->
+      <div
+        id="scene-3"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="scene-3"
+        data-composition-src="compositions/scene-3.html"
+        data-start="27.50"
+        data-duration="15.50"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 4: ผีที่อยู่ในระบบ (43.00..61.50) -->
+      <div
+        id="scene-4"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="scene-4"
+        data-composition-src="compositions/scene-4.html"
+        data-start="43.00"
+        data-duration="18.50"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 5: จุดพีคและ Cliffhanger (61.50..82.00) -->
+      <div
+        id="scene-5"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="scene-5"
+        data-composition-src="compositions/scene-5.html"
+        data-start="61.50"
+        data-duration="20.50"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Captions Overlay -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="82.00"
+        data-track-index="3"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        data-layout-ignore="true"
+      ></div>
+
+      <!-- BGM Tracks (Stops abruptly at 35.85s right before Ghost reveal!) -->
+      <audio id="bgm-1" class="clip" src="assets/audio/bgm_dark_drone.mp3" data-start="0" data-duration="21.80" data-volume="0.22" data-fade-in="0.8" data-fade-out="0.8" data-track-index="4"></audio>
+      <audio id="bgm-2" class="clip" src="assets/audio/bgm_tense_pulse.mp3" data-start="21.00" data-duration="14.85" data-volume="0.20" data-fade-in="0.6" data-fade-out="0.15" data-track-index="7"></audio>
+      <audio id="bgm-3" class="clip" src="assets/audio/bgm_dark_drone.mp3" data-start="43.00" data-duration="21.80" data-volume="0.18" data-fade-in="0.8" data-fade-out="0.8" data-track-index="4"></audio>
+      <audio id="bgm-4" class="clip" src="assets/audio/bgm_tense_pulse.mp3" data-start="64.00" data-duration="18.00" data-volume="0.20" data-fade-in="0.5" data-fade-out="1.5" data-track-index="7"></audio>
+
+      <!-- Voiceover Tracks -->
+      <audio id="vo-s1-narrator" class="clip" src="assets/audio/vo_s1_narrator.mp3" data-start="1.80" data-duration="8.627" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s2-owner" class="clip" src="assets/audio/vo_s2_owner.mp3" data-start="14.00" data-duration="6.624" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s3-owner" class="clip" src="assets/audio/vo_s3_owner.mp3" data-start="31.60" data-duration="3.600" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s4-narrator" class="clip" src="assets/audio/vo_s4_narrator.mp3" data-start="43.80" data-duration="6.960" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s5-owner" class="clip" src="assets/audio/vo_s5_owner.mp3" data-start="64.80" data-duration="3.932" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s5-narrator-1" class="clip" src="assets/audio/vo_s5_narrator_1.mp3" data-start="69.00" data-duration="3.120" data-volume="1.0" data-track-index="5"></audio>
+      <audio id="vo-s5-narrator-2" class="clip" src="assets/audio/vo_s5_narrator_2.mp3" data-start="72.40" data-duration="5.006" data-volume="1.0" data-track-index="5"></audio>
+
+      <!-- SFX Tracks -->
+      <audio id="sfx-page-turn" class="clip" src="assets/audio/sfx_page_turn.mp3" data-start="0.40" data-duration="3.48" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/audio/sfx_whoosh.mp3" data-start="11.85" data-duration="0.80" data-volume="0.40" data-track-index="8"></audio>
+      <audio id="sfx-clock-typing" class="clip" src="assets/audio/sfx_clock_typing.mp3" data-start="12.20" data-duration="4.48" data-volume="0.42" data-track-index="6"></audio>
+      <audio id="sfx-glitch-s2" class="clip" src="assets/audio/sfx_glitch.mp3" data-start="21.00" data-duration="1.48" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/audio/sfx_whoosh.mp3" data-start="27.35" data-duration="0.80" data-volume="0.40" data-track-index="8"></audio>
+      <audio id="sfx-footsteps" class="clip" src="assets/audio/sfx_footsteps_metal.mp3" data-start="27.80" data-duration="3.48" data-volume="0.55" data-track-index="6"></audio>
+      <audio id="sfx-boom-stinger" class="clip" src="assets/audio/sfx_boom_stinger.mp3" data-start="36.00" data-duration="2.48" data-volume="0.82" data-track-index="6"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/audio/sfx_whoosh.mp3" data-start="42.85" data-duration="0.80" data-volume="0.40" data-track-index="8"></audio>
+      <audio id="sfx-glitch-s4a" class="clip" src="assets/audio/sfx_glitch.mp3" data-start="51.00" data-duration="1.48" data-volume="0.45" data-track-index="6"></audio>
+      <audio id="sfx-phone-s4" class="clip" src="assets/audio/sfx_phone_ring.mp3" data-start="53.20" data-duration="3.00" data-volume="0.38" data-track-index="6"></audio>
+      <audio id="sfx-whoosh-4" class="clip" src="assets/audio/sfx_whoosh.mp3" data-start="61.35" data-duration="0.80" data-volume="0.40" data-track-index="8"></audio>
+      <audio id="sfx-glitch-s5" class="clip" src="assets/audio/sfx_glitch.mp3" data-start="62.20" data-duration="1.48" data-volume="0.58" data-track-index="6"></audio>
+      <audio id="sfx-phone-s5" class="clip" src="assets/audio/sfx_phone_ring.mp3" data-start="63.30" data-duration="2.40" data-volume="0.52" data-track-index="8"></audio>
+      <audio id="sfx-book-slam" class="clip" src="assets/audio/sfx_book_slam.mp3" data-start="74.50" data-duration="2.48" data-volume="0.78" data-track-index="6"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const master = gsap.timeline({ paused: true });
+
+      // Velocity-matched transitions at every scene seam
+      master.to("#scene-1", { x: -130, duration: 0.24, ease: "power4.in" }, 11.76);
+      master.fromTo("#scene-2", { x: 130 }, { x: 0, duration: 0.24, ease: "power4.out" }, 12.00);
+
+      master.to("#scene-2", { x: -130, duration: 0.24, ease: "power4.in" }, 27.26);
+      master.fromTo("#scene-3", { x: 130 }, { x: 0, duration: 0.24, ease: "power4.out" }, 27.50);
+
+      master.to("#scene-3", { x: -130, duration: 0.24, ease: "power4.in" }, 42.76);
+      master.fromTo("#scene-4", { x: 130 }, { x: 0, duration: 0.24, ease: "power4.out" }, 43.00);
+
+      master.to("#scene-4", { x: -130, duration: 0.24, ease: "power4.in" }, 61.26);
+      master.fromTo("#scene-5", { x: 130 }, { x: 0, duration: 0.24, ease: "power4.out" }, 61.50);
+
+      window.__timelines["main"] = master;
+    </script>
+  </body>
+</html>

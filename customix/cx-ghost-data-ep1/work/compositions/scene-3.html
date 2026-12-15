@@ -1,0 +1,307 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0b111e;
+      font-family: "LeelawadeeCustom", sans-serif;
+      perspective: 1400px;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .bg-oversize {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+    }
+    .scene-pill {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      transform: translateX(-50%);
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(250, 204, 21, 0.5);
+      color: #fde047;
+      font-size: 30px;
+      font-weight: 700;
+      z-index: 25;
+      white-space: nowrap;
+    }
+    .clipboard-card {
+      position: absolute;
+      right: 75px;
+      top: 260px;
+      width: 390px;
+      padding: 24px 26px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 3px solid #4ade80;
+      color: #f8fafc;
+      z-index: 22;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    .cb-title { font-size: 24px; color: #94a3b8; font-weight: 700; }
+    .cb-val { font-size: 48px; color: #4ade80; font-weight: 700; margin: 6px 0; }
+    .cb-vs { font-size: 26px; color: #f87171; font-weight: 700; }
+
+    .char-slot {
+      position: absolute;
+      left: 200px;
+      top: 760px;
+      width: 400px;
+      height: 720px;
+      overflow: visible;
+      z-index: 15;
+    }
+    .ghost-shadow {
+      position: absolute;
+      left: 520px;
+      top: 640px;
+      width: 380px;
+      height: 720px;
+      z-index: 12;
+      opacity: 0;
+    }
+    .red-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.28);
+      z-index: 32;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bottom-scrim {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 430px;
+      background: linear-gradient(180deg, rgba(11, 17, 30, 0) 0%, rgba(11, 17, 30, 0.85) 100%);
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3" data-width="1080" data-height="1920" data-layout-allow-overlap="true">
+    <div id="cam">
+      <!-- Dark Warehouse Background -->
+      <svg class="bg-oversize" viewBox="-360 -180 1800 2280">
+        <defs>
+          <radialGradient id="s3-lamp" cx="50%" cy="28%" r="48%">
+            <stop offset="0%" stop-color="#fde047" stop-opacity="0.16" />
+            <stop offset="65%" stop-color="#1e293b" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#070b14" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="-360" y="-180" width="1800" height="2280" fill="#0b111e" />
+        <rect x="-360" y="-180" width="1800" height="2280" fill="url(#s3-lamp)" />
+
+        <!-- Concrete Warehouse Floor -->
+        <rect x="-360" y="1320" width="1800" height="780" fill="#111827" />
+        <line x1="-360" y1="1320" x2="1440" y2="1320" stroke="#334155" stroke-width="6" />
+
+        <!-- Hanging Flickering Lamp -->
+        <line x1="540" y1="-180" x2="540" y2="210" stroke="#475569" stroke-width="6" />
+        <polygon points="480,250 600,250 565,205 515,205" fill="#334155" stroke="#0f172a" stroke-width="5" />
+        <ellipse id="lamp-glow" cx="540" cy="255" rx="34" ry="12" fill="#fef08a" opacity="0.85" />
+
+        <!-- Tall Metal Shelving Rack (Right / Center-Right) -->
+        <g id="warehouse-rack">
+          <!-- Uprights -->
+          <rect x="460" y="340" width="22" height="980" fill="#334155" stroke="#0f172a" stroke-width="5" />
+          <rect x="960" y="340" width="22" height="980" fill="#334155" stroke="#0f172a" stroke-width="5" />
+          <!-- Shelf Beams -->
+          <rect x="460" y="460" width="522" height="18" fill="#475569" stroke="#0f172a" stroke-width="4" />
+          <rect x="460" y="720" width="522" height="18" fill="#475569" stroke="#0f172a" stroke-width="4" />
+          <rect x="460" y="980" width="522" height="18" fill="#475569" stroke="#0f172a" stroke-width="4" />
+          <rect x="460" y="1240" width="522" height="18" fill="#475569" stroke="#0f172a" stroke-width="4" />
+
+          <!-- Remaining Boxes on Top Shelf -->
+          <rect x="500" y="370" width="110" height="90" rx="6" fill="#92400e" stroke="#0f172a" stroke-width="5" />
+          <rect x="630" y="370" width="110" height="90" rx="6" fill="#78350f" stroke="#0f172a" stroke-width="5" />
+
+          <!-- Empty Dashed Box Outlines (Missing Stock!) -->
+          <rect x="500" y="615" width="120" height="100" rx="6" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="12 8" opacity="0.8" />
+          <rect x="645" y="615" width="120" height="100" rx="6" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="12 8" opacity="0.8" />
+          <rect x="790" y="615" width="120" height="100" rx="6" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="12 8" opacity="0.8" />
+          <text x="580" y="675" fill="#f87171" font-size="28" font-weight="700" data-layout-ignore="true">EMPTY?! (หายไปไหน)</text>
+
+          <!-- Bottom Shelf Box -->
+          <rect x="800" y="1140" width="130" height="100" rx="6" fill="#92400e" stroke="#0f172a" stroke-width="5" />
+        </g>
+      </svg>
+
+      <!-- Dark Shadowy Ghost Silhouette Behind Rack -->
+      <div id="ghost-shadow" class="ghost-shadow">
+        <svg viewBox="0 0 380 720" width="380" height="720" style="overflow:visible;">
+          <defs>
+            <radialGradient id="ghost-aura" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="190" cy="280" r="220" fill="url(#ghost-aura)" />
+          <!-- Hooded Shadow Figure -->
+          <path d="M190,60 C110,60 75,145 80,235 L40,620 Q110,660 190,635 Q270,660 340,620 L300,235 C305,145 270,60 190,60 Z" fill="#020617" stroke="#1e293b" stroke-width="6" />
+          <!-- Glowing Eyes -->
+          <ellipse cx="155" cy="185" rx="14" ry="8" fill="#ef4444" />
+          <ellipse cx="225" cy="185" rx="14" ry="8" fill="#ef4444" />
+          <circle cx="155" cy="185" r="5" fill="#fef2f2" />
+          <circle cx="225" cy="185" r="5" fill="#fef2f2" />
+        </svg>
+      </div>
+
+      <!-- Golf Walking & Reacting (Front-Arm Layering with Clipboard) -->
+      <div id="golf-slot" class="char-slot">
+        <svg viewBox="0 0 400 720" width="400" height="720" style="overflow:visible;">
+          <defs>
+            <linearGradient id="s3-jeans" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6d8091" />
+              <stop offset="45%" stop-color="#b4c5d2" />
+              <stop offset="100%" stop-color="#657889" />
+            </linearGradient>
+          </defs>
+          <g id="golf-character" transform="translate(200, 340)">
+            <ellipse cx="0" cy="340" rx="82" ry="20" fill="#020617" opacity="0.45" />
+            <g transform="translate(-28, 152)"><g id="golf-leg-l">
+              <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#s3-jeans)" stroke="#0f172a" stroke-width="8" />
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#0f172a" stroke-width="7" />
+            </g></g>
+            <g transform="translate(28, 152)"><g id="golf-leg-r">
+              <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#s3-jeans)" stroke="#0f172a" stroke-width="8" />
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#0f172a" stroke-width="7" />
+            </g></g>
+            <g transform="translate(0, -56)"><g id="golf-torso">
+              <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#0f172a" stroke-width="8" />
+              <path d="M-8,84 L-44,0 Q-74,0 -74,32 L-74,174 Q-74,206 -42,206 L-8,206 Z" fill="#64748b" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+              <path d="M8,84 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L8,206 Z" fill="#64748b" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+            </g></g>
+            <g transform="translate(0, -172)"><g id="golf-head">
+              <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#0f172a" stroke-width="8" />
+              <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#0f172a" stroke-width="8" />
+              <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#0f172a" stroke-width="9" />
+              <path d="M-100,-18 C-108,-88 -58,-122 0,-122 C58,-122 108,-88 100,-18 C88,-32 76,-34 64,-30 C44,-44 20,-48 -6,-34 C-32,-46 -58,-44 -76,-28 C-86,-34 -94,-28 -100,-18 Z" fill="#1c212b" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+              <g id="golf-eyes">
+                <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+                <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+                <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+                <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+              </g>
+              <path id="golf-mouth-closed" d="M-20,44 Q0,40 20,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+              <g id="golf-mouth-open" opacity="0">
+                <ellipse cx="0" cy="46" rx="22" ry="16" fill="#991b1b" stroke="#1b2230" stroke-width="6" />
+                <ellipse cx="0" cy="54" rx="12" ry="6" fill="#f472b6" />
+              </g>
+            </g></g>
+            <g transform="translate(68, -22)"><g id="golf-arm-r">
+              <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#0f172a" stroke-width="8" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#0f172a" stroke-width="7" />
+            </g></g>
+            <!-- Front-Arm Layering: Left Arm holding Clipboard -->
+            <g transform="translate(-68, -22)"><g id="golf-arm-l">
+              <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#0f172a" stroke-width="8" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#0f172a" stroke-width="7" />
+              <!-- Clipboard Prop -->
+              <rect x="-26" y="88" width="66" height="84" rx="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="5" transform="rotate(-14 0 112)" />
+              <rect x="-12" y="82" width="38" height="12" rx="4" fill="#475569" stroke="#0f172a" stroke-width="4" transform="rotate(-14 0 112)" />
+            </g></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="scene-pill">สิ่งที่มองไม่เห็น</div>
+
+    <div id="clipboard-card" class="clipboard-card">
+      <div class="cb-title">รายงานในเอกสาร</div>
+      <div class="cb-val">100% FULL</div>
+      <div class="cb-vs">แต่ของจริงบนชั้น: ว่างเปล่า!</div>
+    </div>
+
+    <div id="red-flash" class="red-flash"></div>
+    <div class="bottom-scrim"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function addWalk(targetSel, prefix, start, dur) {
+      const steps = Math.max(2, Math.round(dur / 0.18));
+      const stepDur = dur / steps;
+      tl.to(targetSel, { rotation: 4.5, duration: 0.12, ease: "power1.out" }, start);
+      tl.to(targetSel, { rotation: 0, duration: 0.14, ease: "power1.out" }, start + dur - 0.08);
+      tl.fromTo(targetSel, { y: 0 }, { y: -14, duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to(targetSel, { y: 0, duration: 0.1 }, start + dur);
+      tl.fromTo(`#${prefix}-leg-l`, { rotation: -24, svgOrigin: "0 0" }, { rotation: 24, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-leg-r`, { rotation: 24, svgOrigin: "0 0" }, { rotation: -24, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-arm-l`, { rotation: 16, svgOrigin: "0 0" }, { rotation: -16, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-arm-r`, { rotation: -22, svgOrigin: "0 0" }, { rotation: 22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to([`#${prefix}-leg-l`, `#${prefix}-leg-r`, `#${prefix}-arm-l`, `#${prefix}-arm-r`], { rotation: 0, svgOrigin: "0 0", duration: 0.12 }, start + dur);
+    }
+
+    // Tracking shot: Golf walks in from left (0.2..3.2s)
+    tl.fromTo("#golf-slot", { x: -240 }, { x: -40, duration: 3.0, ease: "power1.out" }, 0.2);
+    addWalk("#golf-character", "golf", 0.2, 3.0);
+
+    // Clipboard card pop-in
+    tl.fromTo("#clipboard-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 2.2);
+
+    // Switch to Dutch Angle as Golf discovers empty shelves (3.2..4.2s)
+    tl.to("#cam", { rotation: -5.5, scale: 1.12, x: -30, y: 20, duration: 1.0, ease: "power2.inOut" }, 3.2);
+    tl.to("#golf-arm-r", { rotation: -45, svgOrigin: "0 0", duration: 0.4, ease: "power2.out" }, 4.0);
+
+    // Lip-sync for vo_s3_owner (local 4.10..7.70s)
+    const start = 4.10, end = 7.70;
+    const dur = end - start;
+    let reps = Math.max(2, Math.round(dur / 0.14));
+    if (reps % 2 === 0) reps += 1;
+    tl.to("#golf-mouth-closed", { opacity: 0, duration: 0.05 }, start);
+    tl.to("#golf-mouth-open", { opacity: 1, duration: 0.05 }, start);
+    tl.fromTo("#golf-mouth-open",
+      { scaleY: 0.25, svgOrigin: "0 44" },
+      { scaleY: 1.05, svgOrigin: "0 44", duration: 0.14, repeat: reps, yoyo: true, ease: "sine.inOut" },
+      start
+    );
+    tl.to("#golf-mouth-open", { opacity: 0, scaleY: 0.2, duration: 0.06, overwrite: "auto" }, end);
+    tl.to("#golf-mouth-closed", { opacity: 1, duration: 0.06 }, end);
+
+    // Flickering overhead lamp
+    tl.to("#lamp-glow", { opacity: 0.2, duration: 0.1, repeat: 5, yoyo: true }, 6.0);
+
+    // HORROR STINGER: Shadowy figure rises behind rack at 8.5s!
+    tl.fromTo("#ghost-shadow", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 0.96, y: 0, scale: 1.06, duration: 0.35, ease: "power3.out" }, 8.5);
+    tl.fromTo("#red-flash", { opacity: 0 }, { opacity: 1, duration: 0.12, yoyo: true, repeat: 1 }, 8.5);
+    tl.to("#cam", { rotation: -8.5, x: -55, duration: 0.09 }, 8.5);
+    tl.to("#cam", { rotation: -2.5, x: -5, duration: 0.09 }, 8.59);
+    tl.to("#cam", { rotation: -6.5, x: -40, duration: 0.09 }, 8.68);
+    tl.to("#cam", { rotation: -4.5, x: -25, scale: 1.18, duration: 1.5, ease: "power2.out" }, 8.77);
+
+    window.__timelines["scene-3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

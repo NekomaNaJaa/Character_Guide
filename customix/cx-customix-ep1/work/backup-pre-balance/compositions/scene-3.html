@@ -1,0 +1,536 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b192c;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .panel-stage {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 1080px;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 34px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 20px;
+    }
+    .ai-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 44px;
+    }
+    /* Wireframe Figma card */
+    .wf-card {
+      width: 245px;
+      height: 310px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .wf-hdr {
+      height: 36px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+    }
+    .wf-body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .wf-box {
+      height: 110px;
+      border-radius: 10px;
+      border: 2.5px dashed #64748b;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .wf-cta {
+      margin-top: auto;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 2px dashed #0284c7;
+      color: #0284c7;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ai-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      background: #22d3ee;
+      color: #07192b;
+      font-size: 36px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.5);
+      flex-shrink: 0;
+    }
+    /* Real Browser Prototype Card */
+    .proto-win {
+      width: 590px;
+      height: 310px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+    }
+    .web-chrome {
+      height: 38px;
+      background: #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .url-bar {
+      flex: 1;
+      height: 22px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0 10px;
+      font-size: 14px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+    }
+    .proto-nav {
+      height: 38px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .proto-body {
+      flex: 1;
+      padding: 18px 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .prod-thumb {
+      width: 140px;
+      height: 150px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .pill-btn.success { background: #10b981; }
+    /* Phase B: Two real web windows */
+    .test-phase {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 1080px;
+      opacity: 0;
+    }
+    .dual-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 44px;
+    }
+    .web-win {
+      width: 484px;
+      height: 376px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .warn-pill {
+      margin: 16px auto 0;
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 14px;
+      background: #fef08a;
+      color: #713f12;
+      font-size: 26px;
+      font-weight: 700;
+      border: 2px solid #facc15;
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(5, 12, 24, 0.5);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+    /* Claude cartoon mascot jumping in from left to stand beside Golf */
+    .claude-wrap {
+      position: absolute;
+      left: 110px;
+      top: 1125px;
+      width: 210px;
+      height: 245px;
+      transform-origin: 50% 92%;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3" data-width="1080" data-height="1920">
+    <div id="s3-cam" class="cam clip" data-start="0" data-duration="12.834">
+      <!-- AI Lab & Disconnected Server Background -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s3-wall" x1="0" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#091728"/>
+            <stop offset="55%" stop-color="#122b46"/>
+            <stop offset="100%" stop-color="#081422"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s3-wall)"/>
+
+        <g id="s3-circuits" opacity="0.42">
+          <path d="M60,820 L220,820 L260,860 L440,860" fill="none" stroke="#22d3ee" stroke-width="3"/>
+          <path d="M80,960 L190,960 L230,920 L380,920" fill="none" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="220" cy="820" r="6" fill="#22d3ee"/>
+          <circle cx="230" cy="920" r="6" fill="#38bdf8"/>
+          <circle id="s3-pulse-dot" cx="60" cy="820" r="8" fill="#67e8f9"/>
+        </g>
+
+        <g transform="translate(68, 720)">
+          <g id="s3-holo">
+            <rect x="0" y="0" width="210" height="140" rx="14" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="2.5"/>
+            <rect x="18" y="20" width="110" height="10" rx="5" fill="#67e8f9"/>
+            <rect x="18" y="44" width="174" height="54" rx="8" fill="rgba(56,189,248,0.2)"/>
+            <rect x="18" y="108" width="84" height="18" rx="6" fill="#22d3ee"/>
+          </g>
+        </g>
+
+        <rect x="0" y="1245" width="1080" height="675" fill="#0d1b2c"/>
+        <rect x="0" y="1239" width="1080" height="8" fill="#1e3a5f"/>
+
+        <!-- Disconnected Backend Server Rack (right) -->
+        <g transform="translate(770, 780)">
+          <rect x="0" y="0" width="230" height="465" rx="14" fill="#132238" stroke="#334155" stroke-width="5"/>
+          <rect x="20" y="30" width="190" height="72" rx="8" fill="#1e293b"/>
+          <rect x="20" y="120" width="190" height="72" rx="8" fill="#1e293b"/>
+          <rect x="20" y="210" width="190" height="72" rx="8" fill="#1e293b"/>
+          <rect x="20" y="300" width="190" height="72" rx="8" fill="#1e293b"/>
+          <circle cx="44" cy="66" r="8" fill="#f59e0b"/>
+          <circle cx="44" cy="156" r="8" fill="#ef4444"/>
+          <circle cx="44" cy="246" r="8" fill="#475569"/>
+          <circle cx="44" cy="336" r="8" fill="#475569"/>
+          <path d="M0,260 C-65,260 -85,330 -55,380" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-66" y="376" width="22" height="24" rx="4" fill="#fbbf24" stroke="#1e1916" stroke-width="3"/>
+          <g transform="translate(75, -52)">
+            <g id="s3-warn-badge">
+              <circle cx="40" cy="20" r="24" fill="#ef4444"/>
+              <text x="40" y="29" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700">!</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Phase A (0 - 5.55s): Wireframe -> AI -> Real Prototype Web -->
+      <div id="s3-phase-a" class="panel-stage" data-layout-ignore="true">
+        <div class="kicker">จากภาพร่างสู่ต้นแบบ</div>
+        <div class="title">AI Company</div>
+        <div class="ai-flow">
+          <div class="wf-card">
+            <div class="wf-hdr">wireframe.fig</div>
+            <div class="wf-body">
+              <div class="wf-box">[ รูปสินค้า ]</div>
+              <div style="font-size:18px;font-weight:700;color:#334155;">ชื่อสินค้า • ฿490</div>
+              <div class="wf-cta">ปุ่มสั่งซื้อ</div>
+            </div>
+          </div>
+          <div class="ai-badge">AI</div>
+          <div class="proto-win">
+            <div class="web-chrome">
+              <span class="dot" style="background:#f87171;"></span>
+              <span class="dot" style="background:#fbbf24;"></span>
+              <span class="dot" style="background:#34d399;"></span>
+              <div class="url-bar">🔒 preview.customix.co/shop</div>
+            </div>
+            <div class="proto-nav">
+              <span>MyShop Prototype</span>
+              <span style="font-size:14px;color:#0284c7;background:#e0f2fe;padding:2px 10px;border-radius:999px;">UI Preview</span>
+            </div>
+            <div class="proto-body">
+              <div class="prod-thumb">
+                <svg width="78" height="78" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="20" width="68" height="56" rx="10" fill="#3b82f6"/>
+                  <rect x="38" y="20" width="12" height="56" fill="#93c5fd"/>
+                  <rect x="6" y="12" width="76" height="18" rx="6" fill="#60a5fa"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:24px;font-weight:700;color:#0f172a;margin-bottom:4px;">สินค้าชุดพิเศษ</div>
+                <div style="font-size:16px;color:#64748b;margin-bottom:8px;">★ 4.9 • 1 ชิ้น</div>
+                <div style="font-size:26px;font-weight:700;color:#2563eb;margin-bottom:12px;">฿490</div>
+                <div class="pill-btn">ลองสั่งซื้อ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase B (5.55s - 12.83s): Real Storefront vs Admin Web (Unlinked) -->
+      <div id="s3-phase-b" class="test-phase" style="text-align:center;" data-layout-ignore="true">
+        <div class="title">รอบแรก: ลองต้นแบบ</div>
+        <div class="dual-wrap">
+          <div class="web-win">
+            <div class="web-chrome">
+              <span class="dot" style="background:#f87171;"></span>
+              <span class="dot" style="background:#fbbf24;"></span>
+              <span class="dot" style="background:#34d399;"></span>
+              <div class="url-bar">🔒 preview.customix.co/shop</div>
+            </div>
+            <div class="proto-nav">
+              <span>MyShop Prototype</span>
+              <span style="font-size:14px;color:#0369a1;background:#e0f2fe;padding:2px 10px;border-radius:999px;">ตะกร้า (1)</span>
+            </div>
+            <div class="proto-body">
+              <div class="prod-thumb">
+                <svg width="78" height="78" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="20" width="68" height="56" rx="10" fill="#3b82f6"/>
+                  <rect x="38" y="20" width="12" height="56" fill="#93c5fd"/>
+                  <rect x="6" y="12" width="76" height="18" rx="6" fill="#60a5fa"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:24px;font-weight:700;color:#0f172a;margin-bottom:4px;">สินค้าชุดพิเศษ</div>
+                <div style="font-size:24px;font-weight:700;color:#2563eb;margin-bottom:14px;">฿490</div>
+                <div id="s3-test-btn" class="pill-btn">สั่งซื้อ</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="web-win">
+            <div class="web-chrome">
+              <span class="dot" style="background:#f87171;"></span>
+              <span class="dot" style="background:#fbbf24;"></span>
+              <span class="dot" style="background:#34d399;"></span>
+              <div class="url-bar">🔒 admin.customix.co/orders</div>
+            </div>
+            <div style="flex:1;padding:18px 20px;background:#f8fafc;">
+              <div style="font-size:22px;font-weight:700;color:#0f172a;margin-bottom:12px;">ระบบหลังร้าน (Admin)</div>
+              <div style="display:flex;gap:10px;margin-bottom:14px;">
+                <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
+                  <div style="font-size:14px;color:#64748b;">ออเดอร์วันนี้</div>
+                  <div style="font-size:24px;font-weight:700;color:#dc2626;">0</div>
+                </div>
+                <div style="flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
+                  <div style="font-size:14px;color:#64748b;">ยอดขาย</div>
+                  <div style="font-size:24px;font-weight:700;color:#0f172a;">฿0</div>
+                </div>
+              </div>
+              <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:24px 12px;text-align:center;color:#dc2626;font-size:22px;font-weight:700;">
+                ยังไม่มีออเดอร์เข้ามา (0 รายการ)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="s3-unlinked" class="warn-pill">⚠️ ยังไม่ได้เชื่อมกับระบบหลังร้าน</div>
+      </div>
+
+      <!-- Claude Cartoon Mascot jumping in from left (Blocky Clawd style) -->
+      <svg id="s3-claude" class="claude-wrap" viewBox="0 0 210 245" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <linearGradient id="clawd-orange" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f96d29"/>
+            <stop offset="100%" stop-color="#e55115"/>
+          </linearGradient>
+        </defs>
+        <!-- Ground Shadow -->
+        <ellipse cx="105" cy="226" rx="68" ry="11" fill="rgba(5, 12, 24, 0.5)"/>
+        <!-- Subtle 3D bottom/side depth bevels -->
+        <rect x="19" y="150" width="22" height="8" rx="1.5" fill="#b9380c" stroke="#1e1916" stroke-width="3.5"/>
+        <rect x="169" y="150" width="22" height="8" rx="1.5" fill="#b9380c" stroke="#1e1916" stroke-width="3.5"/>
+        <!-- 4 Blocky Legs (3D side/depth + front face) -->
+        <rect x="47" y="164" width="20" height="54" rx="2" fill="#b9380c" stroke="#1e1916" stroke-width="4"/>
+        <rect x="77" y="164" width="20" height="54" rx="2" fill="#b9380c" stroke="#1e1916" stroke-width="4"/>
+        <rect x="119" y="164" width="20" height="54" rx="2" fill="#b9380c" stroke="#1e1916" stroke-width="4"/>
+        <rect x="149" y="164" width="20" height="54" rx="2" fill="#b9380c" stroke="#1e1916" stroke-width="4"/>
+        <!-- Unified Blocky Silhouette (Main Body + Left/Right Arms + 4 Legs front face) -->
+        <path d="M39,84 H171 V118 H193 V152 H171 V164 H165 V214 H147 V164 H135 V214 H117 V164 H93 V214 H75 V164 H63 V214 H45 V164 H39 V152 H17 V118 H39 Z"
+              fill="url(#clawd-orange)" stroke="#1e1916" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Subtle top highlight bevel -->
+        <line x1="43" y1="88" x2="167" y2="88" stroke="#ff965a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Iconic Vertical Rectangular Black Eyes -->
+        <rect x="64" y="102" width="15" height="28" rx="2.5" fill="#141414" stroke="#09090b" stroke-width="2"/>
+        <rect x="131" y="102" width="15" height="28" rx="2.5" fill="#141414" stroke="#09090b" stroke-width="2"/>
+        <rect x="67" y="105" width="3.5" height="9" rx="1" fill="#ffffff" opacity="0.22"/>
+        <rect x="134" y="105" width="3.5" height="9" rx="1" fill="#ffffff" opacity="0.22"/>
+        <!-- Tiny Yellow 4-Point Sparkle on Left Arm -->
+        <path d="M28,128 L30,133 L35,135 L30,137 L28,142 L26,137 L21,135 L26,133 Z" fill="#facc15"/>
+        <!-- Label -->
+        <rect x="58" y="34" width="94" height="32" rx="10" fill="#0f172a" stroke="#f25c19" stroke-width="2.5"/>
+        <text x="105" y="56" text-anchor="middle" fill="#fde68a" font-size="19" font-weight="700">Claude</text>
+      </svg>
+
+      <!-- Foreground: Golf -->
+      <div class="golf-wrap">
+        <div class="golf-shadow"></div>
+        <div id="s3-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="pose-0-0" src="assets/pose-0-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="pose-0-1" src="assets/pose-0-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-2" src="assets/pose-0-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-3" src="assets/pose-0-3.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="phone-0" src="assets/phone-0.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="phone-1" src="assets/phone-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="phone-2" src="assets/phone-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="phone-3" src="assets/phone-3.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="tap-0" src="assets/tap-0.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="tap-1" src="assets/tap-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="tap-2" src="assets/tap-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="tap-3" src="assets/tap-3.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="puzzled-0" src="assets/puzzled-0.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="puzzled-1" src="assets/puzzled-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="puzzled-2" src="assets/puzzled-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="puzzled-3" src="assets/puzzled-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-cam", { scale: 1.0, x: 0 }, { scale: 1.06, x: -16, duration: 12.834, ease: "none" }, 0);
+    tl.fromTo(".golf-wrap", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.75);
+    tl.to(".golf-wrap", { opacity: 0, duration: 0.01 }, 12.084);
+    tl.fromTo("#s3-pulse-dot", { x: 0 }, { x: 380, duration: 2.2, ease: "power2.inOut" }, 0.8);
+    tl.fromTo("#s3-holo", { y: 20, opacity: 0.4 }, { y: -12, opacity: 1, duration: 2.4, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s3-warn-badge", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 6.8);
+
+    // Claude jumps in from the left in a parabolic arc at 1.05s ("AI Company") and lands beside Golf!
+    tl.fromTo("#s3-claude", { x: -340, y: 0, opacity: 1 }, { x: 0, duration: 0.65, ease: "power2.out", immediateRender: false }, 1.05);
+    tl.to("#s3-claude", { y: -155, duration: 0.32, ease: "power2.out", immediateRender: false }, 1.05);
+    tl.to("#s3-claude", { y: 0, duration: 0.33, ease: "power2.in", immediateRender: false }, 1.37);
+    tl.to("#s3-claude", { scaleX: 1.12, scaleY: 0.88, duration: 0.09, ease: "power2.out", immediateRender: false }, 1.70);
+    tl.to("#s3-claude", { scaleX: 1.0, scaleY: 1.0, duration: 0.16, ease: "back.out(1.6)", immediateRender: false }, 1.79);
+
+    tl.to("#s3-phase-a", { opacity: 0, y: -18, duration: 0.4, ease: "power2.in" }, 5.15);
+    tl.fromTo("#s3-phase-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.55);
+    tl.fromTo("#s3-unlinked", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 7.0);
+
+    const golfWrap = document.getElementById("s3-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const testBtn = document.getElementById("s3-test-btn");
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 12.834,
+      duration: 12.834,
+      ease: "none",
+      onUpdate() {
+        const localT = state.t;
+        const videoT = 18.458 + localT;
+        const storyT = Math.max(0, videoT - 0.875 - 0.75 * 2);
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.story) || [];
+        const k = Math.floor(Math.floor(storyT * 10) * 2.4);
+        const m = k >= 0 && k < mouthArr.length ? mouthArr[k] : 0;
+
+        let pose = null;
+        const elapsed = localT - 0.75;
+        if (elapsed >= 4.76) {
+          const d = elapsed - 5.48;
+          pose = d < -0.16 ? "phone" : (d < 0.3 || (d > 0.7 && d < 1.13)) ? "tap" : "puzzled";
+        }
+        showGolf(pose ? `${pose}-${m}` : `pose-0-${m}`);
+
+        if (elapsed >= 5.6) {
+          testBtn.textContent = "สั่งซื้อสำเร็จ ✓";
+          testBtn.classList.add("success");
+        } else {
+          testBtn.textContent = "สั่งซื้อ";
+          testBtn.classList.remove("success");
+        }
+      }
+    }, 0);
+
+    window.__timelines["scene-3"] = tl;
+  </script>
+</template>

@@ -1,0 +1,736 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141e30;
+      perspective: 1400px;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .bg-layer {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+      pointer-events: none;
+    }
+    .mid-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .header-box {
+      position: absolute;
+      left: 80px;
+      top: 96px;
+      width: 920px;
+      text-align: center;
+    }
+    .header-kicker {
+      display: inline-block;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.18);
+      border: 2px solid #f472b6;
+      font-size: 25px;
+      font-weight: 700;
+      color: #f9a8d4;
+      margin-bottom: 8px;
+    }
+    .header-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .launch-board {
+      position: absolute;
+      left: 90px;
+      top: 260px;
+      width: 900px;
+      background: #0f172a;
+      border: 4px solid #38bdf8;
+      border-radius: 22px;
+      padding: 20px 26px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .prog-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .prog-fill {
+      width: 82%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+    .slots-grid {
+      position: absolute;
+      left: 80px;
+      top: 470px;
+      width: 920px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .role-slot {
+      background: #f8fafc;
+      border: 4px solid #0f172a;
+      border-radius: 22px;
+      padding: 18px 20px;
+      height: 185px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slot-empty {
+      background: #2b1622;
+      border: 4px dashed #ef4444;
+      color: #fecaca;
+    }
+    .slot-filled {
+      background: #ecfdf5;
+      border: 4px solid #10b981;
+      color: #065f46;
+      position: absolute;
+      left: 552px;
+      top: 679px;
+      width: 448px;
+      height: 185px;
+      border-radius: 22px;
+      padding: 18px 20px;
+      opacity: 0;
+    }
+    .char-box {
+      position: absolute;
+      width: 220px;
+      height: 396px;
+    }
+    .char-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .extra-pills {
+      position: absolute;
+      left: 90px;
+      top: 1320px;
+      width: 900px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .ex-pill {
+      padding: 12px 26px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 3px solid #22d3ee;
+      color: #f8fafc;
+      font-size: 24px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4" data-width="1080" data-height="1920">
+    <div id="s4-cam" class="cam clip" data-start="0" data-duration="17.80">
+      <!-- 3D-Perspective Client War-Room Office -->
+      <svg id="s4-bg" class="bg-layer" viewBox="-360 -180 1800 2280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s4-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#162235" />
+            <stop offset="100%" stop-color="#1e2f4a" />
+          </linearGradient>
+          <linearGradient id="s4-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c293d" />
+            <stop offset="100%" stop-color="#2c3e58" />
+          </linearGradient>
+        </defs>
+        <rect x="-360" y="-180" width="1800" height="1400" fill="url(#s4-wall)" />
+        <!-- Glass Meeting Room Partition -->
+        <rect x="60" y="180" width="960" height="900" rx="12" fill="#0f1d30" stroke="#475569" stroke-width="8" />
+        <line x1="380" y1="180" x2="380" y2="1080" stroke="#475569" stroke-width="6" />
+        <line x1="700" y1="180" x2="700" y2="1080" stroke="#475569" stroke-width="6" />
+        <!-- Pendant Ceiling Lamps -->
+        <line x1="300" y1="-180" x2="300" y2="60" stroke="#94a3b8" stroke-width="4" />
+        <polygon points="250,60 350,60 370,96 230,96" fill="#475569" stroke="#0f172a" stroke-width="4" />
+        <polygon points="235,96 365,96 480,580 120,580" fill="#fde047" opacity="0.06" />
+        <line x1="780" y1="-180" x2="780" y2="60" stroke="#94a3b8" stroke-width="4" />
+        <polygon points="730,60 830,60 850,96 710,96" fill="#475569" stroke="#0f172a" stroke-width="4" />
+        <polygon points="715,96 845,96 960,580 600,580" fill="#fde047" opacity="0.06" />
+        <!-- Perspective Office Floor -->
+        <rect x="-360" y="1200" width="1800" height="20" fill="#475569" />
+        <rect x="-360" y="1220" width="1800" height="880" fill="url(#s4-floor)" />
+        <g stroke="#475569" stroke-width="3" opacity="0.45">
+          <line x1="-80" y1="1220" x2="-340" y2="2100" />
+          <line x1="220" y1="1220" x2="-60" y2="2100" />
+          <line x1="540" y1="1220" x2="540" y2="2100" />
+          <line x1="860" y1="1220" x2="1140" y2="2100" />
+          <line x1="1160" y1="1220" x2="1420" y2="2100" />
+          <line x1="-360" y1="1380" x2="1440" y2="1380" />
+        </g>
+        <!-- Animated Server Rack Prop on Right -->
+        <rect x="870" y="880" width="140" height="340" rx="12" fill="#0f172a" stroke="#475569" stroke-width="5" />
+        <rect x="890" y="910" width="100" height="44" rx="6" fill="#1e293b" />
+        <rect x="890" y="970" width="100" height="44" rx="6" fill="#1e293b" />
+        <rect x="890" y="1030" width="100" height="44" rx="6" fill="#1e293b" />
+        <circle id="s4-led-1" cx="910" cy="932" r="7" fill="#22d3ee" />
+        <circle id="s4-led-2" cx="910" cy="992" r="7" fill="#4ade80" />
+        <circle id="s4-led-3" cx="910" cy="1052" r="7" fill="#f59e0b" />
+        <!-- Potted Ficus Plant on Left -->
+        <g id="s4-plant">
+          <rect x="65" y="1140" width="80" height="80" rx="10" fill="#9a6540" stroke="#0f172a" stroke-width="5" />
+          <ellipse cx="105" cy="1100" rx="44" ry="38" fill="#15803d" stroke="#0f172a" stroke-width="5" />
+          <ellipse cx="132" cy="1116" rx="28" ry="24" fill="#22c55e" stroke="#0f172a" stroke-width="4" />
+        </g>
+        <!-- Conference Desk with Laptops Against Back Glass Wall (Behind Characters) -->
+        <rect x="260" y="1110" width="540" height="36" rx="8" fill="#7c5338" stroke="#0f172a" stroke-width="5" />
+        <rect x="295" y="1146" width="28" height="74" rx="5" fill="#475569" stroke="#0f172a" stroke-width="4" />
+        <rect x="737" y="1146" width="28" height="74" rx="5" fill="#475569" stroke="#0f172a" stroke-width="4" />
+        <!-- Open Laptops on Back Desk -->
+        <polygon id="s4-lap-1" points="350,1060 430,1060 440,1110 340,1110" fill="#38bdf8" stroke="#0f172a" stroke-width="4" />
+        <polygon id="s4-lap-2" points="580,1060 660,1060 670,1110 570,1110" fill="#22d3ee" stroke="#0f172a" stroke-width="4" />
+      </svg>
+
+      <div class="mid-layer">
+        <div class="header-box">
+          <div class="header-kicker">บริการที่ 2 : IT Outsourcing</div>
+          <div class="header-title">เสริมทีมทันเวลา ไม่สะดุด</div>
+        </div>
+
+        <!-- Launch Board -->
+        <div class="launch-board">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:28px; font-weight:700; color:#f8fafc;">เตรียมเปิดระบบ (Go-Live)</span>
+            <span id="s4-status-badge" style="padding:6px 18px; border-radius:999px; background:#ef4444; color:#fff; font-size:22px; font-weight:700;">ขาดทีม QA!</span>
+          </div>
+          <div class="prog-track">
+            <div id="s4-prog" class="prog-fill"></div>
+          </div>
+        </div>
+
+        <!-- 4 Team Slots -->
+        <div class="slots-grid">
+          <div class="role-slot">
+            <div style="font-size:24px; font-weight:700; color:#0f172a;">1. PM / BA</div>
+            <div style="font-size:20px; font-weight:700; color:#16a34a;">วางแผน &amp; โจทย์พร้อม ✓</div>
+          </div>
+          <div class="role-slot">
+            <div style="font-size:24px; font-weight:700; color:#0f172a;">2. Frontend</div>
+            <div style="font-size:20px; font-weight:700; color:#16a34a;">หน้าจอพร้อม ✓</div>
+          </div>
+          <div class="role-slot">
+            <div style="font-size:24px; font-weight:700; color:#0f172a;">3. Backend</div>
+            <div style="font-size:20px; font-weight:700; color:#16a34a;">ระบบหลังบ้านพร้อม ✓</div>
+          </div>
+          <div id="s4-qa-empty" class="role-slot slot-empty">
+            <div style="font-size:26px; font-weight:700; color:#fca5a5;">4. QA (ทดสอบระบบ)</div>
+            <div style="font-size:24px; font-weight:700; color:#ef4444;">[ ยังว่าง! ]</div>
+          </div>
+        </div>
+
+        <!-- Filled QA Slot Overlay -->
+        <div id="s4-qa-filled" class="slot-filled">
+          <div style="font-size:26px; font-weight:700; color:#065f46;">4. ทีม QA จาก Customix</div>
+          <div style="font-size:22px; font-weight:700; color:#059669;">ช่วยทดสอบครบ พร้อมเปิดใช้ ✓</div>
+        </div>
+
+        <!-- Customix Characters: Golf, Is (QA), Owen (QA), Tuk (BA/PM) -->
+        <div id="s4-golf" class="char-box" style="left: 50px; top: 900px; width: 250px; height: 450px;">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GOLF (กอล์ฟ) - Standard Character Rig (Scale 1.0), Grey Suit over Blue Inner Shirt -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Grey Suit: #64748b/#475569 | Blue Shirt: #2563eb | Washed Flared Jeans: #6d8091 -> #b4c5d2 -->
+  <defs>
+    <linearGradient id="golf-jeans-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d8091" />
+      <stop offset="45%" stop-color="#b4c5d2" />
+      <stop offset="75%" stop-color="#96abb9" />
+      <stop offset="100%" stop-color="#657889" />
+    </linearGradient>
+    <linearGradient id="golf-jeans-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a6c7c" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#cbd9e3" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#5a6c7c" stop-opacity="0.38" />
+    </linearGradient>
+  </defs>
+  <g id="golf-character" transform="translate(200, 340)">
+    <ellipse id="golf-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="golf-leg-l">
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="golf-leg-r">
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="golf-arm-r">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Grey Suit Jacket + Blue Inner Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="golf-torso">
+        <!-- Blue Inner Shirt -->
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" />
+        <!-- Grey Suit Jacket (Unbuttoned, Separated Panels, V-Opening at Chest) -->
+        <path d="M-8,84 L-44,0 Q-74,0 -74,32 L-74,174 Q-74,206 -42,206 L-8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M8,84 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <!-- Suit Lapels -->
+        <polygon points="-44,0 -8,84 -29,88 -52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="44,0 8,84 29,88 52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <!-- 2 Suit Buttons (on left panel edge) -->
+        <circle cx="-19" cy="118" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+        <circle cx="-19" cy="154" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="golf-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Styled Short-Medium Black Hair -->
+        <path d="M-100,-18 C-108,-88 -58,-122 0,-122 C58,-122 108,-88 100,-18 C88,-32 76,-34 64,-30 C44,-44 20,-48 -6,-34 C-32,-46 -58,-44 -76,-28 C-86,-34 -94,-28 -100,-18 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-46,-88 Q0,-106 46,-86 Q0,-90 -46,-88 Z" fill="#475569" opacity="0.72" />
+        <!-- Eyes -->
+        <g id="golf-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="s4-golf-mouth-closed" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+        <g id="s4-golf-mouth-open" opacity="0" style="transform-origin: 0px 46px;">
+          <path d="M-19,38 Q0,42 19,38 Q16,66 0,66 Q-16,66 -19,38 Z" fill="#991b1b" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+          <ellipse cx="0" cy="58" rx="10" ry="5" fill="#f472b6" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Right Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="golf-arm-l">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+        <div id="s4-is" class="char-box" style="left: 340px; top: 930px; opacity: 0;">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- IS (อิศร์) - Almost as Tall as Art (Scale 0.96), Squircle Double-Bridge Glasses, Middle-Part Hair, Thai Traditional Outfit (ชุดไทย) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Cream Raj Pattern Jacket: #fbf6e9 | Gold Trim: #eab308 | Chong Kraben: #0f766e -->
+  <g id="is-character" transform="translate(200, 354) scale(0.96)">
+    <ellipse id="is-shadow" cx="0" cy="340" rx="84" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Chong Kraben + Calf + Traditional Shoe, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="is-leg-l">
+        <rect x="-15" y="114" width="30" height="52" rx="12" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <path d="M-24,-12 Q-38,44 -28,96 L-18,132 L18,132 L22,74 Q22,20 18,-12 Z" fill="#0f766e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-16,24 Q-20,66 -12,110" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#5c3a21" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Chong Kraben + Calf + Traditional Shoe, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="is-leg-r">
+        <rect x="-15" y="114" width="30" height="52" rx="12" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <path d="M-18,-12 Q-22,20 -22,74 L-18,132 L18,132 L28,96 Q38,44 24,-12 Z" fill="#0f766e" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M12,24 Q18,66 10,110" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#5c3a21" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Long Cream Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="is-arm-l">
+        <rect x="-20" y="-16" width="40" height="118" rx="20" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <rect x="-18" y="84" width="36" height="14" rx="5" fill="#e7dcc6" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Thai Raj Pattern Jacket + Mandarin Collar + Gold Buttons + Waist Sash) -->
+    <g transform="translate(0, -56)">
+      <g id="is-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <!-- Right-side shading -->
+        <path d="M46,10 Q70,10 70,100 L70,168 Q70,180 46,180 Z" fill="#e7dcc6" opacity="0.55" />
+        <!-- Standing Mandarin Collar (คอตั้ง) -->
+        <rect x="-32" y="-12" width="64" height="22" rx="9" fill="#fbf6e9" stroke="#1b2230" stroke-width="7" />
+        <!-- Center Placket & 5 Gold Buttons -->
+        <line x1="0" y1="10" x2="0" y2="162" stroke="#d6cbb5" stroke-width="5" stroke-linecap="round" />
+        <circle cx="0" cy="28" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="56" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="84" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="112" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <circle cx="0" cy="140" r="5" fill="#eab308" stroke="#1b2230" stroke-width="3.5" />
+        <!-- Thai Waist Sash (ผ้าคาดเอว) -->
+        <rect x="-76" y="160" width="152" height="32" rx="10" fill="#0f766e" stroke="#1b2230" stroke-width="7" />
+        <line x1="-68" y1="168" x2="68" y2="168" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="-68" y1="184" x2="68" y2="184" stroke="#eab308" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Center Chong Kraben Drape (หางกระเบน/จีบหน้า) -->
+        <path d="M-20,190 L20,190 L14,224 Q0,232 -14,224 Z" fill="#0f766e" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    <!-- Head (Middle-Parted Black Hair + Glasses, Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="is-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <!-- Middle-Parted Black Hair (ผมแสกกลาง) -->
+        <path d="M-104,-8 C-108,-96 -50,-118 -4,-118 L0,-72 L4,-118 C50,-118 108,-96 104,-8 C82,-32 36,-44 0,-68 C-36,-44 -82,-32 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-64,-78 Q-36,-98 -14,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <path d="M14,-82 Q36,-98 64,-78" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <!-- Eyes -->
+        <g id="is-eyes">
+          <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+          <ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+        </g>
+        <!-- Semi-Square / Squircle Double-Bridge Glasses (แว่นกึ่งเหลี่ยมกึ่งกลม คานคู่) -->
+        <g id="is-glasses">
+          <rect x="-65" y="-23" width="54" height="50" rx="18" ry="18" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <rect x="11" y="-23" width="54" height="50" rx="18" ry="18" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <path d="M-11,2 Q0,-5 11,2" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+          <path d="M-12,-12 Q0,-15 12,-12" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+          <line x1="-98" y1="-2" x2="-65" y2="0" stroke="#1b2230" stroke-width="5" />
+          <line x1="65" y1="0" x2="98" y2="-2" stroke="#1b2230" stroke-width="5" />
+        </g>
+        <!-- Mouth -->
+        <path id="is-mouth" d="M-18,44 Q0,56 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Long Cream Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="is-arm-r">
+        <rect x="-20" y="-16" width="40" height="118" rx="20" fill="#fbf6e9" stroke="#1b2230" stroke-width="8" />
+        <rect x="-18" y="84" width="36" height="14" rx="5" fill="#e7dcc6" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+        <div id="s4-owen" class="char-box" style="left: 540px; top: 930px; opacity: 0;">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- OWEN (โอเว่น) - Same Height as Art (Scale 1.0), Standard Build -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | White Tee: #f8fafc | Dark Charcoal Pants: #1e293b -->
+  <g id="owen-character" transform="translate(200, 340)">
+    <ellipse id="owen-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="owen-leg-l">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#334155" opacity="0.55" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="owen-leg-r">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e293b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#334155" opacity="0.55" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="owen-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Forest Green T-Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="owen-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+        <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#cbd5e1" opacity="0.45" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="owen-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Swept Short-Medium Black Hair -->
+        <path d="M-102,-14 C-108,-92 -56,-124 2,-124 C60,-124 108,-90 102,-14 C86,-34 62,-44 38,-40 C16,-56 -16,-58 -40,-38 C-64,-44 -88,-32 -102,-14 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-48,-88 Q4,-108 52,-84 Q8,-88 -48,-88 Z" fill="#4b586e" opacity="0.78" />
+        <!-- Eyes -->
+        <g id="owen-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="owen-mouth" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="owen-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+        <div id="s4-tuk" class="char-box" style="left: 730px; top: 930px; opacity: 0;">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- TUK (ตั๊ก) - Female (Scale 0.94), Long Brown Ponytail, Pink Blazer, White Blouse, Black Skirt -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Brown Hair: #6b4226 | Pink Blazer: #f9a8d4/#f472b6 | Skirt: #1e2430 -->
+  <g id="tuk-character" transform="translate(200, 360) scale(0.94)">
+    <ellipse id="tuk-shadow" cx="0" cy="340" rx="78" ry="19" fill="#1b2230" opacity="0.28" />
+
+    <!-- Back Hair (Gathered for Long Ponytail) -->
+    <g transform="translate(0, -172)">
+      <g id="tuk-hair-back">
+        <path d="M-98,-14 C-102,42 -78,86 0,88 C78,86 102,42 98,-14 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <ellipse cx="86" cy="-58" rx="14" ry="18" transform="rotate(-24 86 -58)" fill="#f472b6" stroke="#1b2230" stroke-width="6" />
+        <path d="M88,-66 C132,-76 154,-18 142,68 C134,126 146,178 124,224 C104,202 98,162 102,114 C106,56 102,0 78,-44 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M104,-42 C126,-16 128,48 118,108 C112,146 118,176 114,198" fill="none" stroke="#9a6540" stroke-width="6" stroke-linecap="round" opacity="0.75" />
+      </g>
+    </g>
+
+    <!-- Legs + Black Pumps -->
+    <g transform="translate(-24, 178)">
+      <g id="tuk-leg-l">
+        <rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+    <g transform="translate(24, 178)">
+      <g id="tuk-leg-r">
+        <rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Black A-Line Formal Skirt -->
+    <path id="tuk-skirt" d="M-64,128 L64,128 L82,248 Q0,258 -82,248 Z" fill="#1e2430" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+    <rect x="-64" y="124" width="128" height="18" rx="4" fill="#0f172a" stroke="#1b2230" stroke-width="5" />
+
+    <!-- Left Arm (Pink Blazer Sleeve + White Cuff) -->
+    <g transform="translate(-62, -20)">
+      <g id="tuk-arm-l">
+        <rect x="-18" y="-14" width="36" height="112" rx="18" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" />
+        <rect x="-15" y="82" width="30" height="12" rx="4" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+
+    <!-- Torso (Pink Tailored Blazer + White Collared Blouse) -->
+    <g transform="translate(0, -52)">
+      <g id="tuk-torso">
+        <rect x="-66" y="0" width="132" height="198" rx="28" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <polygon points="-24,0 -6,28 -34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="24,0 6,28 34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-12,72 L-42,0 Q-66,0 -66,30 L-66,170 Q-66,198 -38,198 L-10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+        <path d="M12,72 L42,0 Q66,0 66,30 L66,170 Q66,198 38,198 L10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+        <polygon points="-42,0 -12,72 -32,76 -48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="42,0 12,72 32,76 48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="0" cy="116" r="6" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -166)">
+      <g id="tuk-head">
+        <rect x="-94" y="-94" width="188" height="188" rx="82" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="-56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <path d="M-98,-10 C-102,-92 -48,-116 0,-116 C48,-116 102,-92 98,-10 C76,-34 52,-26 28,-42 C6,-26 -20,-26 -44,-40 C-68,-26 -82,-30 -98,-10 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-50,-76 Q-8,-100 44,-78 Q8,-80 -50,-76 Z" fill="#9a6540" opacity="0.82" />
+        <!-- Eyes + Eyelashes -->
+        <g id="tuk-eyes">
+          <ellipse cx="-35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-39" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M-44,-6 L-55,-14 M-46,0 L-57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+          <ellipse cx="35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="31" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M44,-6 L55,-14 M46,0 L57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <!-- Mouth -->
+        <path id="tuk-mouth" d="M-15,44 Q0,56 15,44" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pink Blazer Sleeve + White Cuff) -->
+    <g transform="translate(62, -20)">
+      <g id="tuk-arm-r">
+        <rect x="-18" y="-14" width="36" height="112" rx="18" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" />
+        <rect x="-15" y="82" width="30" height="12" rx="4" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Blinking server LEDs & animated laptops/plant (spanning full 17.8s)
+    tl.to("#s4-led-1", { opacity: 0.25, duration: 0.35, repeat: 48, yoyo: true }, 0);
+    tl.to("#s4-led-2", { opacity: 0.25, duration: 0.45, repeat: 38, yoyo: true }, 0.2);
+    tl.to("#s4-led-3", { opacity: 0.25, duration: 0.3, repeat: 56, yoyo: true }, 0.1);
+    tl.to(["#s4-lap-1", "#s4-lap-2"], { opacity: 0.72, duration: 1.1, repeat: 15, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to("#s4-plant", { rotation: 2.2, svgOrigin: "105 1220", duration: 2.4, repeat: 6, yoyo: true, ease: "sine.inOut" }, 0);
+
+    // Zoom in onto empty QA slot as Golf mentions "ใกล้เปิดระบบแต่ยังขาด QA" (3.2s..8.0s)
+    tl.to("#s4-qa-empty", { scale: 1.06, duration: 0.35, repeat: 13, yoyo: true, ease: "sine.inOut" }, 2.8);
+    tl.to("#s4-cam", { scale: 1.28, x: -200, y: 120, duration: 1.3, ease: "power2.inOut" }, 4.2);
+
+    // Customix QA team arrives when Golf says "เราก็ส่งคนเข้าไปช่วยทดสอบกับทีมคุณได้" (8.1s..11.2s)
+    tl.to("#s4-cam", { scale: 1.0, x: 0, y: 0, duration: 1.2, ease: "power2.out" }, 8.0);
+    tl.fromTo("#s4-is", { x: 240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 8.4);
+    tl.fromTo("#s4-owen", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 8.8);
+
+    // Flip QA slot to filled green & Launch Board to 100% (9.6s..10.4s)
+    tl.to("#s4-qa-empty", { opacity: 0, duration: 0.25 }, 9.6);
+    tl.fromTo("#s4-qa-filled", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 9.7);
+    tl.to("#s4-prog", { width: "100%", background: "linear-gradient(90deg, #22d3ee, #10b981)", duration: 0.8, ease: "power2.out" }, 9.9);
+    tl.set("#s4-status-badge", { innerText: "พร้อมเปิดระบบ 100% ✓", background: "#10b981" }, 10.2);
+
+    // Show BA/PM support when Golf says "หรือถ้าขาดคนคุยโจทย์และนักพัฒนา" (11.5s..16.8s)
+    tl.fromTo("#s4-tuk", { x: 200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)" }, 11.5);
+    tl.to("#s4-cam", { scale: 1.07, y: -40, duration: 3.5, ease: "power1.inOut" }, 13.0);
+
+    
+    // Lip-sync talking mouth animation for Golf (0.35s..16.95s)
+    tl.to("#s4-golf-mouth-closed", { opacity: 0, duration: 0.05 }, 0.35);
+    tl.to("#s4-golf-mouth-open", { opacity: 1, duration: 0.05 }, 0.35);
+    tl.fromTo("#s4-golf-mouth-open",
+      { scaleY: 0.25, svgOrigin: "0 44" },
+      { scaleY: 1.05, svgOrigin: "0 44", duration: 0.14, repeat: 119, yoyo: true, ease: "sine.inOut" }, 0.35);
+    tl.to("#s4-golf-mouth-open", { opacity: 0, scaleY: 0.2, duration: 0.06, overwrite: "auto" }, 16.95);
+    tl.to("#s4-golf-mouth-closed", { opacity: 1, duration: 0.06 }, 16.95);
+
+
+    function addWalkChar(wrapSel, prefix, start, dur) {
+      const steps = Math.max(2, Math.round(dur / 0.18));
+      const stepDur = dur / steps;
+      tl.to(wrapSel, { rotation: -4, duration: 0.1, ease: "power1.out" }, start);
+      tl.to(wrapSel, { rotation: 0, duration: 0.12, ease: "power1.out" }, start + dur - 0.08);
+      tl.fromTo(wrapSel, { y: 0 }, { y: -12, duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to(wrapSel, { y: 0, duration: 0.1 }, start + dur);
+      tl.fromTo(`#${prefix}-leg-l`, { rotation: -22, svgOrigin: "0 0" }, { rotation: 22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-leg-r`, { rotation: 22, svgOrigin: "0 0" }, { rotation: -22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-arm-l`, { rotation: 20, svgOrigin: "0 0" }, { rotation: -20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo(`#${prefix}-arm-r`, { rotation: -20, svgOrigin: "0 0" }, { rotation: 20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to([`#${prefix}-leg-l`, `#${prefix}-leg-r`, `#${prefix}-arm-l`, `#${prefix}-arm-r`], { rotation: 0, svgOrigin: "0 0", duration: 0.12 }, start + dur);
+    }
+
+    // Golf walks IN from left at start (0..0.85s) and walks OUT to right at end (14.90s..15.75s)
+    function addWalkGolfS4(start, dur) {
+      const steps = Math.max(2, Math.round(dur / 0.18));
+      const stepDur = dur / steps;
+      tl.to("#s4-golf", { rotation: 4, duration: 0.1, ease: "power1.out" }, start);
+      tl.to("#s4-golf", { rotation: 0, duration: 0.12, ease: "power1.out" }, start + dur - 0.08);
+      tl.fromTo("#s4-golf", { y: 0 }, { y: -12, duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to("#s4-golf", { y: 0, duration: 0.1 }, start + dur);
+      tl.fromTo("#golf-leg-l", { rotation: -22, svgOrigin: "0 0" }, { rotation: 22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-leg-r", { rotation: 22, svgOrigin: "0 0" }, { rotation: -22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-l", { rotation: 20, svgOrigin: "0 0" }, { rotation: -20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-r", { rotation: -20, svgOrigin: "0 0" }, { rotation: 20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to(["#golf-leg-l", "#golf-leg-r", "#golf-arm-l", "#golf-arm-r"], { rotation: 0, svgOrigin: "0 0", duration: 0.12 }, start + dur);
+    }
+
+    tl.fromTo("#s4-golf", { x: -340 }, { x: 0, duration: 0.85, ease: "power2.out" }, 0);
+    addWalkGolfS4(0, 0.85);
+    tl.to("#s4-golf", { x: 1120, duration: 0.85, ease: "power2.in" }, 16.90);
+    addWalkGolfS4(16.90, 0.85);
+
+    // Lively Golf gestures & head nods synced to vo_s4
+    tl.to("#golf-arm-r", { rotation: -95, svgOrigin: "0 0", duration: 0.35, ease: "power2.out" }, 1.2);
+    tl.to("#golf-head", { rotation: -5, svgOrigin: "0 90", duration: 0.32, repeat: 6, yoyo: true, ease: "sine.inOut" }, 2.0);
+    tl.to("#golf-arm-r", { rotation: -15, svgOrigin: "0 0", duration: 0.4, ease: "power2.inOut" }, 7.6);
+    tl.to("#golf-arm-l", { rotation: 95, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.4)" }, 9.6);
+    tl.to("#golf-arm-l", { rotation: 10, svgOrigin: "0 0", duration: 0.4, ease: "power2.inOut" }, 11.4);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 3.2);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 9.0);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 14.5);
+
+    // Is, Owen, and Tuk walk in with full leg/arm stride & wave synced to vo_s4!
+    addWalkChar("#s4-is", "is", 8.4, 0.7);
+    addWalkChar("#s4-owen", "owen", 8.8, 0.7);
+    addWalkChar("#s4-tuk", "tuk", 11.5, 0.7);
+
+    // Celebratory arm raise when 100% READY
+    tl.to("#is-arm-r", { rotation: -120, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.6)" }, 10.0);
+    tl.to("#owen-arm-r", { rotation: -120, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.6)" }, 10.15);
+    tl.to(["#is-arm-r", "#owen-arm-r"], { rotation: -10, svgOrigin: "0 0", duration: 0.4, ease: "power2.inOut" }, 11.8);
+    tl.to("#tuk-arm-r", { rotation: -100, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.5)" }, 12.3);
+    tl.to("#tuk-head", { rotation: 5, svgOrigin: "0 90", duration: 0.3, repeat: 6, yoyo: true, ease: "sine.inOut" }, 12.5);
+    tl.to(["#is-head", "#owen-head"], { rotation: -4, svgOrigin: "0 90", duration: 0.35, repeat: 8, yoyo: true, ease: "sine.inOut" }, 10.5);
+
+    window.__timelines["scene-4"] = tl;
+  </script>
+</template>

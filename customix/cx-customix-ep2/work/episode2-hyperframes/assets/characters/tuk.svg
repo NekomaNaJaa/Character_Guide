@@ -1,0 +1,89 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- TUK (ตั๊ก) - Female (Scale 0.94), Long Brown Ponytail, Pink Blazer, White Blouse, Black Skirt -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Brown Hair: #6b4226 | Pink Blazer: #f9a8d4/#f472b6 | Skirt: #1e2430 -->
+  <g id="tuk-character" transform="translate(200, 360) scale(0.94)">
+    <ellipse id="tuk-shadow" cx="0" cy="340" rx="78" ry="19" fill="#1b2230" opacity="0.28" />
+
+    <!-- Back Hair (Gathered for Long Ponytail) -->
+    <g transform="translate(0, -172)">
+      <g id="tuk-hair-back">
+        <path d="M-98,-14 C-102,42 -78,86 0,88 C78,86 102,42 98,-14 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <ellipse cx="86" cy="-58" rx="14" ry="18" transform="rotate(-24 86 -58)" fill="#f472b6" stroke="#1b2230" stroke-width="6" />
+        <path d="M88,-66 C132,-76 154,-18 142,68 C134,126 146,178 124,224 C104,202 98,162 102,114 C106,56 102,0 78,-44 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M104,-42 C126,-16 128,48 118,108 C112,146 118,176 114,198" fill="none" stroke="#9a6540" stroke-width="6" stroke-linecap="round" opacity="0.75" />
+      </g>
+    </g>
+
+    <!-- Legs + Black Pumps -->
+    <g transform="translate(-24, 178)">
+      <g id="tuk-leg-l">
+        <rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+    <g transform="translate(24, 178)">
+      <g id="tuk-leg-r">
+        <rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Black A-Line Formal Skirt -->
+    <path id="tuk-skirt" d="M-64,128 L64,128 L82,248 Q0,258 -82,248 Z" fill="#1e2430" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+    <rect x="-64" y="124" width="128" height="18" rx="4" fill="#0f172a" stroke="#1b2230" stroke-width="5" />
+
+    <!-- Left Arm (Pink Blazer Sleeve + White Cuff) -->
+    <g transform="translate(-62, -20)">
+      <g id="tuk-arm-l">
+        <rect x="-18" y="-14" width="36" height="112" rx="18" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" />
+        <rect x="-15" y="82" width="30" height="12" rx="4" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+
+    <!-- Torso (Pink Tailored Blazer + White Collared Blouse) -->
+    <g transform="translate(0, -52)">
+      <g id="tuk-torso">
+        <rect x="-66" y="0" width="132" height="198" rx="28" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <polygon points="-24,0 -6,28 -34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="24,0 6,28 34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <path d="M-12,72 L-42,0 Q-66,0 -66,30 L-66,170 Q-66,198 -38,198 L-10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+        <path d="M12,72 L42,0 Q66,0 66,30 L66,170 Q66,198 38,198 L10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+        <polygon points="-42,0 -12,72 -32,76 -48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="42,0 12,72 32,76 48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="0" cy="116" r="6" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -166)">
+      <g id="tuk-head">
+        <rect x="-94" y="-94" width="188" height="188" rx="82" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="-56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+        <path d="M-98,-10 C-102,-92 -48,-116 0,-116 C48,-116 102,-92 98,-10 C76,-34 52,-26 28,-42 C6,-26 -20,-26 -44,-40 C-68,-26 -82,-30 -98,-10 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-50,-76 Q-8,-100 44,-78 Q8,-80 -50,-76 Z" fill="#9a6540" opacity="0.82" />
+        <!-- Eyes + Eyelashes -->
+        <g id="tuk-eyes">
+          <ellipse cx="-35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-39" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M-44,-6 L-55,-14 M-46,0 L-57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+          <ellipse cx="35" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="31" cy="-4" r="4.5" fill="#ffffff" />
+          <path d="M44,-6 L55,-14 M46,0 L57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+        <!-- Mouth -->
+        <path id="tuk-mouth" d="M-15,44 Q0,56 15,44" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pink Blazer Sleeve + White Cuff) -->
+    <g transform="translate(62, -20)">
+      <g id="tuk-arm-r">
+        <rect x="-18" y="-14" width="36" height="112" rx="18" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" />
+        <rect x="-15" y="82" width="30" height="12" rx="4" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+        <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+      </g>
+    </g>
+  </g>
+</svg>

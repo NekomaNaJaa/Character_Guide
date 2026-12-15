@@ -1,0 +1,255 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #1e2636;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .days-badge {
+      position: absolute;
+      left: 240px;
+      top: 320px;
+      width: 600px;
+      padding: 14px 24px;
+      background: #172740;
+      border: 5px solid #f6c343;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: #fef08a;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-start="31.4" data-duration="10.8" data-width="1080" data-height="1920">
+    <div class="stage" id="s4-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s4-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1e7d5" />
+            <stop offset="100%" stop-color="#dfd0b6" />
+          </linearGradient>
+          <linearGradient id="s4-floor-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c09565" />
+            <stop offset="100%" stop-color="#9e7447" />
+          </linearGradient>
+          <linearGradient id="s4-stink-grad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#86efac" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+
+        <!-- PHASE 1: Art Shivering Under the Blanket on Bed (0.0s -> 4.5s) -->
+        <g id="s4-bed-phase">
+          <rect width="1080" height="1320" fill="#182133" />
+          <rect x="0" y="1296" width="1080" height="26" fill="#2d3748" stroke="#0f172a" stroke-width="6" />
+          <rect x="0" y="1320" width="1080" height="600" fill="#3b2d22" />
+          <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#0f172a" stroke-width="7" />
+
+          <!-- Night Window -->
+          <g transform="translate(170, 420)">
+            <rect x="0" y="0" width="360" height="420" rx="12" fill="#334155" stroke="#0f172a" stroke-width="8" />
+            <rect x="20" y="20" width="320" height="380" rx="6" fill="#0b1220" stroke="#0f172a" stroke-width="6" />
+            <circle cx="250" cy="95" r="34" fill="#fef08a" opacity="0.85" />
+            <circle cx="266" cy="85" r="30" fill="#0b1220" />
+            <line x1="180" y1="20" x2="180" y2="400" stroke="#334155" stroke-width="8" />
+            <line x1="20" y1="210" x2="340" y2="210" stroke="#334155" stroke-width="8" />
+          </g>
+
+          <!-- Bed + Trembling Blanket Lump (Art hiding under blanket!) -->
+          <g transform="translate(210, 960)">
+            <ellipse cx="330" cy="378" rx="360" ry="24" fill="#090d16" opacity="0.45" />
+            <rect x="30" y="0" width="600" height="190" rx="18" fill="#5c3e26" stroke="#0f172a" stroke-width="8" />
+            <rect x="70" y="120" width="220" height="70" rx="20" fill="#cbd5e1" stroke="#0f172a" stroke-width="6" />
+            <rect x="16" y="175" width="628" height="100" rx="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="8" />
+            <!-- Shivering Blanket Mound Covering Art Completely -->
+            <g id="s4-blanket-lump">
+              <path d="M24,230 Q140,70 330,75 Q520,75 636,230 L644,320 L16,320 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" />
+              <path d="M120,140 Q330,100 540,145" fill="none" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+              <!-- Comic Shiver Lines -->
+              <path d="M180,65 Q195,48 210,65 Q225,82 240,65" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" />
+              <path d="M420,65 Q435,48 450,65 Q465,82 480,65" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <rect x="16" y="310" width="628" height="44" rx="8" fill="#5c3e26" stroke="#0f172a" stroke-width="8" />
+            <rect x="44" y="354" width="32" height="32" rx="6" fill="#3b2718" stroke="#0f172a" stroke-width="6" />
+            <rect x="584" y="354" width="32" height="32" rx="6" fill="#3b2718" stroke="#0f172a" stroke-width="6" />
+          </g>
+        </g>
+
+        <!-- PHASE 2: Mountain of Stinky Laundry + Green Stink Smoke + Buzzing Flies (4.4s -> 10.8s) -->
+        <g id="s4-stink-phase" opacity="0">
+          <rect width="1080" height="1320" fill="url(#s4-wall-grad)" />
+          <rect x="0" y="1296" width="1080" height="26" fill="#cbb593" stroke="#1b2230" stroke-width="6" />
+          <rect x="0" y="1320" width="1080" height="600" fill="url(#s4-floor-grad)" />
+          <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#1b2230" stroke-width="7" />
+
+          <!-- Apartment Door on Left -->
+          <g transform="translate(80, 560)">
+            <rect x="0" y="0" width="210" height="754" rx="8" fill="#8b5e3c" stroke="#1b2230" stroke-width="8" />
+            <rect x="22" y="28" width="166" height="290" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+            <rect x="22" y="346" width="166" height="350" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+            <circle cx="174" cy="390" r="12" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+            <rect x="4" y="746" width="202" height="10" fill="#0f172a" />
+          </g>
+
+          <!-- HUGE MOUNTAIN OF STINKY LAUNDRY -->
+          <g transform="translate(650, 1290)">
+            <ellipse cx="0" cy="40" rx="250" ry="30" fill="#1b2230" opacity="0.28" />
+            <path d="M-230,25 Q-220,-130 -110,-160 Q-45,-280 35,-240 Q130,-230 165,-110 Q235,-90 220,25 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+            <path d="M-190,10 Q-160,-100 -80,-90 Q-10,-140 50,-80 Q130,-110 175,10 Z" fill="#93c5fd" stroke="#1b2230" stroke-width="6" />
+            <path d="M-130,-70 Q-70,-180 10,-150 Q90,-210 120,-80 Q40,-40 -130,-70 Z" fill="#fca5a5" stroke="#1b2230" stroke-width="6" />
+            <path d="M-70,-130 Q0,-260 65,-190 Q110,-140 55,-110 Q-20,-100 -70,-130 Z" fill="#fde68a" stroke="#1b2230" stroke-width="6" />
+            <path d="M-20,-180 Q20,-275 55,-200 Q20,-175 -20,-180 Z" fill="#86efac" stroke="#1b2230" stroke-width="5" />
+            <path d="M-165,-25 Q-215,-55 -195,-90 Q-165,-75 -140,-45" fill="#f8fafc" stroke="#1b2230" stroke-width="5" />
+            <path d="M145,-50 Q205,-80 190,-120 Q160,-100 125,-70" fill="#c084fc" stroke="#1b2230" stroke-width="5" />
+          </g>
+
+          <!-- GREEN STINK SMOKE PLUMES -->
+          <g transform="translate(650, 1020)">
+            <path id="s4-smoke-1" d="M-80,60 Q-120,-20 -70,-100 Q-20,-180 -75,-260 Q-40,-180 -10,-100 Q-50,-20 -35,60 Z" fill="url(#s4-stink-grad)" />
+            <path id="s4-smoke-2" d="M10,40 Q-30,-50 25,-140 Q75,-220 15,-310 Q60,-220 75,-130 Q30,-40 55,40 Z" fill="url(#s4-stink-grad)" />
+            <path id="s4-smoke-3" d="M100,70 Q145,-10 95,-95 Q45,-175 105,-250 Q75,-170 50,-90 Q95,-10 65,70 Z" fill="url(#s4-stink-grad)" />
+          </g>
+
+          <!-- GREEN STINK SMOKE DRIFTING OUT THROUGH THE DOOR CRACK -->
+          <g id="s4-smoke-out" opacity="0.82">
+            <path d="M460,1295 Q360,1270 280,1300 Q200,1325 110,1308 Q40,1295 0,1315 L0,1340 Q60,1335 130,1335 Q220,1345 300,1325 Q390,1305 460,1320 Z" fill="#4ade80" opacity="0.45" />
+          </g>
+
+          <!-- BUZZING FLIES -->
+          <g transform="translate(650, 960)">
+            <g id="s4-fly-1" transform="translate(-90, -40)">
+              <ellipse cx="-5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <ellipse cx="5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <circle cx="0" cy="0" r="6" fill="#1b2230" />
+            </g>
+            <g id="s4-fly-2" transform="translate(80, -80)">
+              <ellipse cx="-5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <ellipse cx="5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <circle cx="0" cy="0" r="6" fill="#1b2230" />
+            </g>
+            <g id="s4-fly-3" transform="translate(10, -140)">
+              <ellipse cx="-5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <ellipse cx="5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <circle cx="0" cy="0" r="6" fill="#1b2230" />
+            </g>
+            <g id="s4-fly-4" transform="translate(140, -10)">
+              <ellipse cx="-5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <ellipse cx="5" cy="-6" rx="7" ry="4" fill="#e2e8f0" stroke="#1b2230" stroke-width="2" />
+              <circle cx="0" cy="0" r="6" fill="#1b2230" />
+            </g>
+          </g>
+
+          <!-- ART waving at stink -->
+          <g transform="translate(0, 1020)">
+          <g id="s4-art" transform="translate(360, 0)">
+            <ellipse cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+            <g transform="translate(-28, 152)">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" />
+                <path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(28, 152)">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" />
+                <path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(-68, -22)">
+              <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            </g>
+            <g transform="translate(0, -56)">
+              <rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+              <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+              <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#161b24" opacity="0.45" />
+            </g>
+            <g transform="translate(0, -172)">
+              <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+              <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+              <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+              <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+              <path d="M-44,-84 Q0,-98 44,-84 Q0,-86 -44,-84 Z" fill="#4b586e" opacity="0.7" />
+              <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+              <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+              <path d="M-18,46 Q-4,36 8,46 Q18,54 24,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+            </g>
+            <g transform="translate(68, -22)">
+              <g id="s4-arm-r">
+                <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+                <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+                <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              </g>
+            </g>
+          </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="days-badge" id="s4-days-badge">หลายวันผ่านไป...</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-stage", { x: 130, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.34, ease: "power4.out" }, 0);
+
+    // 0.0s–4.4s: Camera pushes in on trembling blanket lump!
+    tl.to("#s4-stage", { scale: 1.14, duration: 4.0, ease: "power1.inOut" }, 0.3);
+    tl.to("#s4-blanket-lump", { x: -7, y: 2, duration: 0.06, repeat: 64, yoyo: true }, 0.2);
+
+    // 4.3s: Crossfade to days later (stinky mountain + green smoke + flies!) & widen camera
+    tl.to("#s4-stink-phase", { opacity: 1, duration: 0.45, ease: "power2.out" }, 4.3);
+    tl.to("#s4-stage", { scale: 1.04, duration: 5.8, ease: "power1.out" }, 4.5);
+    tl.fromTo("#s4-days-badge", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 4.4);
+    tl.to("#s4-days-badge", { opacity: 0, duration: 0.3 }, 6.1);
+
+    // Rising green stink smoke & flies
+    tl.to("#s4-smoke-1", { y: -45, scaleY: 1.15, opacity: 0.45, duration: 1.5, repeat: 3, yoyo: true, ease: "sine.inOut" }, 4.3);
+    tl.to("#s4-smoke-2", { y: -55, scaleY: 1.2, opacity: 0.4, duration: 1.8, repeat: 2, yoyo: true, ease: "sine.inOut" }, 4.5);
+    tl.to("#s4-smoke-3", { y: -40, scaleY: 1.12, opacity: 0.45, duration: 1.6, repeat: 3, yoyo: true, ease: "sine.inOut" }, 4.7);
+    tl.fromTo("#s4-smoke-out", { x: 80, opacity: 0.3 }, { x: -20, opacity: 0.9, duration: 5.0, ease: "power1.out" }, 4.8);
+    tl.to("#s4-fly-1", { x: 60, y: -30, duration: 0.7, repeat: 8, yoyo: true, ease: "sine.inOut" }, 4.3);
+    tl.to("#s4-fly-2", { x: -70, y: 25, duration: 0.6, repeat: 9, yoyo: true, ease: "sine.inOut" }, 4.5);
+    tl.to("#s4-fly-3", { x: 50, y: 35, duration: 0.8, repeat: 7, yoyo: true, ease: "sine.inOut" }, 4.4);
+    tl.to("#s4-fly-4", { x: -60, y: -45, duration: 0.65, repeat: 8, yoyo: true, ease: "sine.inOut" }, 4.6);
+
+    // Art waves hand in front of nose
+    tl.to("#s4-arm-r", { rotation: -125, svgOrigin: "0 0", duration: 0.35, ease: "power2.out" }, 4.5);
+    tl.to("#s4-arm-r", { rotation: -105, svgOrigin: "0 0", duration: 0.28, repeat: 18, yoyo: true }, 4.9);
+
+    // Cut-the-curve exit (LEFT)
+    tl.to("#s4-stage", { x: -130, duration: 0.28, ease: "power4.in" }, 10.52);
+    tl.to("#s4-stage", { opacity: 0, duration: 0.24, ease: "none" }, 10.56);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

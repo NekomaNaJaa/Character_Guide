@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0b111e;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2" data-start="11.2" data-duration="8.8" data-width="1080" data-height="1920">
+    <div class="stage" id="s2-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s2-sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090f1d" />
+            <stop offset="100%" stop-color="#1a243b" />
+          </linearGradient>
+          <linearGradient id="s2-lamp-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Eerie Dark Alley at Night -->
+        <rect width="1080" height="1320" fill="url(#s2-sky-grad)" />
+        <circle cx="840" cy="300" r="60" fill="#fef9c3" opacity="0.88" />
+        <circle cx="840" cy="300" r="88" fill="#fef08a" opacity="0.16" />
+
+        <!-- Drifting Night Clouds -->
+        <g id="s2-cloud-1" transform="translate(260, 260)" opacity="0.32">
+          <ellipse cx="0" cy="0" rx="110" ry="30" fill="#64748b" />
+          <circle cx="-30" cy="-16" r="34" fill="#64748b" />
+          <circle cx="32" cy="-20" r="40" fill="#64748b" />
+        </g>
+
+        <!-- Dark Alley Buildings Silhouettes -->
+        <rect x="0" y="540" width="240" height="780" fill="#111827" stroke="#090d16" stroke-width="6" />
+        <rect x="780" y="480" width="300" height="840" fill="#111827" stroke="#090d16" stroke-width="6" />
+        <!-- Faint distant glowing laundry sign down the dark alley -->
+        <rect x="820" y="760" width="160" height="44" rx="6" fill="#0f766e" opacity="0.7" />
+        <text x="900" y="790" text-anchor="middle" font-size="22" font-weight="700" fill="#99f6e4">ซัก อบ รีด</text>
+
+        <!-- Spooky Glowing Eyes in the Dark Shadows -->
+        <g id="s2-spooky-eyes" transform="translate(130, 1080)" opacity="0.85">
+          <ellipse cx="-14" cy="0" rx="8" ry="5" fill="#fde047" />
+          <ellipse cx="14" cy="0" rx="8" ry="5" fill="#fde047" />
+        </g>
+
+        <!-- Sidewalk & Dark Road -->
+        <rect x="0" y="1300" width="1080" height="240" fill="#334155" stroke="#0f172a" stroke-width="6" />
+        <rect x="0" y="1540" width="1080" height="380" fill="#1e293b" stroke="#0f172a" stroke-width="7" />
+        <line x1="0" y1="1730" x2="1080" y2="1730" stroke="#94a3b8" stroke-width="6" stroke-dasharray="48 36" opacity="0.5" />
+
+        <!-- Flickering Streetlamp (Light Cone + Single Ground Light Pool Aligned to Bulb!) -->
+        <g transform="translate(650, 560)">
+          <g id="s2-lamp-light">
+            <ellipse cx="-90" cy="766" rx="195" ry="28" fill="#fef08a" opacity="0.22" />
+            <polygon id="s2-lamp-cone" points="-114,30 -66,30 105,766 -285,766" fill="url(#s2-lamp-glow)" />
+          </g>
+          <line x1="0" y1="0" x2="0" y2="740" stroke="#1e293b" stroke-width="14" />
+          <path d="M0,0 Q-60,-20 -90,14" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round" />
+          <ellipse cx="-90" cy="24" rx="26" ry="14" fill="#fef08a" stroke="#0f172a" stroke-width="5" />
+        </g>
+
+        <!-- ART walking nervously with laundry bag -->
+        <g transform="translate(0, 1020)">
+        <g id="s2-art" transform="translate(240, 0)">
+          <ellipse cx="0" cy="340" rx="82" ry="20" fill="#090d16" opacity="0.48" />
+          <g transform="translate(-28, 152)">
+            <g id="s2-leg-l">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" />
+                <path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(28, 152)">
+            <g id="s2-leg-r">
+              <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+              <g fill="#f8fafc" opacity="0.92">
+                <path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" />
+                <path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" />
+                <rect x="-18" y="132" width="36" height="6" rx="2" />
+                <rect x="-18" y="142" width="36" height="4" rx="2" />
+              </g>
+              <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+            </g>
+          </g>
+          <g transform="translate(-68, -22)">
+            <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+          </g>
+          <g transform="translate(0, -56)">
+            <rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+            <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#161b24" opacity="0.45" />
+          </g>
+          <g transform="translate(0, -172)">
+            <g id="s2-head">
+              <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+              <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+              <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.5" />
+              <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.5" />
+              <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+              <path d="M-44,-84 Q0,-98 44,-84 Q0,-86 -44,-84 Z" fill="#4b586e" opacity="0.7" />
+              <!-- Nervous eyes & sweat drop -->
+              <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="-44" cy="-4" r="5" fill="#ffffff" />
+              <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+              <circle cx="32" cy="-4" r="5" fill="#ffffff" />
+              <path d="M-56,-26 L-22,-32" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+              <path d="M22,-32 L56,-26" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+              <path d="M-16,46 Q-4,38 8,46 Q18,52 24,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+              <path d="M74,-44 Q86,-24 76,-14 Q66,-24 74,-44 Z" fill="#7dd3fc" stroke="#1b2230" stroke-width="4" />
+            </g>
+          </g>
+          <g transform="translate(68, -22)">
+            <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            <g transform="translate(0, 112)">
+              <path d="M-20,6 Q0,-16 20,6" fill="none" stroke="#1b2230" stroke-width="6" />
+              <path d="M-42,10 L42,10 L52,118 Q0,134 -52,118 Z" fill="#fef3c7" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+            </g>
+            <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+          </g>
+        </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-stage", { x: 130, opacity: 0.35 }, { x: 40, opacity: 1, duration: 0.34, ease: "power4.out" }, 0);
+    // Tracking camera panning with Art + subtle creepy zoom-in
+    tl.to("#s2-stage", { scale: 1.14, x: -45, duration: 8.1, ease: "power1.inOut" }, 0.4);
+
+    // Eerie flickering streetlamp & blinking spooky eyes
+    tl.to("#s2-lamp-light", { opacity: 0.2, duration: 0.12, repeat: 11, yoyo: true }, 1.2);
+    tl.to("#s2-cloud-1", { x: 360, duration: 8.5, ease: "none" }, 0);
+    tl.to("#s2-spooky-eyes", { opacity: 0, duration: 0.15, repeat: 3, yoyo: true }, 2.5);
+
+    // Art walks nervously & glances back
+    tl.to("#s2-art", { x: 580, duration: 7.4, ease: "power1.inOut" }, 0.4);
+    tl.fromTo("#s2-leg-l", { rotation: -20 }, { rotation: 20, svgOrigin: "0 0", duration: 0.28, repeat: 25, yoyo: true, ease: "sine.inOut" }, 0.4);
+    tl.fromTo("#s2-leg-r", { rotation: 20 }, { rotation: -20, svgOrigin: "0 0", duration: 0.28, repeat: 25, yoyo: true, ease: "sine.inOut" }, 0.4);
+    tl.to("#s2-head", { rotation: -8, svgOrigin: "0 90", duration: 0.35, repeat: 3, yoyo: true, repeatDelay: 1.1 }, 1.5);
+
+    // Cut-the-curve exit (LEFT)
+    tl.to("#s2-stage", { x: -130, duration: 0.28, ease: "power4.in" }, 8.52);
+    tl.to("#s2-stage", { opacity: 0, duration: 0.24, ease: "none" }, 8.56);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

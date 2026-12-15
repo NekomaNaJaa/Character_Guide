@@ -1,0 +1,263 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #18202c;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 640px;
+    }
+    .ep-badge {
+      position: absolute;
+      left: 140px;
+      top: 230px;
+      width: 800px;
+      text-align: center;
+      font-size: 46px;
+      font-weight: 700;
+      color: #fef08a;
+      text-shadow:
+        -3px -3px 0 #0f172a,
+         3px -3px 0 #0f172a,
+        -3px  3px 0 #0f172a,
+         3px  3px 0 #0f172a,
+         0px  6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .knock-badge {
+      position: absolute;
+      left: 330px;
+      top: 410px;
+      padding: 14px 32px;
+      background: #fef08a;
+      border: 6px solid #1b2230;
+      border-radius: 20px;
+      font-size: 46px;
+      font-weight: 700;
+      color: #dc2626;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-start="10.8" data-duration="11.2" data-width="1080" data-height="1920">
+    <div class="stage" id="s1-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Exact EP.1 Room Wall & Floor Gradients -->
+          <linearGradient id="s1-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1e7d5" />
+            <stop offset="100%" stop-color="#dfd0b6" />
+          </linearGradient>
+          <linearGradient id="s1-floor-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c09565" />
+            <stop offset="100%" stop-color="#9e7447" />
+          </linearGradient>
+          <linearGradient id="s1-hall-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="s1-hall-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#475569" />
+            <stop offset="100%" stop-color="#334155" />
+          </linearGradient>
+          <radialGradient id="s1-fume-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#4ade80" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#4ade80" stop-opacity="0.0" />
+          </radialGradient>
+          <clipPath id="s1-peephole-clip">
+            <circle cx="540" cy="860" r="290" />
+          </clipPath>
+        </defs>
+
+        <!-- Exact EP.1 Art's Warm Beige Room Wall & Wood Floor -->
+        <rect width="1080" height="1570" fill="url(#s1-wall-grad)" />
+        <rect x="0" y="1544" width="1080" height="26" fill="#cbb593" stroke="#1b2230" stroke-width="6" />
+        <rect x="0" y="1570" width="1080" height="350" fill="url(#s1-floor-grad)" />
+        <line x1="0" y1="1570" x2="1080" y2="1570" stroke="#1b2230" stroke-width="7" />
+
+        <!-- Doorway Opening (POV Center) -->
+        <g transform="translate(150, 310)">
+          <!-- Hallway Seen Through Open Door -->
+          <rect x="0" y="0" width="780" height="1260" fill="url(#s1-hall-bg)" />
+          <rect x="0" y="1090" width="780" height="170" fill="url(#s1-hall-floor)" />
+          <line x1="0" y1="1090" x2="780" y2="1090" stroke="#1e293b" stroke-width="6" />
+          <ellipse cx="390" cy="40" rx="220" ry="40" fill="#fef9c3" opacity="0.55" />
+          <rect x="290" y="0" width="200" height="20" rx="10" fill="#fef08a" stroke="#1e293b" stroke-width="5" />
+
+          <!-- TUK Standing Right Outside (Pinching Nose From Smell!) -->
+          <g transform="translate(390, 820) scale(1.24)">
+            <g id="s1-tuk">
+              <ellipse cx="0" cy="340" rx="78" ry="19" fill="#1b2230" opacity="0.28" />
+              <g transform="translate(0, -172)">
+                <path d="M-98,-14 C-102,42 -78,86 0,88 C78,86 102,42 98,-14 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <ellipse cx="86" cy="-58" rx="14" ry="18" transform="rotate(-24 86 -58)" fill="#f472b6" stroke="#1b2230" stroke-width="6" />
+                <path d="M88,-66 C132,-76 154,-18 142,68 C134,126 146,178 124,224 C104,202 98,162 102,114 C106,56 102,0 78,-44 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M104,-42 C126,-16 128,48 118,108 C112,146 118,176 114,198" fill="none" stroke="#9a6540" stroke-width="6" stroke-linecap="round" opacity="0.75" />
+              </g>
+              <g transform="translate(-24, 178)"><rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(24, 178)"><rect x="-18" y="-10" width="36" height="142" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><ellipse cx="0" cy="134" rx="26" ry="12" fill="#0f172a" stroke="#1b2230" stroke-width="7" /></g>
+              <path d="M-64,128 L64,128 L82,248 Q0,258 -82,248 Z" fill="#1e2430" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+              <rect x="-64" y="124" width="128" height="18" rx="4" fill="#0f172a" stroke="#1b2230" stroke-width="5" />
+
+              <g transform="translate(-62, -20)">
+                <g id="s1-tuk-wave">
+                  <rect x="-18" y="-14" width="36" height="112" rx="18" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" />
+                  <rect x="-15" y="82" width="30" height="12" rx="4" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+                  <circle cx="0" cy="108" r="17" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+                </g>
+              </g>
+
+              <g transform="translate(0, -52)">
+                <rect x="-66" y="0" width="132" height="198" rx="28" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+                <polygon points="-24,0 -6,28 -34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="24,0 6,28 34,34" fill="#e2e8f0" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <path d="M-12,72 L-42,0 Q-66,0 -66,30 L-66,170 Q-66,198 -38,198 L-10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+                <path d="M12,72 L42,0 Q66,0 66,30 L66,170 Q66,198 38,198 L10,198 Z" fill="#f9a8d4" stroke="#1b2230" stroke-width="7" stroke-linejoin="round" />
+                <polygon points="-42,0 -12,72 -32,76 -48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <polygon points="42,0 12,72 32,76 48,26" fill="#f472b6" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+                <circle cx="0" cy="116" r="6" fill="#f8fafc" stroke="#1b2230" stroke-width="4" />
+              </g>
+
+              <g id="s1-tuk-head" transform="translate(0, -166)">
+                <rect x="-94" y="-94" width="188" height="188" rx="82" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <ellipse cx="-56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+                <ellipse cx="56" cy="30" rx="17" ry="9" fill="#f48c94" opacity="0.65" />
+                <path d="M-98,-10 C-102,-92 -48,-116 0,-116 C48,-116 102,-92 98,-10 C76,-34 52,-26 28,-42 C6,-26 -20,-26 -44,-40 C-68,-26 -82,-30 -98,-10 Z" fill="#6b4226" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-50,-76 Q-8,-100 44,-78 Q8,-80 -50,-76 Z" fill="#9a6540" opacity="0.82" />
+                <g id="s1-tuk-eyes">
+                  <ellipse cx="-35" cy="2" rx="12" ry="16" fill="#1b2230" /><circle cx="-39" cy="-4" r="4.5" fill="#ffffff" />
+                  <path d="M-44,-6 L-55,-14 M-46,0 L-57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M-48,-22 L-22,-16" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+                  <ellipse cx="35" cy="2" rx="12" ry="16" fill="#1b2230" /><circle cx="31" cy="-4" r="4.5" fill="#ffffff" />
+                  <path d="M44,-6 L55,-14 M46,0 L57,-4" fill="none" stroke="#1b2230" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M48,-22 L22,-16" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+                </g>
+                <path id="s1-tuk-mouth-closed" d="M-12,48 Q0,40 12,48" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+                <g transform="translate(0, 48)">
+                  <g id="s1-tuk-mouth-open" style="opacity: 0; visibility: hidden;">
+                    <ellipse cx="0" cy="0" rx="11" ry="8" fill="#991b1b" stroke="#1b2230" stroke-width="4.5" />
+                    <ellipse cx="0" cy="4" rx="6" ry="3" fill="#f472b6" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Right Arm Raised Pinching / Plugging Her Nose! -->
+              <g id="s1-tuk-nose-arm">
+                <path d="M62,-20 Q84,-76 48,-128 L12,-142" fill="none" stroke="#1b2230" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M62,-20 Q84,-76 48,-128" fill="none" stroke="#f9a8d4" stroke-width="24" stroke-linecap="round" />
+                <path d="M48,-128 L12,-142" fill="none" stroke="#fcd5b5" stroke-width="22" stroke-linecap="round" />
+                <ellipse cx="4" cy="-144" rx="20" ry="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="6" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Green Stink Fumes Drifting Out -->
+          <g id="s1-fumes">
+            <ellipse cx="390" cy="1220" rx="260" ry="44" fill="url(#s1-fume-glow)" />
+            <path d="M210,1220 Q175,1110 220,1020 Q255,950 225,880" fill="none" stroke="#4ade80" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+            <path d="M560,1220 Q600,1110 555,1010 Q525,940 560,860" fill="none" stroke="#4ade80" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+          </g>
+
+          <!-- Exact EP.1 Wooden Door (#8b5e3c / #734c2f) -->
+          <g id="s1-door">
+            <rect x="0" y="0" width="780" height="1260" fill="#8b5e3c" stroke="#1b2230" stroke-width="12" />
+            <rect x="56" y="64" width="668" height="460" rx="10" fill="#734c2f" stroke="#1b2230" stroke-width="7" />
+            <rect x="56" y="580" width="668" height="580" rx="10" fill="#734c2f" stroke="#1b2230" stroke-width="7" />
+            <!-- Brass Peephole (ตาแมว) -->
+            <circle cx="390" cy="310" r="26" fill="#d97706" stroke="#1b2230" stroke-width="6" />
+            <circle cx="390" cy="310" r="13" fill="#0f172a" />
+            <circle cx="385" cy="305" r="4" fill="#7dd3fc" opacity="0.85" />
+            <!-- Gold Doorknob -->
+            <circle cx="710" cy="650" r="28" fill="#fde047" stroke="#1b2230" stroke-width="6" />
+          </g>
+
+          <rect x="-18" y="-18" width="816" height="1278" fill="none" stroke="#1b2230" stroke-width="18" />
+        </g>
+
+        <!-- Art's First-Person Hand Reaching to Open the Door -->
+        <g transform="translate(880, 1460)">
+          <g id="s1-pov-hand" opacity="0">
+            <rect x="-40" y="0" width="90" height="380" rx="40" transform="rotate(-28)" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <circle cx="-18" cy="-14" r="38" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+          </g>
+        </g>
+
+        <!-- PEEPHOLE CLOSE-UP VIEW (ตาแมว เห็นเงาดำๆ เหมือนตอนจบ EP.1!) -->
+        <g id="s1-peephole-view" opacity="0">
+          <rect width="1080" height="1920" fill="#2a1d14" />
+          <circle cx="540" cy="860" r="326" fill="#b45309" stroke="#0f172a" stroke-width="12" />
+          <circle cx="540" cy="860" r="302" fill="#78350f" stroke="#0f172a" stroke-width="8" />
+          <g clip-path="url(#s1-peephole-clip)">
+            <rect x="240" y="560" width="600" height="600" fill="#94a3b8" />
+            <rect x="240" y="990" width="600" height="200" fill="#475569" />
+            <g transform="translate(540, 880)">
+              <path d="M55,-118 Q105,-96 96,-12 Q78,2 62,-22 Q62,-75 38,-102 Z" fill="#090d16" />
+              <circle cx="0" cy="-90" r="76" fill="#090d16" />
+              <rect x="-64" y="-18" width="128" height="210" rx="28" fill="#090d16" />
+              <rect x="-92" y="-12" width="36" height="145" rx="16" fill="#090d16" />
+              <rect x="56" y="-12" width="36" height="145" rx="16" fill="#090d16" />
+              <rect x="-46" y="182" width="36" height="130" rx="14" fill="#090d16" />
+              <rect x="10" y="182" width="36" height="130" rx="14" fill="#090d16" />
+            </g>
+            <path d="M300,1030 Q420,990 540,1025 Q660,1055 780,1010 L780,1050 Q640,1080 520,1050 Q400,1025 300,1055 Z" fill="#4ade80" opacity="0.35" />
+            <circle cx="540" cy="860" r="290" fill="none" stroke="#090d16" stroke-width="50" opacity="0.55" />
+            <ellipse cx="420" cy="690" rx="64" ry="26" transform="rotate(-28 420 690)" fill="#ffffff" opacity="0.22" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="ep-badge" id="s1-ep">CX ซักไว ตอนที่ 2</div>
+      <div class="knock-badge" id="s1-knock">ก๊อก ก๊อก!</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 0.0 -> 2.1s: Closed door + knock badge, camera leans toward peephole
+    tl.fromTo("#s1-stage", { scale: 1.0 }, { scale: 1.15, duration: 2.1, ease: "power1.in" }, 0);
+    tl.fromTo("#s1-knock", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1.0, duration: 0.25, ease: "back.out(1.7)" }, 0.8);
+    tl.to("#s1-knock", { scale: 1.12, duration: 0.14, yoyo: true, repeat: 2 }, 1.1);
+    tl.to("#s1-knock", { autoAlpha: 0, duration: 0.2 }, 1.9);
+    tl.to("#s1-ep", { autoAlpha: 0, duration: 0.2 }, 1.9);
+
+    // 2.1 -> 3.8s: Peephole close-up seeing dark silhouette
+    tl.to("#s1-peephole-view", { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, 2.1);
+    tl.to("#s1-stage", { scale: 1.0, duration: 0.4, ease: "power2.out" }, 2.15);
+
+    // 3.8 -> 4.35s: Pull back from peephole to door + Art's POV hand reaches doorknob
+    tl.to("#s1-peephole-view", { autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 3.75);
+    tl.fromTo("#s1-pov-hand", { autoAlpha: 0, x: 160, y: 260 }, { autoAlpha: 1, x: -30, y: -490, duration: 0.45, ease: "power2.out" }, 3.9);
+
+    // 4.35 -> 5.2s: Door swings open (sfx_door plays!) + hand retracts
+    tl.to("#s1-door", { scaleX: 0.06, transformOrigin: "0% 50%", duration: 0.85, ease: "power2.inOut" }, 4.35);
+    tl.to("#s1-pov-hand", { autoAlpha: 0, x: 160, y: 260, duration: 0.4, ease: "power2.in" }, 4.65);
+
+    // 5.2 -> 9.55s: Zoom in on Tuk's face pinching her nose + talking & blinking!
+    tl.to("#s1-stage", { scale: 1.46, y: 120, duration: 1.6, ease: "power2.inOut" }, 5.25);
+    tl.to("#s1-tuk-wave", { rotation: 85, transformOrigin: "18px 10px", duration: 0.45, ease: "back.out(1.5)" }, 6.3);
+    tl.to("#s1-tuk-wave", { rotation: 62, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.75);
+    tl.to("#s1-tuk-eyes", { scaleY: 0.1, transformOrigin: "0px 2px", duration: 0.08, yoyo: true, repeat: 1 }, 5.7);
+    tl.to("#s1-tuk-eyes", { scaleY: 0.1, transformOrigin: "0px 2px", duration: 0.08, yoyo: true, repeat: 1 }, 8.4);
+    tl.set("#s1-tuk-mouth-closed", { autoAlpha: 0 }, 6.5);
+    tl.set("#s1-tuk-mouth-open", { autoAlpha: 1 }, 6.5);
+    tl.fromTo("#s1-tuk-mouth-open", { scaleY: 0.25, transformOrigin: "50% 50%" }, { scaleY: 1.0, duration: 0.14, yoyo: true, repeat: 29, ease: "power1.inOut", immediateRender: false }, 6.5);
+    tl.set("#s1-tuk-mouth-open", { autoAlpha: 0 }, 10.8);
+    tl.set("#s1-tuk-mouth-closed", { autoAlpha: 1 }, 10.8);
+    tl.to("#s1-tuk-head", { rotation: -3, transformOrigin: "0px 90px", duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.6);
+
+    // Exit motion at end of scene
+    tl.to("#s1-stage", { x: -65, duration: 0.45, ease: "power4.in" }, 10.75);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

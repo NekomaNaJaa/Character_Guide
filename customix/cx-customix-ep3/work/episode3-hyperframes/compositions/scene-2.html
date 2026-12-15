@@ -1,0 +1,470 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f1b2d;
+      perspective: 1400px;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .bg-layer {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+      pointer-events: none;
+    }
+    .mid-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .header-box {
+      position: absolute;
+      left: 80px;
+      top: 100px;
+      width: 920px;
+      text-align: center;
+    }
+    .header-kicker {
+      display: inline-block;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.16);
+      border: 2px solid #fde047;
+      font-size: 25px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+    .header-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .flow-card {
+      position: absolute;
+      background: #f8fafc;
+      border: 4px solid #0f172a;
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+    }
+    .fc-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .fc-sub {
+      font-size: 20px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .fc-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 40px;
+      top: 860px;
+      width: 310px;
+      height: 558px;
+    }
+    .char-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .order-ticket {
+      position: absolute;
+      left: 380px;
+      top: 560px;
+      width: 340px;
+      background: #fffbeb;
+      border: 5px solid #1b2230;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+    }
+    .dup-box {
+      position: absolute;
+      left: 610px;
+      top: 860px;
+      width: 390px;
+      background: #fef2f2;
+      border: 5px solid #ef4444;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(239, 68, 68, 0.25);
+      opacity: 0;
+    }
+    .pack-box {
+      position: absolute;
+      left: 390px;
+      top: 1150px;
+      width: 340px;
+      background: #ecfdf5;
+      border: 5px solid #10b981;
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: 0 18px 36px rgba(16, 185, 129, 0.25);
+      opacity: 0;
+    }
+    .flow-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2" data-width="1080" data-height="1920">
+    <div id="s2-cam" class="cam clip" data-start="0" data-duration="15.00">
+      <!-- 3D-Perspective Shop Back-Office & Packing Room -->
+      <svg id="s2-bg" class="bg-layer" viewBox="-360 -180 1800 2280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s2-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17273d" />
+            <stop offset="100%" stop-color="#223654" />
+          </linearGradient>
+          <linearGradient id="s2-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c2a3e" />
+            <stop offset="100%" stop-color="#2d425c" />
+          </linearGradient>
+        </defs>
+        <!-- Back Wall & Side Walls -->
+        <rect x="-360" y="-180" width="1800" height="1340" fill="url(#s2-wall)" />
+        <!-- Window with Blinds on Left -->
+        <rect x="60" y="210" width="260" height="320" rx="12" fill="#0e1a2b" stroke="#475569" stroke-width="6" />
+        <g stroke="#334155" stroke-width="4" opacity="0.7">
+          <line x1="70" y1="260" x2="310" y2="260" />
+          <line x1="70" y1="300" x2="310" y2="300" />
+          <line x1="70" y1="340" x2="310" y2="340" />
+          <line x1="70" y1="380" x2="310" y2="380" />
+          <line x1="70" y1="420" x2="310" y2="420" />
+        </g>
+        <!-- Wall Clock with Animated Hands -->
+        <circle cx="880" cy="280" r="54" fill="#e2e8f0" stroke="#0f172a" stroke-width="6" />
+        <line id="s2-clock-min" x1="880" y1="280" x2="880" y2="246" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+        <line id="s2-clock-sec" x1="880" y1="280" x2="906" y2="294" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+        <circle cx="880" cy="280" r="5" fill="#0f172a" />
+        <!-- Hanging Lamp & Warm Glow -->
+        <g id="s2-lamp">
+          <line x1="540" y1="-180" x2="540" y2="40" stroke="#94a3b8" stroke-width="5" />
+          <polygon points="470,40 610,40 640,86 440,86" fill="#475569" stroke="#0f172a" stroke-width="5" />
+          <polygon id="s2-lamp-glow" points="445,86 635,86 840,980 240,980" fill="#fde047" opacity="0.06" />
+        </g>
+        <!-- Baseboard & Perspective Floor -->
+        <rect x="-360" y="1140" width="1800" height="22" fill="#475569" stroke="#0f172a" stroke-width="4" />
+        <rect x="-360" y="1162" width="1800" height="938" fill="url(#s2-floor)" />
+        <g stroke="#475569" stroke-width="3" opacity="0.45">
+          <line x1="-80" y1="1162" x2="-340" y2="2100" />
+          <line x1="220" y1="1162" x2="-60" y2="2100" />
+          <line x1="540" y1="1162" x2="540" y2="2100" />
+          <line x1="860" y1="1162" x2="1140" y2="2100" />
+          <line x1="1160" y1="1162" x2="1420" y2="2100" />
+          <line x1="-360" y1="1340" x2="1440" y2="1340" />
+        </g>
+        <!-- Packing Counter & Cardboard Boxes -->
+        <rect x="640" y="1090" width="420" height="160" rx="14" fill="#9a6540" stroke="#1b2230" stroke-width="6" />
+        <rect x="680" y="990" width="120" height="100" rx="8" fill="#d6b892" stroke="#1b2230" stroke-width="5" />
+        <rect x="820" y="960" width="140" height="130" rx="8" fill="#c9a579" stroke="#1b2230" stroke-width="5" />
+        <rect x="840" y="870" width="100" height="90" rx="8" fill="#d6b892" stroke="#1b2230" stroke-width="5" />
+        <!-- Left Storage Rack with Product Boxes & Tape -->
+        <rect x="40" y="760" width="220" height="400" rx="10" fill="none" stroke="#475569" stroke-width="8" />
+        <line x1="40" y1="900" x2="260" y2="900" stroke="#475569" stroke-width="8" />
+        <line x1="40" y1="1030" x2="260" y2="1030" stroke="#475569" stroke-width="8" />
+        <rect x="65" y="830" width="70" height="70" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="4" />
+        <rect x="155" y="845" width="80" height="55" rx="6" fill="#fbbf24" stroke="#0f172a" stroke-width="4" />
+        <rect x="75" y="965" width="90" height="65" rx="6" fill="#d6b892" stroke="#0f172a" stroke-width="4" />
+        <circle cx="210" cy="995" r="24" fill="#fde047" stroke="#0f172a" stroke-width="4" />
+        <!-- Hanging Clipboard on Wall -->
+        <rect x="450" y="210" width="140" height="180" rx="10" fill="#fef3c7" stroke="#0f172a" stroke-width="5" />
+        <rect x="490" y="198" width="60" height="22" rx="6" fill="#64748b" stroke="#0f172a" stroke-width="4" />
+        <line x1="476" y1="260" x2="564" y2="260" stroke="#94a3b8" stroke-width="5" />
+        <line x1="476" y1="295" x2="550" y2="295" stroke="#94a3b8" stroke-width="5" />
+        <line x1="476" y1="330" x2="560" y2="330" stroke="#94a3b8" stroke-width="5" />
+      </svg>
+
+      <div class="mid-layer">
+        <div class="header-box">
+          <div class="header-kicker">ขั้นที่ 1 : แกะเส้นทางออเดอร์</div>
+          <div class="header-title">ดูว่าตรงไหนต้องทำซ้ำ</div>
+        </div>
+
+        <!-- Animated Connection Lines -->
+        <svg class="flow-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+          <path id="s2-line-web" d="M 280,430 C 280,500 480,490 480,560" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 14" opacity="0" />
+          <path id="s2-line-chat" d="M 800,430 C 800,500 600,490 600,560" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 14" opacity="0" />
+          <path id="s2-line-dup" d="M 620,760 C 740,760 800,800 800,860" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 12" opacity="0" />
+          <path id="s2-line-pack" d="M 800,1040 C 800,1110 660,1110 560,1150" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 12" opacity="0" />
+          <!-- Animated glowing data dots along paths -->
+          <circle id="s2-dot-web" cx="280" cy="430" r="12" fill="#22d3ee" opacity="0" />
+          <circle id="s2-dot-chat" cx="800" cy="430" r="12" fill="#fde047" opacity="0" />
+        </svg>
+
+        <!-- Node 1: Web & Chat -->
+        <div id="s2-web" class="flow-card" style="left: 90px; top: 290px; width: 380px;">
+          <div class="fc-title">1. หน้าเว็บ (Web)</div>
+          <div class="fc-sub">ลูกค้ากดสั่งเอง</div>
+          <span class="fc-pill" style="background: #e0f2fe; color: #0369a1;">เข้าทางเว็บ</span>
+        </div>
+
+        <div id="s2-chat" class="flow-card" style="left: 610px; top: 290px; width: 380px;">
+          <div class="fc-title">2. แชต (LINE / Inbox)</div>
+          <div class="fc-sub">ทักสั่ง + ส่งสลิป</div>
+          <span class="fc-pill" style="background: #fef3c7; color: #b45309;">เข้าทางแชต</span>
+        </div>
+
+        <!-- Node 2: Single Order Inspection -->
+        <div id="s2-order" class="order-ticket">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:26px; font-weight:700; color:#0f172a;">ออเดอร์ #108</span>
+            <span style="padding:4px 12px; border-radius:999px; background:#0284c7; color:#fff; font-size:18px; font-weight:700;">ตรวจเส้นทาง</span>
+          </div>
+          <div style="font-size:21px; font-weight:700; color:#334155; margin-bottom:6px;">1) มาจากทางไหน?</div>
+          <div style="font-size:21px; font-weight:700; color:#334155;">2) ใครเป็นคนรับ?</div>
+        </div>
+
+        <!-- Node 3: Duplicate Manual Step (Animated Warning) -->
+        <div id="s2-dup" class="dup-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:25px; font-weight:700; color:#991b1b;">จดซ้ำหลายรอบ!</span>
+            <span id="s2-dup-badge" style="padding:4px 12px; border-radius:999px; background:#ef4444; color:#fff; font-size:18px; font-weight:700;">คอขวด</span>
+          </div>
+          <div style="font-size:20px; font-weight:700; color:#7f1d1d;">คัดลอกจากแชต → จดสมุด → พิมพ์ลงไฟล์</div>
+        </div>
+
+        <!-- Node 4: Packing Box Prop -->
+        <div id="s2-pack" class="pack-box">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <svg id="s2-box-icon" width="54" height="54" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="18" width="48" height="38" rx="6" fill="#d6b892" stroke="#0f172a" stroke-width="4" />
+              <path d="M8,28 L56,28" stroke="#0f172a" stroke-width="4" />
+              <rect x="26" y="18" width="12" height="18" fill="#fde047" stroke="#0f172a" stroke-width="3" />
+            </svg>
+            <div>
+              <div style="font-size:24px; font-weight:700; color:#065f46;">แพ็กส่งให้ลูกค้า</div>
+              <div style="font-size:19px; font-weight:700; color:#047857;">เชื่อมให้ครบ จบที่เดียว</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Golf Character -->
+        <div id="s2-golf" class="golf-wrap">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GOLF (กอล์ฟ) - Standard Character Rig (Scale 1.0), Grey Suit over Blue Inner Shirt -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Grey Suit: #64748b/#475569 | Blue Shirt: #2563eb | Washed Flared Jeans: #6d8091 -> #b4c5d2 -->
+  <defs>
+    <linearGradient id="golf-jeans-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d8091" />
+      <stop offset="45%" stop-color="#b4c5d2" />
+      <stop offset="75%" stop-color="#96abb9" />
+      <stop offset="100%" stop-color="#657889" />
+    </linearGradient>
+    <linearGradient id="golf-jeans-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a6c7c" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#cbd9e3" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#5a6c7c" stop-opacity="0.38" />
+    </linearGradient>
+  </defs>
+  <g id="golf-character" transform="translate(200, 340)">
+    <ellipse id="golf-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="golf-leg-l">
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="golf-leg-r">
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="golf-arm-r">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Grey Suit Jacket + Blue Inner Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="golf-torso">
+        <!-- Blue Inner Shirt -->
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" />
+        <!-- Grey Suit Jacket (Unbuttoned, Separated Panels, V-Opening at Chest) -->
+        <path d="M-8,84 L-44,0 Q-74,0 -74,32 L-74,174 Q-74,206 -42,206 L-8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M8,84 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <!-- Suit Lapels -->
+        <polygon points="-44,0 -8,84 -29,88 -52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="44,0 8,84 29,88 52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <!-- 2 Suit Buttons (on left panel edge) -->
+        <circle cx="-19" cy="118" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+        <circle cx="-19" cy="154" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="golf-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Styled Short-Medium Black Hair -->
+        <path d="M-100,-18 C-108,-88 -58,-122 0,-122 C58,-122 108,-88 100,-18 C88,-32 76,-34 64,-30 C44,-44 20,-48 -6,-34 C-32,-46 -58,-44 -76,-28 C-86,-34 -94,-28 -100,-18 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-46,-88 Q0,-106 46,-86 Q0,-90 -46,-88 Z" fill="#475569" opacity="0.72" />
+        <!-- Eyes -->
+        <g id="golf-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="s2-golf-mouth-closed" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+        <g id="s2-golf-mouth-open" opacity="0" style="transform-origin: 0px 46px;">
+          <path d="M-19,38 Q0,42 19,38 Q16,66 0,66 Q-16,66 -19,38 Z" fill="#991b1b" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+          <ellipse cx="0" cy="58" rx="10" ry="5" fill="#f472b6" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Right Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="golf-arm-l">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function addWalkS2(start, dur) {
+      const steps = Math.max(2, Math.round(dur / 0.18));
+      const stepDur = dur / steps;
+      tl.to("#s2-golf", { rotation: 4, duration: 0.1, ease: "power1.out" }, start);
+      tl.to("#s2-golf", { rotation: 0, duration: 0.12, ease: "power1.out" }, start + dur - 0.08);
+      tl.fromTo("#s2-golf", { y: 0 }, { y: -12, duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to("#s2-golf", { y: 0, duration: 0.1 }, start + dur);
+      tl.fromTo("#golf-leg-l", { rotation: -22, svgOrigin: "0 0" }, { rotation: 22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-leg-r", { rotation: 22, svgOrigin: "0 0" }, { rotation: -22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-l", { rotation: 20, svgOrigin: "0 0" }, { rotation: -20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-r", { rotation: -20, svgOrigin: "0 0" }, { rotation: 20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to(["#golf-leg-l", "#golf-leg-r", "#golf-arm-l", "#golf-arm-r"], { rotation: 0, svgOrigin: "0 0", duration: 0.12 }, start + dur);
+    }
+
+    // Golf walks in from left with lively stride
+    tl.fromTo("#s2-golf", { x: -320 }, { x: 0, duration: 0.95, ease: "power2.out" }, 0);
+    addWalkS2(0, 0.95);
+
+    // Expressive Golf gestures, head nods & eye blinks throughout Scene 2
+    tl.to("#golf-arm-r", { rotation: -85, svgOrigin: "0 0", duration: 0.35, ease: "power2.out" }, 1.2);
+    tl.to("#golf-arm-r", { rotation: -45, svgOrigin: "0 0", duration: 0.4, ease: "power2.inOut" }, 3.3);
+    tl.to("#golf-arm-l", { rotation: 35, svgOrigin: "0 0", duration: 0.35, ease: "power2.out" }, 4.0);
+    tl.to("#golf-head", { rotation: -6, svgOrigin: "0 90", duration: 0.32, repeat: 5, yoyo: true, ease: "sine.inOut" }, 7.5);
+    tl.to("#golf-arm-r", { rotation: -110, svgOrigin: "0 0", duration: 0.4, ease: "back.out(1.5)" }, 11.4);
+    tl.to("#golf-arm-l", { rotation: 110, svgOrigin: "0 0", duration: 0.4, ease: "back.out(1.5)" }, 11.4);
+    tl.to("#golf-arm-r", { rotation: -15, svgOrigin: "0 0", duration: 0.45, ease: "power2.inOut" }, 13.0);
+    tl.to("#golf-arm-l", { rotation: 15, svgOrigin: "0 0", duration: 0.45, ease: "power2.inOut" }, 13.0);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 2.2);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 6.4);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 10.6);
+
+    // Animated Background Props: Spinning Clock Hands + Swaying Lamp
+    tl.to("#s2-clock-sec", { rotation: 1800, svgOrigin: "880 280", duration: 15.0, ease: "none" }, 0);
+    tl.to("#s2-clock-min", { rotation: 180, svgOrigin: "880 280", duration: 15.0, ease: "none" }, 0);
+    tl.fromTo("#s2-lamp", { rotation: -2, svgOrigin: "540 -180" }, { rotation: 2, svgOrigin: "540 -180", duration: 2.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.fromTo("#s2-lamp-glow", { opacity: 0.05 }, { opacity: 0.11, duration: 1.8, repeat: 7, yoyo: true, ease: "sine.inOut" }, 0);
+
+    // Show Web & Chat cards
+    tl.fromTo("#s2-web", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s2-chat", { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.65);
+
+    // Camera pan & zoom-in onto Web -> Chat -> Order #108
+    tl.fromTo("#s2-cam",
+      { scale: 1.0, x: 0, y: 0 },
+      { scale: 1.18, x: 0, y: 120, duration: 2.2, ease: "power2.inOut" }, 1.2);
+
+    // Draw animated dashed lines from Web & Chat to Order #108
+    tl.to(["#s2-line-web", "#s2-line-chat"], { opacity: 1, duration: 0.3 }, 2.6);
+    tl.fromTo("#s2-line-web", { strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 1.2, repeat: 6, ease: "none" }, 2.6);
+    tl.fromTo("#s2-line-chat", { strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 1.2, repeat: 6, ease: "none" }, 2.6);
+    tl.fromTo("#s2-order", { scale: 0.85, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.6, ease: "back.out(1.4)" }, 3.2);
+
+    // Pulse data dots
+    tl.to("#s2-dot-web", { opacity: 1, y: 125, x: 195, duration: 1.1, repeat: 4, ease: "power1.inOut" }, 3.0);
+    tl.to("#s2-dot-chat", { opacity: 1, y: 125, x: -195, duration: 1.1, repeat: 4, ease: "power1.inOut" }, 3.2);
+
+    // Pan right & zoom-in to Duplicate Manual Entry bottleneck (7.2s..11.5s)
+    tl.to("#s2-cam", { scale: 1.24, x: -140, y: -60, duration: 1.4, ease: "power2.inOut" }, 7.0);
+    tl.to("#s2-line-dup", { opacity: 1, duration: 0.3 }, 7.4);
+    tl.fromTo("#s2-line-dup", { strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 1.0, repeat: 5, ease: "none" }, 7.4);
+    tl.fromTo("#s2-dup", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 7.8);
+    tl.to("#s2-dup-badge", { scale: 1.16, duration: 0.3, repeat: 7, yoyo: true, ease: "sine.inOut" }, 8.3);
+
+    // Zoom-out to full workflow & show Packing Box + connection (10.8s..14.6s)
+    tl.to("#s2-cam", { scale: 1.0, x: 0, y: 0, duration: 1.4, ease: "power2.out" }, 10.8);
+    tl.to("#s2-line-pack", { opacity: 1, duration: 0.3 }, 11.1);
+    tl.fromTo("#s2-line-pack", { strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 1.0, repeat: 3, ease: "none" }, 11.1);
+    tl.fromTo("#s2-pack", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.4)" }, 11.4);
+    tl.to("#s2-box-icon", { rotation: -6, duration: 0.35, repeat: 5, yoyo: true, ease: "sine.inOut" }, 12.0);
+
+    
+    // Lip-sync talking mouth animation for Golf (0.35s..14.02s)
+    tl.to("#s2-golf-mouth-closed", { opacity: 0, duration: 0.05 }, 0.35);
+    tl.to("#s2-golf-mouth-open", { opacity: 1, duration: 0.05 }, 0.35);
+    tl.fromTo("#s2-golf-mouth-open",
+      { scaleY: 0.25, svgOrigin: "0 44" },
+      { scaleY: 1.05, svgOrigin: "0 44", duration: 0.14, repeat: 97, yoyo: true, ease: "sine.inOut" }, 0.35);
+    tl.to("#s2-golf-mouth-open", { opacity: 0, scaleY: 0.2, duration: 0.06, overwrite: "auto" }, 14.02);
+    tl.to("#s2-golf-mouth-closed", { opacity: 1, duration: 0.06 }, 14.02);
+
+    // Golf walks OUT to the right edge at end of Scene 2 (14.10s..14.95s)
+    tl.to("#s2-golf", { x: 1120, duration: 0.85, ease: "power2.in" }, 14.10);
+    addWalkS2(14.10, 0.85);
+
+    window.__timelines["scene-2"] = tl;
+  </script>
+</template>

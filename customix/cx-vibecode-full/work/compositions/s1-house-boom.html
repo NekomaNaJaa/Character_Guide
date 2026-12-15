@@ -1,0 +1,259 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fef7e8;
+      font-family: "Leelawadee", sans-serif;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 55%;
+    }
+    .layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sky-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fffaf0 0%, #fdefd8 64%, #f4e4c8 100%);
+    }
+    .ground-trim {
+      position: absolute;
+      left: 0;
+      top: 1210px;
+      width: 1080px;
+      height: 16px;
+      background: #e2cfa9;
+      border-top: 5px solid #1b2230;
+      border-bottom: 5px solid #1b2230;
+    }
+    .tiled-floor {
+      position: absolute;
+      left: -80px;
+      top: 1226px;
+      width: 1240px;
+      height: 750px;
+      background-color: #f6ebd5;
+      background-image:
+        linear-gradient(rgba(27, 34, 48, 0.12) 3px, transparent 3px),
+        linear-gradient(90deg, rgba(27, 34, 48, 0.12) 3px, transparent 3px);
+      background-size: 130px 130px;
+    }
+    .title-pill {
+      position: absolute;
+      left: 50%;
+      top: 235px;
+      transform: translateX(-50%);
+      padding: 12px 34px;
+      border-radius: 999px;
+      background: #0b1528;
+      border: 4px solid #1b2230;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(11, 21, 40, 0.18);
+    }
+    #s1-house-wrap { position: absolute; left: 170px; top: 410px; width: 740px; height: 820px; z-index: 5; }
+    #s1-plant-l { position: absolute; left: 26px; top: 1030px; width: 170px; height: 260px; z-index: 7; }
+    #s1-plant-r { position: absolute; right: 26px; top: 1030px; width: 170px; height: 260px; z-index: 7; }
+    #s1-george-wrap { position: absolute; left: 110px; top: 830px; width: 410px; height: 670px; z-index: 10; }
+    #s1-cust-1 { position: absolute; left: 690px; top: 960px; width: 220px; height: 420px; z-index: 6; }
+    #s1-cust-2 { position: absolute; left: 810px; top: 985px; width: 200px; height: 390px; z-index: 6; }
+  </style>
+
+  <div id="root" data-composition-id="s1-house-boom" data-width="1080" data-height="1920">
+    <div id="cam">
+      <div id="bg-far" class="layer">
+        <div class="sky-bg"></div>
+        <div class="ground-trim"></div>
+        <div class="tiled-floor"></div>
+      </div>
+
+      <div id="mid-world" class="layer">
+        <div class="title-pill">บ้านสวย... ที่เสร็จในไม่กี่วัน</div>
+
+        <!-- Animated Clouds -->
+        <svg viewBox="0 0 1080 350" width="1080" height="350" style="position:absolute;top:290px;left:0;" xmlns="http://www.w3.org/2000/svg">
+          <g id="s1-cloud-1" opacity="0.85">
+            <path d="M90,110 Q105,72 145,76 Q172,48 212,68 Q248,66 254,104 Q270,126 240,132 L100,132 Q74,128 90,110 Z" fill="#ffffff" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+          </g>
+          <g id="s1-cloud-2" opacity="0.85">
+            <path d="M780,90 Q795,54 832,58 Q858,34 894,52 Q926,50 932,84 Q946,104 918,110 L790,110 Q766,106 780,90 Z" fill="#ffffff" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+          </g>
+        </svg>
+
+        <!-- Cartoon 2-Story House (MY-SHOP.AI) -->
+        <div id="s1-house-wrap">
+          <svg viewBox="0 0 740 820" width="740" height="820" xmlns="http://www.w3.org/2000/svg">
+            <!-- Red Welcome Carpet -->
+            <polygon points="300,795 440,795 500,820 240,820" fill="#ef4444" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+            <!-- House Foundation Slab -->
+            <rect x="85" y="765" width="570" height="34" rx="10" fill="#cbd5e1" stroke="#1b2230" stroke-width="7" />
+            <!-- Main House Body -->
+            <rect x="115" y="320" width="510" height="445" rx="18" fill="#ffffff" stroke="#1b2230" stroke-width="8" />
+            <!-- Second Floor Divider -->
+            <rect x="102" y="510" width="536" height="22" rx="8" fill="#f3cfa4" stroke="#1b2230" stroke-width="7" />
+            <!-- Roof -->
+            <polygon points="60,335 370,115 680,335" fill="#fb923c" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+            <polygon points="105,320 370,136 635,320" fill="#fdba74" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+            <!-- House Sign Badge -->
+            <rect x="240" y="255" width="260" height="54" rx="14" fill="#0b1528" stroke="#1b2230" stroke-width="6" />
+            <text x="370" y="291" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">MY-SHOP.AI</text>
+            <!-- Upstairs Glowing Windows -->
+            <rect x="170" y="365" width="120" height="105" rx="14" fill="#bae6fd" stroke="#1b2230" stroke-width="7" />
+            <line x1="230" y1="365" x2="230" y2="470" stroke="#1b2230" stroke-width="5" />
+            <rect x="450" y="365" width="120" height="105" rx="14" fill="#bae6fd" stroke="#1b2230" stroke-width="7" />
+            <line x1="510" y1="365" x2="510" y2="470" stroke="#1b2230" stroke-width="5" />
+            <!-- Downstairs Shop Windows & Door -->
+            <rect x="155" y="575" width="115" height="120" rx="14" fill="#fef08a" stroke="#1b2230" stroke-width="7" />
+            <rect x="470" y="575" width="115" height="120" rx="14" fill="#fef08a" stroke="#1b2230" stroke-width="7" />
+            <rect x="305" y="565" width="130" height="200" rx="16" fill="#0f172a" stroke="#1b2230" stroke-width="7" />
+            <g id="s1-door-panel">
+              <rect x="305" y="565" width="130" height="200" rx="16" fill="#38bdf8" stroke="#1b2230" stroke-width="7" />
+              <circle cx="410" cy="672" r="9" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+            </g>
+            <!-- Sparkles -->
+            <g id="s1-sparkles">
+              <path d="M120,165 L128,185 L148,193 L128,201 L120,221 L112,201 L92,193 L112,185 Z" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+              <path d="M620,145 L627,162 L644,169 L627,176 L620,193 L613,176 L596,169 L613,162 Z" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Swaying Potted Plants -->
+        <div id="s1-plant-l">
+          <svg viewBox="0 0 170 260" width="170" height="260" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="85" cy="242" rx="54" ry="12" fill="#1b2230" opacity="0.18" />
+            <g id="s1-leaves-l">
+              <path d="M85,130 Q58,80 34,66 Q66,54 85,104" fill="#22c55e" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              <path d="M85,130 Q112,76 138,64 Q112,48 85,100" fill="#16a34a" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              <path d="M85,130 Q84,50 88,26 Q106,60 90,118" fill="#4ade80" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+            </g>
+            <polygon points="46,130 124,130 112,232 58,232" fill="#f97316" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+            <rect x="38" y="118" width="94" height="18" rx="7" fill="#fb923c" stroke="#1b2230" stroke-width="6" />
+          </svg>
+        </div>
+        <div id="s1-plant-r">
+          <svg viewBox="0 0 170 260" width="170" height="260" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="85" cy="242" rx="54" ry="12" fill="#1b2230" opacity="0.18" />
+            <g id="s1-leaves-r">
+              <path d="M85,130 Q58,80 34,66 Q66,54 85,104" fill="#22c55e" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              <path d="M85,130 Q112,76 138,64 Q112,48 85,100" fill="#16a34a" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+              <path d="M85,130 Q84,50 88,26 Q106,60 90,118" fill="#4ade80" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+            </g>
+            <polygon points="46,130 124,130 112,232 58,232" fill="#f97316" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+            <rect x="38" y="118" width="94" height="18" rx="7" fill="#fb923c" stroke="#1b2230" stroke-width="6" />
+          </svg>
+        </div>
+
+        <!-- Customers Walking Into House -->
+        <div id="s1-cust-1">
+          <svg viewBox="0 0 220 420" width="220" height="420" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(110, 210)">
+              <ellipse cx="0" cy="185" rx="48" ry="12" fill="#1b2230" opacity="0.2" />
+              <rect x="-24" y="65" width="22" height="115" rx="10" fill="#334155" stroke="#1b2230" stroke-width="6" />
+              <rect x="4" y="65" width="22" height="115" rx="10" fill="#334155" stroke="#1b2230" stroke-width="6" />
+              <rect x="-42" y="-35" width="84" height="115" rx="22" fill="#38bdf8" stroke="#1b2230" stroke-width="6" />
+              <circle cx="0" cy="-95" r="54" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <path d="M-54,-102 C-54,-150 54,-150 54,-102 C36,-116 -36,-116 -54,-102 Z" fill="#7c2d12" stroke="#1b2230" stroke-width="6" />
+              <circle cx="-18" cy="-92" r="7" fill="#1b2230" /><circle cx="18" cy="-92" r="7" fill="#1b2230" />
+              <path d="M-10,-72 Q0,-62 10,-72" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+        <div id="s1-cust-2">
+          <svg viewBox="0 0 200 390" width="200" height="390" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(100, 195)">
+              <ellipse cx="0" cy="175" rx="44" ry="11" fill="#1b2230" opacity="0.2" />
+              <rect x="-22" y="60" width="20" height="110" rx="10" fill="#1e293b" stroke="#1b2230" stroke-width="6" />
+              <rect x="4" y="60" width="20" height="110" rx="10" fill="#1e293b" stroke="#1b2230" stroke-width="6" />
+              <rect x="-40" y="-32" width="80" height="108" rx="22" fill="#f472b6" stroke="#1b2230" stroke-width="6" />
+              <circle cx="0" cy="-90" r="50" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+              <path d="M-50,-96 C-50,-142 50,-142 50,-96 C32,-112 -32,-112 -50,-96 Z" fill="#1c212b" stroke="#1b2230" stroke-width="6" />
+              <circle cx="-16" cy="-88" r="6.5" fill="#1b2230" /><circle cx="16" cy="-88" r="6.5" fill="#1b2230" />
+              <path d="M-9,-70 Q0,-60 9,-70" fill="none" stroke="#1b2230" stroke-width="5" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- George Standing Proudly Outside -->
+        <div id="s1-george-wrap">
+          <svg viewBox="0 0 400 720" width="410" height="670" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(200, 340)">
+              <ellipse cx="0" cy="340" rx="88" ry="20" fill="#1b2230" opacity="0.22" />
+              <g transform="translate(0, -172)"><path d="M-98,-12 L-110,56 Q-90,48 -74,64 L-62,34 L62,34 L74,64 Q90,48 110,56 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" /></g>
+              <g transform="translate(-28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" /><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(-68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+              <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#cbd5e1" stroke-width="6" /><path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#cbd5e1" opacity="0.48" /><path d="M-68,14 Q-66,100 -68,190" fill="none" stroke="#fef08a" stroke-width="7" stroke-linecap="round" opacity="0.6" /></g>
+              <g transform="translate(0, -172)">
+                <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" /><circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+                <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+                <path d="M-104,-8 C-108,-98 -50,-122 -2,-122 L0,-68 L2,-122 C50,-122 108,-98 104,-8 C90,-26 84,18 76,30 C70,-12 46,-36 16,-44 L0,-56 L-16,-44 C-46,-36 -70,-12 -76,30 C-84,18 -90,-26 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+                <path d="M-56,-80 Q-30,-98 -10,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                <path d="M10,-82 Q30,-98 56,-80" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" /><ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+                <circle cx="-38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" /><circle cx="38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+                <path d="M-11,2 Q0,-6 11,2" fill="none" stroke="#1b2230" stroke-width="6" />
+                <path id="s1-george-mouth-rest" d="M-18,44 Q0,60 18,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+                <ellipse id="s1-george-mouth-talk" cx="0" cy="48" rx="15" ry="17" fill="#991b1b" stroke="#1b2230" stroke-width="6" opacity="0" />
+              </g>
+              <g transform="translate(68, -22)"><g id="s1-george-arm-r"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    function addTalk(restSel, talkSel, start, end) {
+      tl.set(restSel, { opacity: 0 }, start);
+      tl.set(talkSel, { opacity: 1, transformOrigin: "50% 50%" }, start);
+      for (let t = start; t < end - 0.14; t += 0.16) {
+        tl.to(talkSel, { scaleY: 1.0, scaleX: 1.0, duration: 0.08 }, t);
+        tl.to(talkSel, { scaleY: 0.25, scaleX: 1.15, duration: 0.08 }, t + 0.08);
+      }
+      tl.set(talkSel, { opacity: 0 }, end);
+      tl.set(restSel, { opacity: 1 }, end);
+    }
+
+    tl.fromTo("#cam", { scale: 1.04 }, { scale: 1.0, duration: 6.8, ease: "power1.out" }, 0);
+    // Zoom toward house base to lead smoothly into underground scene
+    tl.to("#cam", { scale: 1.25, y: -120, duration: 1.5, ease: "power2.in" }, 6.9);
+
+    addTalk("#s1-george-mouth-rest", "#s1-george-mouth-talk", 0.25, 7.85);
+    tl.to("#s1-george-arm-r", { rotation: -125, svgOrigin: "0 0", duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+    tl.to("#s1-george-arm-r", { rotation: -85, svgOrigin: "0 0", duration: 0.45, ease: "power2.inOut" }, 3.8);
+
+    // Customers walk up to door -> open door -> walk inside!
+    tl.fromTo("#s1-cust-1", { x: 240, y: 0, scale: 1, opacity: 0 }, { x: 180, y: 0, opacity: 1, duration: 0.35 }, 0.7);
+    tl.to("#s1-cust-1", { x: -200, y: -42, duration: 1.65, ease: "power1.inOut" }, 0.75);
+    tl.to("#s1-door-panel", { scaleX: 0.14, svgOrigin: "305 665", duration: 0.35, ease: "power2.out" }, 2.40);
+    tl.to("#s1-cust-1", { x: -260, y: -62, scale: 0.72, opacity: 0, duration: 0.70, ease: "power1.in" }, 2.75);
+
+    tl.fromTo("#s1-cust-2", { x: 240, y: 0, scale: 1, opacity: 0 }, { x: 170, y: 0, opacity: 1, duration: 0.35 }, 2.1);
+    tl.to("#s1-cust-2", { x: -310, y: -48, duration: 1.85, ease: "power1.inOut" }, 2.15);
+    tl.to("#s1-cust-2", { x: -370, y: -68, scale: 0.72, opacity: 0, duration: 0.70, ease: "power1.in" }, 4.05);
+    tl.to("#s1-door-panel", { scaleX: 1.0, svgOrigin: "305 665", duration: 0.35, ease: "power2.inOut" }, 4.85);
+
+    // Clouds, plants, sparkles animation
+    tl.to("#s1-cloud-1", { x: 45, duration: 7.4, ease: "none" }, 0);
+    tl.to("#s1-cloud-2", { x: -35, duration: 7.4, ease: "none" }, 0);
+    for (let t = 0; t < 7.0; t += 2.4) {
+      tl.to(["#s1-leaves-l", "#s1-leaves-r"], { rotation: 4, svgOrigin: "85 130", duration: 1.2, ease: "sine.inOut" }, t);
+      tl.to(["#s1-leaves-l", "#s1-leaves-r"], { rotation: -3, svgOrigin: "85 130", duration: 1.2, ease: "sine.inOut" }, t + 1.2);
+    }
+    tl.to("#s1-sparkles", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.6, yoyo: true, repeat: 5 }, 0.3);
+
+    window.__timelines["s1-house-boom"] = tl;
+  </script>
+</template>

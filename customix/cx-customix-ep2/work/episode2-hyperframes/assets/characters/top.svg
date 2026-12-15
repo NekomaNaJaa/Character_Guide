@@ -1,0 +1,88 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- TOP (ท็อป) - Smaller Build but Taller than Japan (Scale 0.92) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | White Tee: #f8fafc | Cream Pants: #f3e5c8 | Glasses + Middle-Part Hair -->
+  <g id="top-character" transform="translate(200, 367) scale(0.92)">
+    <ellipse id="top-shadow" cx="0" cy="340" rx="80" ry="19" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Cream Long Pants, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="top-leg-l">
+        <rect x="-23" y="-12" width="46" height="174" rx="18" fill="#f3e5c8" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="18" width="8" height="118" rx="4" fill="#fffbeb" opacity="0.6" />
+        <rect x="-21" y="136" width="42" height="12" rx="4" fill="#d8c29d" />
+        <ellipse cx="0" cy="168" rx="29" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Cream Long Pants, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="top-leg-r">
+        <rect x="-23" y="-12" width="46" height="174" rx="18" fill="#f3e5c8" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="18" width="8" height="118" rx="4" fill="#fffbeb" opacity="0.6" />
+        <rect x="-21" y="136" width="42" height="12" rx="4" fill="#d8c29d" />
+        <ellipse cx="0" cy="168" rx="29" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (White Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="top-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (White Shirt/Tee) -->
+    <g transform="translate(0, -56)">
+      <g id="top-torso">
+        <rect x="-72" y="0" width="144" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <path d="M-28,2 Q0,24 28,2" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+        <path d="M44,10 Q68,10 68,100 L68,185 Q68,202 44,202 Z" fill="#cbd5e1" opacity="0.45" />
+      </g>
+    </g>
+
+    <!-- Head (Middle-Parted Black Hair + Glasses) -->
+    <g transform="translate(0, -172)">
+      <g id="top-head">
+        <circle cx="-102" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="102" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-98" y="-98" width="196" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-58" cy="34" rx="17" ry="10" fill="#f48c94" opacity="0.6" />
+        <ellipse cx="58" cy="34" rx="17" ry="10" fill="#f48c94" opacity="0.6" />
+        <!-- 70:30 Side-Parted Black Hair (ผมแสก 70:30) -->
+        <path d="M-102,-8 C-106,-96 -48,-118 28,-116 L36,-72 L42,-115 C78,-110 106,-78 102,-8 C84,-32 58,-38 36,-64 C-4,-28 -64,-24 -102,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-66,-72 Q-26,-98 16,-84" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+        <path d="M48,-84 Q68,-88 80,-72" fill="none" stroke="#4b586e" stroke-width="5" stroke-linecap="round" opacity="0.82" />
+        <!-- Eyes -->
+        <g id="top-eyes">
+          <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+          <ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+        </g>
+        <!-- Silver Round Glasses (แว่นทรงกลมสีเงิน) -->
+        <g id="top-glasses">
+          <circle cx="-38" cy="2" r="26" fill="#e0f2fe" fill-opacity="0.32" stroke="#94a3b8" stroke-width="6" />
+          <circle cx="38" cy="2" r="26" fill="#e0f2fe" fill-opacity="0.32" stroke="#94a3b8" stroke-width="6" />
+          <path d="M-12,2 Q0,-6 12,2" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+          <line x1="-94" y1="-2" x2="-64" y2="0" stroke="#94a3b8" stroke-width="5" />
+          <line x1="64" y1="0" x2="94" y2="-2" stroke="#94a3b8" stroke-width="5" />
+          <path d="M-54,-14 A20,20 0 0,1 -32,-20" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M22,-14 A20,20 0 0,1 44,-20" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+        <!-- Friendly Mouth -->
+        <path id="top-mouth" d="M-16,44 Q0,56 16,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (White Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="top-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

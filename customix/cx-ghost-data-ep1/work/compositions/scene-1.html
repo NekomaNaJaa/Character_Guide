@@ -1,0 +1,267 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #070b14;
+      font-family: "LeelawadeeCustom", sans-serif;
+      perspective: 1400px;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 52%;
+      transform-style: preserve-3d;
+    }
+    .bg-oversize {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+      background: radial-gradient(circle at 50% 42%, #17233b 0%, #0b1220 55%, #04070d 100%);
+    }
+    .ep-badge {
+      position: absolute;
+      left: 50%;
+      top: 130px;
+      transform: translateX(-50%);
+      padding: 12px 34px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      color: #fca5a5;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 20;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .title-main {
+      position: absolute;
+      left: 50%;
+      top: 215px;
+      transform: translateX(-50%);
+      width: 920px;
+      text-align: center;
+      color: #f8fafc;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+      z-index: 20;
+      opacity: 0;
+    }
+    .title-main span {
+      color: #22d3ee;
+    }
+    .book-stage {
+      position: absolute;
+      left: 50%;
+      top: 480px;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 820px;
+      z-index: 10;
+    }
+    .dust-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .black-fade {
+      position: absolute;
+      inset: 0;
+      background: #020408;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .bottom-scrim {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 430px;
+      background: linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(7, 11, 20, 0.82) 100%);
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1" data-width="1080" data-height="1920" data-layout-allow-overlap="true">
+    <div id="cam">
+      <div class="bg-oversize"></div>
+
+      <!-- Moonlight beam & table shadow -->
+      <svg class="bg-oversize" viewBox="-360 -180 1800 2280" style="pointer-events:none;">
+        <defs>
+          <radialGradient id="s1-spot" cx="50%" cy="45%" r="42%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+            <stop offset="60%" stop-color="#1e293b" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#04070d" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x="-360" y="-180" width="1800" height="2280" fill="url(#s1-spot)" />
+        <!-- Wooden Desk Surface -->
+        <rect x="-360" y="960" width="1800" height="1140" fill="#181210" />
+        <line x1="-360" y1="960" x2="1440" y2="960" stroke="#2c201b" stroke-width="6" />
+      </svg>
+
+      <!-- Grim Reaper Hands & Cursed Ledger SVG -->
+      <div class="book-stage">
+        <svg viewBox="0 0 820 820" width="820" height="820" style="overflow:visible;">
+          <defs>
+            <linearGradient id="cover-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b261d" />
+              <stop offset="100%" stop-color="#1c110d" />
+            </linearGradient>
+            <linearGradient id="page-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e5d5b5" />
+              <stop offset="50%" stop-color="#f3e8d2" />
+              <stop offset="100%" stop-color="#d4c098" />
+            </linearGradient>
+          </defs>
+
+          <!-- Book Shadow -->
+          <ellipse cx="410" cy="560" rx="340" ry="70" fill="#000000" opacity="0.65" />
+
+          <!-- Open Book Base (Left + Right Pages) -->
+          <g id="book-open" transform="translate(410, 440)">
+            <!-- Hardcover Back -->
+            <rect x="-320" y="-180" width="640" height="390" rx="14" fill="url(#cover-grad)" stroke="#0f172a" stroke-width="8" />
+            <!-- Left Pages -->
+            <path d="M-302,-162 L-8,-162 L-8,186 L-302,186 Z" fill="#d8c6a0" stroke="#0f172a" stroke-width="5" />
+            <!-- Right Pages -->
+            <path d="M8,-162 L302,-162 L302,186 L8,186 Z" fill="url(#page-grad)" stroke="#0f172a" stroke-width="5" />
+            <!-- Spine crease -->
+            <rect x="-10" y="-164" width="20" height="352" fill="#261812" stroke="#0f172a" stroke-width="4" />
+
+            <!-- Written Ledger Text on Left Page -->
+            <g opacity="0.82">
+              <text x="-268" y="-108" fill="#451a03" font-size="22" font-weight="700" data-layout-ignore="true">CONFIDENTIAL // LOG</text>
+              <line x1="-268" y1="-92" x2="-45" y2="-92" stroke="#78350f" stroke-width="3" />
+              <rect x="-268" y="-65" width="190" height="10" rx="4" fill="#78350f" opacity="0.55" />
+              <rect x="-268" y="-35" width="150" height="10" rx="4" fill="#78350f" opacity="0.45" />
+              <rect x="-268" y="-5" width="210" height="10" rx="4" fill="#78350f" opacity="0.55" />
+              <rect x="-268" y="25" width="170" height="10" rx="4" fill="#dc2626" opacity="0.7" />
+              <text x="-268" y="78" fill="#b91c1c" font-size="24" font-weight="700" data-layout-ignore="true">MISSING: -15 UNITS</text>
+              <rect x="-268" y="102" width="180" height="10" rx="4" fill="#78350f" opacity="0.4" />
+            </g>
+
+            <!-- Written Ledger Text on Right Page (Dolly target) -->
+            <g id="ledger-text-target">
+              <text x="32" y="-108" fill="#1e293b" font-size="22" font-weight="700" data-layout-ignore="true">NIGHT AUDIT #01</text>
+              <line x1="32" y1="-92" x2="265" y2="-92" stroke="#475569" stroke-width="3" />
+              <text x="32" y="-42" fill="#334155" font-size="18" font-weight="700" data-layout-ignore="true">00:00 - DATA SYNC...</text>
+              <text id="vanish-line-1" x="32" y="10" fill="#b91c1c" font-size="18" font-weight="700" data-layout-ignore="true">02:14 - 15 ORDERS GONE</text>
+              <text id="vanish-line-2" x="32" y="62" fill="#b91c1c" font-size="18" font-weight="700" data-layout-ignore="true">03:40 - STOCK CORRUPT</text>
+              <rect x="32" y="100" width="210" height="36" rx="8" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="3" />
+              <text x="54" y="126" fill="#dc2626" font-size="18" font-weight="700" data-layout-ignore="true">NO TRACE FOUND</text>
+            </g>
+
+            <!-- Flipping Page (animates open) -->
+            <g id="flip-page" style="transform-origin: 0px 0px;">
+              <path d="M0,-162 L296,-162 L296,186 L0,186 Z" fill="#efe2c8" stroke="#0f172a" stroke-width="5" />
+              <line x1="36" y1="-100" x2="240" y2="-100" stroke="#94a3b8" stroke-width="4" />
+              <line x1="36" y1="-60" x2="200" y2="-60" stroke="#94a3b8" stroke-width="4" />
+            </g>
+
+            <!-- Closed Cover Flap (lifts open at start) -->
+            <g id="book-cover-flap" style="transform-origin: 0px 0px;">
+              <rect x="0" y="-176" width="318" height="382" rx="12" fill="url(#cover-grad)" stroke="#0f172a" stroke-width="8" />
+              <rect x="34" y="-140" width="250" height="310" rx="8" fill="none" stroke="#92400e" stroke-width="4" opacity="0.7" />
+              <text x="68" y="12" fill="#fde047" font-size="28" font-weight="700" opacity="0.85" data-layout-ignore="true">CASE FILE #01</text>
+            </g>
+          </g>
+
+          <!-- Grim Reaper Cloaked & Skeletal Hands -->
+          <g id="reaper-hand-l" transform="translate(85, 580)">
+            <path d="M-90,140 Q-40,40 15,-20 L75,20 Q30,90 -10,160 Z" fill="#0f172a" stroke="#020617" stroke-width="7" />
+            <!-- Skeletal fingers -->
+            <rect x="35" y="-34" width="52" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(-12 35 -34)" />
+            <rect x="44" y="-14" width="58" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(-4 44 -14)" />
+            <rect x="40" y="6" width="54" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(6 40 6)" />
+          </g>
+
+          <g id="reaper-hand-r" transform="translate(735, 580)">
+            <path d="M90,140 Q40,40 -15,-20 L-75,20 Q-30,90 10,160 Z" fill="#0f172a" stroke="#020617" stroke-width="7" />
+            <rect x="-87" y="-34" width="52" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(12 -35 -34)" />
+            <rect x="-102" y="-14" width="58" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(4 -44 -14)" />
+            <rect x="-94" y="6" width="54" height="14" rx="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="4" transform="rotate(-6 -40 6)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Floating Dust Motes -->
+      <svg class="dust-layer" viewBox="0 0 1080 1920">
+        <circle id="dust-1" cx="240" cy="820" r="5" fill="#93c5fd" opacity="0.45" />
+        <circle id="dust-2" cx="460" cy="740" r="4" fill="#fde047" opacity="0.35" />
+        <circle id="dust-3" cx="760" cy="880" r="6" fill="#93c5fd" opacity="0.4" />
+        <circle id="dust-4" cx="620" cy="690" r="4" fill="#e2e8f0" opacity="0.5" />
+        <circle id="dust-5" cx="350" cy="960" r="5" fill="#38bdf8" opacity="0.35" />
+      </svg>
+    </div>
+
+    <div id="ep-badge" class="ep-badge">EP.01 — แฟ้มต้องสาป</div>
+    <div id="title-main" class="title-main">บริษัทนี้มี<span>ผี</span>... หรือ<span>ข้อมูล</span>กำลังหลอกเรา?</div>
+    <div id="black-fade" class="black-fade"></div>
+    <div class="bottom-scrim"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Fade in from pitch black (0..1.4s)
+    tl.to("#black-fade", { opacity: 0, duration: 1.4, ease: "power2.out" }, 0.2);
+
+    // Reaper hands enter & open the cursed ledger (0.5..2.8s)
+    tl.fromTo("#reaper-hand-l", { x: -120, y: 80, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.4);
+    tl.fromTo("#reaper-hand-r", { x: 120, y: 80, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.4);
+    tl.to("#book-cover-flap", { scaleX: -1, opacity: 0, duration: 1.0, ease: "power2.inOut" }, 1.1);
+    tl.to("#flip-page", { scaleX: -1, opacity: 0, duration: 0.9, ease: "power2.inOut" }, 1.8);
+
+    // Title & EP badge reveal
+    tl.to("#ep-badge", { opacity: 1, y: -10, duration: 0.7, ease: "power2.out" }, 1.4);
+    tl.to("#title-main", { opacity: 1, y: -8, duration: 0.8, ease: "power2.out" }, 1.7);
+
+    // Extreme Close-Up Dolly In toward the ledger text (2.5..12.0s)
+    tl.fromTo("#cam",
+      { scale: 1.0, x: 0, y: 0 },
+      { scale: 1.38, x: -90, y: 40, duration: 9.5, ease: "power1.inOut" },
+      2.5
+    );
+
+    // Subtle eerie flicker on missing-data text
+    tl.to("#vanish-line-1", { opacity: 0.35, duration: 0.15, repeat: 5, yoyo: true }, 5.5);
+    tl.to("#vanish-line-2", { opacity: 0.35, duration: 0.15, repeat: 5, yoyo: true }, 7.5);
+
+    // Dust motes drifting up deterministically
+    tl.to("#dust-1", { y: -160, x: 35, opacity: 0.1, duration: 10, ease: "none" }, 1.0);
+    tl.to("#dust-2", { y: -190, x: -25, opacity: 0.1, duration: 10, ease: "none" }, 1.2);
+    tl.to("#dust-3", { y: -140, x: -40, opacity: 0.1, duration: 10, ease: "none" }, 0.8);
+    tl.to("#dust-4", { y: -170, x: 20, opacity: 0.1, duration: 10, ease: "none" }, 1.5);
+    tl.to("#dust-5", { y: -150, x: 30, opacity: 0.1, duration: 10, ease: "none" }, 1.1);
+
+    window.__timelines["scene-1"] = tl;
+    tl.seek(0);
+  </script>
+</template>

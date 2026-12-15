@@ -1,0 +1,364 @@
+﻿<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b1628;
+      perspective: 1400px;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .bg-layer {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+      pointer-events: none;
+    }
+    .mid-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .center-screen {
+      position: absolute;
+      left: 160px;
+      top: 260px;
+      width: 760px;
+      height: 460px;
+      background: #0f172a;
+      border: 5px solid #22d3ee;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 28px 60px rgba(34, 211, 238, 0.22);
+      text-align: center;
+    }
+    .scr-title {
+      font-size: 40px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+    .scr-sub {
+      font-size: 26px;
+      font-weight: 700;
+      color: #67e8f9;
+      margin-bottom: 24px;
+    }
+    .bars-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 18px;
+      height: 150px;
+      margin-top: 18px;
+    }
+    .bar {
+      width: 44px;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, #22d3ee, #0284c7);
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 360px;
+      top: 760px;
+      width: 360px;
+      height: 648px;
+    }
+    .char-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .outro-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #132a46 0%, #091322 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      opacity: 0;
+    }
+    .cta-pill {
+      margin-top: 34px;
+      padding: 18px 52px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+      color: #0f172a;
+      font-size: 42px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(34, 211, 238, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5" data-width="1080" data-height="1920">
+    <div id="s5-cam" class="cam clip" data-start="0" data-duration="11.50">
+      <!-- 3D-Perspective Customix Presentation Studio -->
+      <svg id="s5-bg" class="bg-layer" viewBox="-360 -180 1800 2280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#101f36" />
+            <stop offset="100%" stop-color="#1b3152" />
+          </linearGradient>
+          <linearGradient id="s5-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#162338" />
+            <stop offset="100%" stop-color="#273c5c" />
+          </linearGradient>
+        </defs>
+        <rect x="-360" y="-180" width="1800" height="1400" fill="url(#s5-wall)" />
+        <!-- Architectural Wall Panels -->
+        <rect x="60" y="140" width="280" height="1060" rx="10" fill="#132540" stroke="#254066" stroke-width="4" />
+        <rect x="380" y="140" width="320" height="1060" rx="10" fill="#132540" stroke="#254066" stroke-width="4" />
+        <rect x="740" y="140" width="280" height="1060" rx="10" fill="#132540" stroke="#254066" stroke-width="4" />
+        <!-- Studio Overhead Spotlights -->
+        <polygon points="320,-40 380,-40 500,900 200,900" fill="#22d3ee" opacity="0.06" />
+        <polygon points="700,-40 760,-40 880,900 580,900" fill="#22d3ee" opacity="0.06" />
+        <!-- Perspective Studio Floor -->
+        <rect x="-360" y="1200" width="1800" height="20" fill="#475569" />
+        <rect x="-360" y="1220" width="1800" height="880" fill="url(#s5-floor)" />
+        <g stroke="#475569" stroke-width="3" opacity="0.45">
+          <line x1="-80" y1="1220" x2="-340" y2="2100" />
+          <line x1="220" y1="1220" x2="-60" y2="2100" />
+          <line x1="540" y1="1220" x2="540" y2="2100" />
+          <line x1="860" y1="1220" x2="1140" y2="2100" />
+          <line x1="1160" y1="1220" x2="1420" y2="2100" />
+          <line x1="-360" y1="1380" x2="1440" y2="1380" />
+        </g>
+        <!-- Studio Stage Platform, Speaker Pillars & Potted Plants -->
+        <ellipse cx="540" cy="1410" rx="340" ry="48" fill="#0f172a" stroke="#22d3ee" stroke-width="4" opacity="0.7" />
+        <!-- Left & Right Studio Light Pillars -->
+        <rect x="80" y="760" width="52" height="460" rx="10" fill="#0f172a" stroke="#334155" stroke-width="4" />
+        <rect id="s5-led-l" x="98" y="800" width="16" height="380" rx="6" fill="#22d3ee" opacity="0.55" />
+        <rect x="948" y="760" width="52" height="460" rx="10" fill="#0f172a" stroke="#334155" stroke-width="4" />
+        <rect id="s5-led-r" x="966" y="800" width="16" height="380" rx="6" fill="#22d3ee" opacity="0.55" />
+        <!-- Floating Holographic Hexagons -->
+        <polygon id="s5-hex-1" points="160,320 190,302 220,320 220,355 190,373 160,355" fill="none" stroke="#22d3ee" stroke-width="4" opacity="0.45" />
+        <polygon id="s5-hex-2" points="870,280 905,260 940,280 940,320 905,340 870,320" fill="none" stroke="#4ade80" stroke-width="4" opacity="0.45" />
+        <rect x="148" y="1140" width="76" height="80" rx="10" fill="#9a6540" stroke="#0f172a" stroke-width="5" />
+        <ellipse cx="186" cy="1105" rx="42" ry="34" fill="#15803d" stroke="#0f172a" stroke-width="5" />
+        <rect x="856" y="1140" width="76" height="80" rx="10" fill="#9a6540" stroke="#0f172a" stroke-width="5" />
+        <ellipse cx="894" cy="1105" rx="42" ry="34" fill="#15803d" stroke="#0f172a" stroke-width="5" />
+        <circle id="s5-glow" cx="540" cy="520" r="420" fill="#22d3ee" opacity="0.06" />
+      </svg>
+
+      <div class="mid-layer">
+        <!-- Central Monitor -->
+        <div id="s5-screen" class="center-screen">
+          <div class="scr-title">พร้อมช่วยธุรกิจคุณ</div>
+          <div class="scr-sub">สร้างระบบใหม่ และเสริมทีม IT Outsourcing</div>
+          <div class="bars-row">
+            <div id="s5-b1" class="bar" style="height: 70px;"></div>
+            <div id="s5-b2" class="bar" style="height: 110px;"></div>
+            <div id="s5-b3" class="bar" style="height: 140px; background:linear-gradient(180deg,#4ade80,#059669);"></div>
+            <div id="s5-b4" class="bar" style="height: 95px;"></div>
+            <div id="s5-b5" class="bar" style="height: 125px;"></div>
+          </div>
+        </div>
+
+        <!-- Golf beside Central Monitor -->
+        <div id="s5-golf" class="golf-wrap">
+          <svg class="char-img" style="overflow:visible;" viewBox="0 0 400 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GOLF (กอล์ฟ) - Standard Character Rig (Scale 1.0), Grey Suit over Blue Inner Shirt -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Hair: #1c212b | Grey Suit: #64748b/#475569 | Blue Shirt: #2563eb | Washed Flared Jeans: #6d8091 -> #b4c5d2 -->
+  <defs>
+    <linearGradient id="golf-jeans-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d8091" />
+      <stop offset="45%" stop-color="#b4c5d2" />
+      <stop offset="75%" stop-color="#96abb9" />
+      <stop offset="100%" stop-color="#657889" />
+    </linearGradient>
+    <linearGradient id="golf-jeans-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5a6c7c" stop-opacity="0.35" />
+      <stop offset="42%" stop-color="#cbd9e3" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#5a6c7c" stop-opacity="0.38" />
+    </linearGradient>
+  </defs>
+  <g id="golf-character" transform="translate(200, 340)">
+    <ellipse id="golf-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="golf-leg-l">
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-32" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Wide-Leg Washed Jeans, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="golf-leg-r">
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-base)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="url(#golf-jeans-wash)" />
+        <rect x="-26" y="-12" width="58" height="174" rx="14" fill="none" stroke="#1b2230" stroke-width="8" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="golf-arm-r">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Grey Suit Jacket + Blue Inner Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="golf-torso">
+        <!-- Blue Inner Shirt -->
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#2563eb" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" />
+        <!-- Grey Suit Jacket (Unbuttoned, Separated Panels, V-Opening at Chest) -->
+        <path d="M-8,84 L-44,0 Q-74,0 -74,32 L-74,174 Q-74,206 -42,206 L-8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M8,84 L44,0 Q74,0 74,32 L74,174 Q74,206 42,206 L8,206 Z" fill="#64748b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <!-- Suit Lapels -->
+        <polygon points="-44,0 -8,84 -29,88 -52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="44,0 8,84 29,88 52,30" fill="#475569" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+        <!-- 2 Suit Buttons (on left panel edge) -->
+        <circle cx="-19" cy="118" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+        <circle cx="-19" cy="154" r="5.5" fill="#475569" stroke="#1b2230" stroke-width="4" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="golf-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Styled Short-Medium Black Hair -->
+        <path d="M-100,-18 C-108,-88 -58,-122 0,-122 C58,-122 108,-88 100,-18 C88,-32 76,-34 64,-30 C44,-44 20,-48 -6,-34 C-32,-46 -58,-44 -76,-28 C-86,-34 -94,-28 -100,-18 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-46,-88 Q0,-106 46,-86 Q0,-90 -46,-88 Z" fill="#475569" opacity="0.72" />
+        <!-- Eyes -->
+        <g id="golf-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="s5-golf-mouth-closed" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+        <g id="s5-golf-mouth-open" opacity="0" style="transform-origin: 0px 46px;">
+          <path d="M-19,38 Q0,42 19,38 Q16,66 0,66 Q-16,66 -19,38 Z" fill="#991b1b" stroke="#1b2230" stroke-width="6" stroke-linejoin="round" />
+          <ellipse cx="0" cy="58" rx="10" ry="5" fill="#f472b6" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Right Arm (Grey Suit Sleeve + Blue Cuff, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="golf-arm-l">
+        <rect x="-20" y="-16" width="40" height="114" rx="20" fill="#64748b" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="84" width="32" height="12" rx="4" fill="#2563eb" stroke="#1b2230" stroke-width="5" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Customix Brand Outro -->
+    <div id="s5-outro" class="outro-overlay">
+      <svg style="position:absolute; inset:0; width:1080px; height:1920px; pointer-events:none;" viewBox="0 0 1080 1920">
+        <circle id="s5-out-ring1" cx="540" cy="840" r="340" fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="18 16" opacity="0.35" />
+        <circle id="s5-out-ring2" cx="540" cy="840" r="450" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="12 22" opacity="0.25" />
+        <circle id="s5-sp1" cx="220" cy="580" r="8" fill="#fde047" opacity="0" />
+        <circle id="s5-sp2" cx="850" cy="610" r="10" fill="#22d3ee" opacity="0" />
+        <circle id="s5-sp3" cx="260" cy="1150" r="9" fill="#4ade80" opacity="0" />
+        <circle id="s5-sp4" cx="820" cy="1120" r="8" fill="#fde047" opacity="0" />
+      </svg>
+      <img id="s5-logo" src="assets/customix-logo-transparent.png" alt="Customix" style="width: 640px; height: auto;" />
+      <div style="margin-top: 26px; font-size: 34px; font-weight: 700; color: #e2e8f0;">Software House &amp; AI Company</div>
+      <div id="s5-cta" class="cta-pill">customix.co</div>
+      <div id="s5-ep4-teaser" style="margin-top: 34px; padding: 14px 32px; border-radius: 18px; background: rgba(15, 23, 42, 0.88); border: 2px solid #fde047; color: #fde047; font-size: 28px; font-weight: 700; opacity: 0;">EP.4 : อยากรู้ว่า Odoo ทำอะไรได้บ้าง? รอฟังตอนต่อไป</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function addWalkS5(start, dur) {
+      const steps = Math.max(2, Math.round(dur / 0.18));
+      const stepDur = dur / steps;
+      tl.to("#s5-golf", { rotation: 4, duration: 0.1, ease: "power1.out" }, start);
+      tl.to("#s5-golf", { rotation: 0, duration: 0.12, ease: "power1.out" }, start + dur - 0.08);
+      tl.fromTo("#s5-golf", { y: 0 }, { y: -12, duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to("#s5-golf", { y: 0, duration: 0.1 }, start + dur);
+      tl.fromTo("#golf-leg-l", { rotation: -22, svgOrigin: "0 0" }, { rotation: 22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-leg-r", { rotation: 22, svgOrigin: "0 0" }, { rotation: -22, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-l", { rotation: 20, svgOrigin: "0 0" }, { rotation: -20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.fromTo("#golf-arm-r", { rotation: -20, svgOrigin: "0 0" }, { rotation: 20, svgOrigin: "0 0", duration: stepDur, repeat: steps - 1, yoyo: true, ease: "sine.inOut" }, start);
+      tl.to(["#golf-leg-l", "#golf-leg-r", "#golf-arm-l", "#golf-arm-r"], { rotation: 0, svgOrigin: "0 0", duration: 0.12 }, start + dur);
+    }
+
+    // Golf walks onto center stage & gestures warmly while closing
+    tl.fromTo("#s5-golf", { x: -320 }, { x: 0, duration: 0.85, ease: "power2.out" }, 0);
+    addWalkS5(0, 0.85);
+    tl.to("#golf-arm-r", { rotation: -100, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.4)" }, 0.95);
+    tl.to("#golf-arm-l", { rotation: 95, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.4)" }, 1.2);
+    tl.to("#golf-arm-r", { rotation: -125, svgOrigin: "0 0", duration: 0.25, repeat: 10, yoyo: true, ease: "sine.inOut" }, 2.4);
+    tl.to("#golf-head", { rotation: -5, svgOrigin: "0 90", duration: 0.35, repeat: 12, yoyo: true, ease: "sine.inOut" }, 1.0);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 2.2);
+    tl.to("#golf-eyes", { scaleY: 0.1, svgOrigin: "0 0", duration: 0.08, repeat: 1, yoyo: true }, 5.4);
+
+    // Animate monitor bars (spanning full 8.3s before zoom-through)
+    tl.to("#s5-b1", { scaleY: 1.35, transformOrigin: "bottom", duration: 0.6, repeat: 13, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to("#s5-b2", { scaleY: 0.75, transformOrigin: "bottom", duration: 0.55, repeat: 14, yoyo: true, ease: "sine.inOut" }, 0.15);
+    tl.to("#s5-b3", { scaleY: 1.15, transformOrigin: "bottom", duration: 0.5, repeat: 15, yoyo: true, ease: "sine.inOut" }, 0.1);
+    tl.to("#s5-b4", { scaleY: 1.3, transformOrigin: "bottom", duration: 0.65, repeat: 12, yoyo: true, ease: "sine.inOut" }, 0.2);
+    tl.to("#s5-b5", { scaleY: 0.8, transformOrigin: "bottom", duration: 0.6, repeat: 13, yoyo: true, ease: "sine.inOut" }, 0.05);
+
+    // Floating studio hexagons & pulsing LED light pillars
+    tl.to("#s5-hex-1", { y: -20, rotation: 25, svgOrigin: "190 338", duration: 2.2, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to("#s5-hex-2", { y: 20, rotation: -25, svgOrigin: "905 300", duration: 2.2, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0);
+    tl.to(["#s5-led-l", "#s5-led-r"], { opacity: 0.95, duration: 0.8, repeat: 9, yoyo: true, ease: "sine.inOut" }, 0);
+
+    // Golf stays on stage & raises both arms to launch the screen into the Customix Outro!
+    tl.to("#golf-arm-r", { rotation: -145, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.7)" }, 8.05);
+    tl.to("#golf-arm-l", { rotation: 145, svgOrigin: "0 0", duration: 0.35, ease: "back.out(1.7)" }, 8.05);
+
+    // Slow push-in on Golf & screen while he speaks (0..8.3s)
+    tl.fromTo("#s5-cam", { scale: 1.0, y: 0 }, { scale: 1.12, y: -30, duration: 8.3, ease: "power1.inOut" }, 0);
+
+    // Zoom-through into Brand Outro with orbital rings, sparkles & EP4 Odoo teaser (8.35s..11.5s)
+    tl.to("#s5-cam", { scale: 2.5, y: 120, opacity: 0, duration: 0.65, ease: "power3.in" }, 8.35);
+    tl.fromTo("#s5-outro", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1.0, duration: 0.7, ease: "back.out(1.3)" }, 8.65);
+    tl.to("#s5-out-ring1", { rotation: 60, svgOrigin: "540 840", duration: 2.8, ease: "none" }, 8.7);
+    tl.to("#s5-out-ring2", { rotation: -45, svgOrigin: "540 840", duration: 2.8, ease: "none" }, 8.7);
+    tl.fromTo(["#s5-sp1", "#s5-sp2", "#s5-sp3", "#s5-sp4"],
+      { scale: 0.3, opacity: 0 },
+      { scale: 1.4, opacity: 0.9, duration: 0.6, stagger: 0.15, repeat: 2, yoyo: true, ease: "sine.inOut" }, 8.9);
+    tl.fromTo("#s5-cta", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 9.15);
+    tl.fromTo("#s5-ep4-teaser", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 9.45);
+    tl.to("#s5-cta", { scale: 1.08, duration: 0.65, repeat: 2, yoyo: true, ease: "sine.inOut" }, 9.8);
+
+    
+    // Lip-sync talking mouth animation for Golf (0.40s..8.24s)
+    tl.to("#s5-golf-mouth-closed", { opacity: 0, duration: 0.05 }, 0.40);
+    tl.to("#s5-golf-mouth-open", { opacity: 1, duration: 0.05 }, 0.40);
+    tl.fromTo("#s5-golf-mouth-open",
+      { scaleY: 0.25, svgOrigin: "0 44" },
+      { scaleY: 1.05, svgOrigin: "0 44", duration: 0.14, repeat: 55, yoyo: true, ease: "sine.inOut" }, 0.40);
+    tl.to("#s5-golf-mouth-open", { opacity: 0, scaleY: 0.2, duration: 0.06, overwrite: "auto" }, 8.24);
+    tl.to("#s5-golf-mouth-closed", { opacity: 1, duration: 0.06 }, 8.24);
+
+    window.__timelines["scene-5"] = tl;
+  </script>
+</template>

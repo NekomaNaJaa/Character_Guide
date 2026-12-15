@@ -1,0 +1,128 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 50%;
+      top: 1530px;
+      transform: translateX(-50%);
+      max-width: 920px;
+      padding: 16px 34px 20px;
+      border-radius: 22px;
+      background: rgba(12, 26, 46, 0.94);
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 24px rgba(34, 211, 238, 0.14);
+      color: #f8fafc;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-hl-cyan { color: #22d3ee; }
+    .cap-hl-gold { color: #fde047; }
+    .cap-hl-red { color: #f87171; }
+    .cap-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #f87171);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box" class="cap-wrap clip" data-start="0" data-duration="82.00" data-layout-ignore="true">
+      <span id="cap-text"></span>
+      <div id="cap-bar" class="cap-bar"></div>
+    </div>
+  </div>
+  <script>
+    const CUES = [
+      // Scene 1 (1.80..10.43)
+      [1.80, 4.30, 'คุณเคยได้ยินเรื่องเล่าของ<span class="cap-hl-cyan">บริษัทแห่งหนึ่ง</span>ไหม...'],
+      [4.30, 7.40, 'บริษัทที่ทุกคืนจะมี<span class="cap-hl-red">ข้อมูลบางอย่างหายไป</span>...'],
+      [7.40, 10.43, 'ทั้งที่<span class="cap-hl-gold">ไม่มีใครแตะต้องมันเลย</span>'],
+
+      // Scene 2 (14.00..20.62)
+      [14.00, 15.10, 'แปลกจัง...'],
+      [15.10, 18.10, 'เมื่อกี้ฝ่ายขายบอกว่ามีออเดอร์ <span class="cap-hl-cyan">50 รายการ</span>'],
+      [18.10, 20.62, 'แล้วทำไมฝ่ายคลังบอกว่ามีแค่ <span class="cap-hl-red">35</span>?'],
+
+      // Scene 3 (31.60..35.20)
+      [31.60, 33.40, '<span class="cap-hl-red">ใครเป็นคนเบิกของออกไป?!</span>'],
+      [33.40, 35.20, 'ทำไม<span class="cap-hl-gold">ไม่มีใครรู้เรื่องเลย!</span>'],
+
+      // Scene 4 (43.80..50.76)
+      [43.80, 47.40, 'บางครั้ง... <span class="cap-hl-gold">สิ่งที่น่ากลัวที่สุด</span> ไม่ใช่สิ่งที่มองเห็น'],
+      [47.40, 50.76, 'แต่คือสิ่งที่คุณ<span class="cap-hl-red">ไม่เคยรู้ว่ามันกำลังเกิดขึ้น</span>'],
+
+      // Scene 5 (64.80..77.41)
+      [64.80, 66.30, 'ฮัลโหล... <span class="cap-hl-red">อะไรนะ?!</span>'],
+      [66.30, 68.73, '<span class="cap-hl-red">ข้อมูลลูกค้าหายไปหมดเลยเหรอ?!</span>'],
+      [69.00, 72.12, 'และนั่น... เป็นเพียง<span class="cap-hl-red">จุดเริ่มต้นของฝันร้าย</span>'],
+      [72.40, 74.10, 'แต่ถ้าผมบอกคุณว่า...'],
+      [74.10, 77.41, 'มีบางสิ่งที่จัดการ<span class="cap-hl-cyan">ความวุ่นวายทั้งหมดนี้</span>ได้ล่ะ?']
+    ];
+
+    const box = document.getElementById("cap-box");
+    const textEl = document.getElementById("cap-text");
+    const barEl = document.getElementById("cap-bar");
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+    let lastHtml = "";
+
+    tl.to(state, {
+      t: 82.00,
+      duration: 82.00,
+      ease: "none",
+      onUpdate: () => {
+        const cur = state.t;
+        let hit = null;
+        for (let i = 0; i < CUES.length; i++) {
+          if (cur >= CUES[i][0] && cur < CUES[i][1]) {
+            hit = CUES[i];
+            break;
+          }
+        }
+        if (hit) {
+          if (lastHtml !== hit[2]) {
+            textEl.innerHTML = hit[2];
+            lastHtml = hit[2];
+          }
+          const pct = Math.min(100, Math.max(0, ((cur - hit[0]) / (hit[1] - hit[0])) * 100));
+          barEl.style.width = pct + "%";
+          box.style.opacity = "1";
+          box.style.visibility = "visible";
+        } else {
+          box.style.opacity = "0";
+          box.style.visibility = "hidden";
+          barEl.style.width = "0%";
+          lastHtml = "";
+        }
+      }
+    }, 0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

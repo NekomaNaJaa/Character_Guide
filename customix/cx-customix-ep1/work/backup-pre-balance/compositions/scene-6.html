@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #d8e5e6;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 45%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .title {
+      position: absolute;
+      left: 0;
+      top: 410px;
+      width: 1080px;
+      text-align: center;
+      font-size: 62px;
+      font-weight: 700;
+      color: #1e3a48;
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(15, 35, 50, 0.28);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+    .paper-prop {
+      position: absolute;
+      left: 405px;
+      top: 1095px;
+      width: 270px;
+      height: 196px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2.5px solid #64748b;
+      box-shadow: 0 12px 28px rgba(15, 35, 50, 0.25);
+      padding: 16px;
+    }
+    .paper-hdr { height: 16px; border-radius: 5px; background: #adc4d6; margin-bottom: 12px; }
+    .paper-row { display: flex; gap: 10px; }
+    .paper-img { width: 65px; height: 72px; border-radius: 6px; background: #b0cce0; }
+    .paper-lines { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+    .p-ln { height: 6px; border-radius: 3px; background: #94b0c4; }
+  </style>
+
+  <div id="root" data-composition-id="scene-6" data-width="1080" data-height="1920">
+    <div id="s6-cam" class="cam clip" data-start="0" data-duration="5.875">
+      <!-- Blueprint & Drafting Table Studio Background -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s6-wall" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#c6d9dc"/>
+            <stop offset="60%" stop-color="#e4ecec"/>
+            <stop offset="100%" stop-color="#f3ede2"/>
+          </linearGradient>
+          <radialGradient id="s6-lamp" cx="50%" cy="32%" r="55%">
+            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s6-wall)"/>
+        <rect width="1080" height="1920" fill="url(#s6-lamp)"/>
+
+        <!-- Architectural Blueprint Board behind Golf -->
+        <g transform="translate(80, 610)">
+          <rect x="0" y="0" width="920" height="480" rx="18" fill="#14324d" stroke="#537a8c" stroke-width="6"/>
+          <!-- Blueprint Grid -->
+          <g stroke="#22d3ee" stroke-opacity="0.16" stroke-width="1.5">
+            <line x1="0" y1="80" x2="920" y2="80"/>
+            <line x1="0" y1="160" x2="920" y2="160"/>
+            <line x1="0" y1="240" x2="920" y2="240"/>
+            <line x1="0" y1="320" x2="920" y2="320"/>
+            <line x1="0" y1="400" x2="920" y2="400"/>
+            <line x1="150" y1="0" x2="150" y2="480"/>
+            <line x1="300" y1="0" x2="300" y2="480"/>
+            <line x1="450" y1="0" x2="450" y2="480"/>
+            <line x1="600" y1="0" x2="600" y2="480"/>
+            <line x1="750" y1="0" x2="750" y2="480"/>
+          </g>
+          <!-- Animated Team Workflow Blueprint Nodes (positioned left & right of Golf so never occluded) -->
+          <g id="s6-bp-nodes" data-layout-ignore="true">
+            <rect id="s6-n1" x="25" y="130" width="150" height="58" rx="10" fill="rgba(34,211,238,0.18)" stroke="#22d3ee" stroke-width="2.5"/>
+            <text x="100" y="167" text-anchor="middle" fill="#67e8f9" font-size="24" font-weight="700">UX / UI</text>
+
+            <rect id="s6-n2" x="25" y="230" width="150" height="58" rx="10" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="100" y="267" text-anchor="middle" fill="#bae6fd" font-size="24" font-weight="700">Frontend</text>
+
+            <rect id="s6-n3" x="745" y="130" width="150" height="58" rx="10" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.5"/>
+            <text x="820" y="167" text-anchor="middle" fill="#6ee7b7" font-size="24" font-weight="700">Backend</text>
+
+            <rect id="s6-n4" x="745" y="230" width="150" height="58" rx="10" fill="rgba(250,204,21,0.18)" stroke="#facc15" stroke-width="2.5"/>
+            <text x="820" y="267" text-anchor="middle" fill="#fde047" font-size="24" font-weight="700">QA / Ops</text>
+
+            <line x1="100" y1="188" x2="100" y2="230" stroke="#22d3ee" stroke-width="3" stroke-dasharray="5 4"/>
+            <line x1="820" y1="188" x2="820" y2="230" stroke="#34d399" stroke-width="3" stroke-dasharray="5 4"/>
+          </g>
+        </g>
+
+        <!-- Drafting Desk Surface -->
+        <rect x="0" y="1240" width="1080" height="680" fill="#a2b4b7"/>
+        <rect x="0" y="1232" width="1080" height="16" fill="#7c9296"/>
+      </svg>
+
+      <div class="title">ก่อนจะเป็นหน้าร้าน</div>
+
+      <!-- Foreground: Golf holding the paper draft -->
+      <div class="golf-wrap">
+        <div class="golf-shadow"></div>
+        <div id="s6-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="paper-0" src="assets/paper-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="paper-1" src="assets/paper-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="paper-2" src="assets/paper-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="paper-3" src="assets/paper-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+
+      <div class="paper-prop" data-layout-ignore="true">
+        <div style="font-size:18px;font-weight:700;color:#1e293b;border-bottom:1.5px solid #cbd5e1;padding-bottom:6px;margin-bottom:12px;">MyShop • Sketch</div>
+        <div class="paper-row" style="gap:14px;">
+          <div class="paper-img" style="width:92px;height:105px;border-radius:10px;background:#dbeafe;border:1.5px solid #93c5fd;display:flex;align-items:center;justify-content:center;font-size:16px;color:#1d4ed8;font-weight:700;">สินค้า</div>
+          <div class="paper-lines" style="justify-content:space-between;padding:4px 0;">
+            <div style="font-size:22px;font-weight:700;color:#2563eb;">฿490</div>
+            <div style="padding:7px 14px;border-radius:8px;border:2px dashed #0284c7;color:#0284c7;font-size:16px;font-weight:700;text-align:center;">สั่งซื้อ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Steady push-in toward Golf & paper draft
+    tl.fromTo("#s6-cam", { scale: 1.0 }, { scale: 1.22, duration: 5.875, ease: "power1.inOut" }, 0);
+    tl.fromTo(".golf-wrap", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.75);
+    // Keep paper hidden while Golf walks in, then pop it into his hands at 0.78s
+    tl.fromTo(".paper-prop", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.78);
+
+    // Blueprint role badges revealing sequentially behind Golf
+    tl.fromTo("#s6-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.1);
+    tl.fromTo("#s6-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.6);
+    tl.fromTo("#s6-n3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.1);
+    tl.fromTo("#s6-n4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.6);
+
+    const golfWrap = document.getElementById("s6-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 5.875,
+      duration: 5.875,
+      ease: "none",
+      onUpdate() {
+        const videoT = 42.917 + state.t;
+        const storyT = Math.max(0, videoT - 0.875 - 0.75 * 5);
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.story) || [];
+        const k = Math.floor(Math.floor(storyT * 10) * 2.4);
+        const m = k >= 0 && k < mouthArr.length ? mouthArr[k] : 0;
+        showGolf(`paper-${m}`);
+      }
+    }, 0);
+
+    window.__timelines["scene-6"] = tl;
+  </script>
+</template>

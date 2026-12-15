@@ -1,0 +1,331 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #102338;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    /* Meeting participants seated around the conference table, feet on y=1230 floor */
+    .meet-art {
+      position: absolute;
+      left: 75px;
+      top: 960px;
+      width: 165px;
+      height: auto;
+      opacity: 0.94;
+      transform-origin: 50% 85%;
+    }
+    .meet-tuk {
+      position: absolute;
+      left: 225px;
+      top: 948px;
+      width: 165px;
+      height: auto;
+      opacity: 0.94;
+      transform-origin: 50% 85%;
+    }
+    .meet-george {
+      position: absolute;
+      left: 785px;
+      top: 948px;
+      width: 170px;
+      height: auto;
+      opacity: 0.94;
+      transform-origin: 50% 85%;
+    }
+    .table-overlay {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .panel-stage {
+      position: absolute;
+      left: 0;
+      top: 110px;
+      width: 1080px;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 32px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 0 46px;
+    }
+    .svc-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .mini-ui {
+      width: 124px;
+      height: 110px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-bar {
+      height: 18px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 6px;
+    }
+    .m-dot { width: 5px; height: 5px; border-radius: 50%; background: #94a3b8; }
+    .svc-name { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .svc-sub { font-size: 20px; color: #475569; }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(5, 14, 26, 0.45);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5" data-width="1080" data-height="1920">
+    <div id="s5-cam" class="cam clip" data-start="0" data-duration="6.625">
+      <!-- Customix Glass Meeting Room Background -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s5-wall" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#0f2238"/>
+            <stop offset="55%" stop-color="#1b3a5c"/>
+            <stop offset="100%" stop-color="#0d1b2d"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s5-wall)"/>
+
+        <!-- Glass Meeting Room Partition & Presentation TV -->
+        <rect x="44" y="645" width="992" height="585" rx="20" fill="#162d47" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="5"/>
+        <rect x="64" y="665" width="952" height="545" rx="14" fill="#1d3856"/>
+
+        <!-- Presentation TV Screen on Meeting Room Wall -->
+        <g transform="translate(300, 690)">
+          <rect x="0" y="0" width="480" height="200" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+          <rect x="12" y="12" width="456" height="176" rx="8" fill="#132b44"/>
+          <rect x="30" y="28" width="120" height="62" rx="8" fill="#2563eb" opacity="0.8"/>
+          <rect x="168" y="28" width="120" height="62" rx="8" fill="#0d9488" opacity="0.8"/>
+          <rect x="306" y="28" width="142" height="62" rx="8" fill="#7c3aed" opacity="0.8"/>
+          <rect id="s5-tv-bar" x="30" y="112" width="418" height="14" rx="7" fill="#22d3ee" opacity="0.75"/>
+          <rect x="30" y="140" width="290" height="10" rx="5" fill="#64748b"/>
+        </g>
+
+        <!-- Floor -->
+        <rect x="0" y="1230" width="1080" height="690" fill="#102133"/>
+        <rect x="0" y="1222" width="1080" height="10" fill="#25486b"/>
+      </svg>
+
+      <!-- Customix Team Seated in Meeting: Art, Tuk, George -->
+      <img id="s5-art" class="meet-art" src="assets/art.png" alt="Art"/>
+      <img id="s5-tuk" class="meet-tuk" src="assets/tuk.png" alt="Tuk"/>
+      <img id="s5-george" class="meet-george" src="assets/george.png" alt="George"/>
+
+      <!-- Conference Table, Laptops, Coffee Mugs & Discussion Bubbles -->
+      <svg class="table-overlay" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <!-- Conference Table -->
+        <rect x="85" y="1095" width="16" height="145" rx="6" fill="#334155"/>
+        <rect x="979" y="1095" width="16" height="145" rx="6" fill="#334155"/>
+        <rect x="60" y="1075" width="960" height="32" rx="12" fill="#946846" stroke="#1e1916" stroke-width="4"/>
+        <rect x="60" y="1075" width="960" height="11" rx="6" fill="#be8d66"/>
+
+        <!-- Laptops & Notebooks on Meeting Table -->
+        <rect x="115" y="1036" width="95" height="40" rx="7" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+        <rect x="245" y="1055" width="76" height="20" rx="5" fill="#e2e8f0" stroke="#1e1916" stroke-width="2.5"/>
+        <rect x="730" y="1055" width="76" height="20" rx="5" fill="#fef3c7" stroke="#1e1916" stroke-width="2.5"/>
+        <rect x="850" y="1036" width="95" height="40" rx="7" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+
+        <!-- Discussion Bubbles -->
+        <g transform="translate(155, 765)">
+          <g id="s5-bub-1">
+            <rect x="0" y="0" width="96" height="42" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3"/>
+            <text x="48" y="29" text-anchor="middle" fill="#0284c7" font-size="20" font-weight="700">UI / App</text>
+          </g>
+        </g>
+        <g transform="translate(790, 760)">
+          <g id="s5-bub-2">
+            <rect x="0" y="0" width="96" height="42" rx="14" fill="#ffffff" stroke="#1e1916" stroke-width="3"/>
+            <text x="48" y="29" text-anchor="middle" fill="#0d9488" font-size="20" font-weight="700">Plan ✓</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Foreground UI: 4 Real Mini-UI Service Cards -->
+      <div class="panel-stage" data-layout-ignore="true">
+        <div class="kicker">เว็บไซต์ แอป และระบบ</div>
+        <div class="title">งานที่เราทำ</div>
+        <div class="grid">
+          <div id="s5-c1" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;background:#eff6ff;flex:1;">
+                <div style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:4px;">COMPANY.CO</div>
+                <div style="height:26px;border-radius:5px;background:#2563eb;margin-bottom:6px;"></div>
+                <div style="display:flex;gap:4px;">
+                  <div style="flex:1;height:20px;border-radius:4px;background:#bfdbfe;"></div>
+                  <div style="flex:1;height:20px;border-radius:4px;background:#bfdbfe;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">เว็บไซต์ธุรกิจ</div><div class="svc-sub">ข้อมูลธุรกิจและบริการ</div></div>
+          </div>
+
+          <div id="s5-c2" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;flex:1;display:flex;gap:6px;align-items:center;">
+                <div style="width:44px;height:56px;border-radius:6px;background:#dbeafe;border:1px solid #93c5fd;"></div>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:700;color:#2563eb;margin-bottom:4px;">฿490</div>
+                  <div style="padding:3px 6px;border-radius:4px;background:#10b981;color:#fff;font-size:10px;font-weight:700;text-align:center;">สั่งซื้อ</div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">ร้านค้าออนไลน์</div><div class="svc-sub">เลือกสินค้าและสั่งซื้อ</div></div>
+          </div>
+
+          <div id="s5-c3" class="svc-card">
+            <div class="mini-ui" style="align-items:center;justify-content:center;background:#e2e8f0;">
+              <div style="width:54px;height:94px;border-radius:10px;background:#0f172a;padding:5px;display:flex;flex-direction:column;">
+                <div style="flex:1;border-radius:6px;background:#ffffff;padding:5px;">
+                  <div style="height:18px;border-radius:4px;background:#38bdf8;margin-bottom:4px;"></div>
+                  <div style="height:14px;border-radius:3px;background:#e2e8f0;margin-bottom:4px;"></div>
+                  <div style="height:14px;border-radius:3px;background:#e2e8f0;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">แอปมือถือ</div><div class="svc-sub">Android และ iOS</div></div>
+          </div>
+
+          <div id="s5-c4" class="svc-card">
+            <div class="mini-ui">
+              <div class="mini-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div>
+              <div style="padding:8px;flex:1;display:flex;flex-direction:column;gap:6px;">
+                <div style="height:46px;border-radius:6px;background:#1e3a8a;display:flex;align-items:center;justify-content:center;color:#38bdf8;font-size:18px;">▶</div>
+                <div style="height:7px;border-radius:4px;background:#e2e8f0;overflow:hidden;">
+                  <div style="width:65%;height:100%;background:#10b981;"></div>
+                </div>
+              </div>
+            </div>
+            <div><div class="svc-name">ระบบเรียนออนไลน์</div><div class="svc-sub">เปิดบทเรียนและลงคอร์ส</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground: Golf -->
+      <div class="golf-wrap">
+        <div class="golf-shadow"></div>
+        <div id="s5-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="pose-0-0" src="assets/pose-0-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="pose-0-1" src="assets/pose-0-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-2" src="assets/pose-0-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-3" src="assets/pose-0-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-cam", { scale: 1.04, x: 10 }, { scale: 1.0, x: -16, duration: 6.625, ease: "none" }, 0);
+    tl.fromTo(".golf-wrap", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.75);
+    tl.to(".golf-wrap", { opacity: 0, duration: 0.01 }, 5.875);
+
+    // Meeting animations: team leaning/nodding in discussion + TV progress + bubbles
+    tl.fromTo("#s5-art", { rotate: 0 }, { rotate: 3, duration: 1.6, ease: "power1.inOut" }, 0.8);
+    tl.fromTo("#s5-tuk", { rotate: 0 }, { rotate: -2.5, duration: 1.8, ease: "power1.inOut" }, 1.2);
+    tl.fromTo("#s5-george", { rotate: 0 }, { rotate: -3, duration: 1.5, ease: "power1.inOut" }, 1.0);
+    tl.fromTo("#s5-chopper", { rotate: 0 }, { rotate: 2.5, duration: 1.4, ease: "power1.inOut" }, 1.4);
+    tl.fromTo("#s5-tv-bar", { scaleX: 0.35 }, { scaleX: 1, duration: 2.5, ease: "power2.out" }, 1.0);
+    tl.fromTo("#s5-bub-1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 1.1);
+    tl.fromTo("#s5-bub-2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.2);
+
+    tl.fromTo("#s5-c1", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.8);
+    tl.fromTo("#s5-c2", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.6);
+    tl.fromTo("#s5-c3", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 2.6);
+    tl.fromTo("#s5-c4", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.8);
+
+    const golfWrap = document.getElementById("s5-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 6.625,
+      duration: 6.625,
+      ease: "none",
+      onUpdate() {
+        const videoT = 37.042 + state.t;
+        const storyT = Math.max(0, videoT - 0.875 - 0.75 * 4);
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.story) || [];
+        // Smooth lip-sync: hold each mouth shape ~100ms (10 Hz) to eliminate 1-frame flicker
+        const k = Math.floor(storyT * 10) * 2 + Math.floor((storyT * 24) % 2 === 0 ? 0 : 0);
+        const idx = Math.min(mouthArr.length - 1, Math.floor(Math.floor(storyT * 10) * 2.4));
+        const m = idx >= 0 && idx < mouthArr.length ? mouthArr[idx] : 0;
+        showGolf(`pose-0-${m}`);
+      }
+    }, 0);
+
+    window.__timelines["scene-5"] = tl;
+  </script>
+</template>

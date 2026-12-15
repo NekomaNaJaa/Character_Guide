@@ -1,0 +1,88 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- GEORGE (จอร์จ) - Long Mullet Hair with Slight Middle-Part Bangs, Round Glasses, White Tee, Black Pants -->
+  <g id="george-character" transform="translate(200, 340)">
+    <ellipse id="george-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Back Mullet Hair Layer (ผมรากไทรเลยหูมานิดเดียว) -->
+    <g transform="translate(0, -172)">
+      <path d="M-98,-12 L-110,56 Q-90,48 -74,64 L-62,34 L62,34 L74,64 Q90,48 110,56 L98,-12 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+    </g>
+
+    <!-- Left Leg (Black Pants, Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="george-leg-l">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#334155" opacity="0.55" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Black Pants, Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="george-leg-r">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#1e2430" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#334155" opacity="0.55" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (White Tee Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="george-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (White T-Shirt) -->
+    <g transform="translate(0, -56)">
+      <g id="george-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+        <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#cbd5e1" opacity="0.45" />
+      </g>
+    </g>
+
+    <!-- Head (Mullet Bangs Slightly Middle-Parted + Round Glasses) -->
+    <g transform="translate(0, -172)">
+      <g id="george-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.6" />
+        <!-- Front Mullet Bangs with Subtle Slight Middle Part (หน้าม้ารากไทรแสกกลางนิดๆ) -->
+        <path d="M-104,-8 C-108,-98 -50,-122 -2,-122 L0,-68 L2,-122 C50,-122 108,-98 104,-8 C90,-26 84,18 76,30 C70,-12 46,-36 16,-44 L0,-56 L-16,-44 C-46,-36 -70,-12 -76,30 C-84,18 -90,-26 -104,-8 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-56,-80 Q-30,-98 -10,-82" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <path d="M10,-82 Q30,-98 56,-80" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+        <!-- Eyes -->
+        <g id="george-eyes">
+          <ellipse cx="-38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="-41" cy="-4" r="4.5" fill="#ffffff" />
+          <ellipse cx="38" cy="2" rx="12" ry="16" fill="#1b2230" />
+          <circle cx="35" cy="-4" r="4.5" fill="#ffffff" />
+        </g>
+        <!-- Round Glasses (แว่นทรงกลม) -->
+        <g id="george-glasses">
+          <circle cx="-38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <circle cx="38" cy="2" r="27" fill="#e0f2fe" fill-opacity="0.32" stroke="#1b2230" stroke-width="6" />
+          <path d="M-11,2 Q0,-6 11,2" fill="none" stroke="#1b2230" stroke-width="6" stroke-linecap="round" />
+          <line x1="-96" y1="-2" x2="-65" y2="0" stroke="#1b2230" stroke-width="5" />
+          <line x1="65" y1="0" x2="96" y2="-2" stroke="#1b2230" stroke-width="5" />
+        </g>
+        <!-- Mouth -->
+        <path id="george-mouth" d="M-16,44 Q0,54 16,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (White Tee Sleeve, Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="george-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#f8fafc" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

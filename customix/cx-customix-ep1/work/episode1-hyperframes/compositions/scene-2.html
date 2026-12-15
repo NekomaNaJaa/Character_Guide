@@ -1,0 +1,573 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #c3d8d9;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .tuk-bg {
+      position: absolute;
+      left: 150px;
+      top: 830px;
+      width: 185px;
+      height: auto;
+      opacity: 0.96;
+      overflow: visible;
+    }
+    .panel-stage {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 1080px;
+      text-align: center;
+    }
+    .kicker {
+      font-size: 34px;
+      font-weight: 700;
+      color: #0e5a67;
+      margin-bottom: 4px;
+    }
+    .title {
+      font-size: 58px;
+      font-weight: 700;
+      color: #1c3645;
+      margin-bottom: 22px;
+    }
+    .stage-wrap {
+      margin: 0 auto;
+      width: 880px;
+      height: 390px;
+      position: relative;
+    }
+    /* Phase 1: Requirement Brief Card */
+    .brief-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 20px 44px rgba(15, 35, 55, 0.18);
+      padding: 28px 34px;
+      text-align: left;
+    }
+    .brief-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .brief-h {
+      font-size: 36px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+    .brief-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .brief-item {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #334155;
+    }
+    /* Phase 2: Figma Wireframe Window */
+    .figma-win {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      box-shadow: 0 20px 44px rgba(15, 35, 55, 0.22);
+      overflow: hidden;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .figma-bar {
+      height: 44px;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .figma-canvas {
+      flex: 1;
+      padding: 22px 28px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .wf-img {
+      width: 260px;
+      height: 230px;
+      border-radius: 14px;
+      border: 3px dashed #64748b;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .wf-col { flex: 1; text-align: left; }
+    .wf-title { font-size: 28px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+    .wf-sub { font-size: 22px; color: #64748b; margin-bottom: 20px; }
+    .wf-btn {
+      display: inline-block;
+      padding: 12px 36px;
+      border-radius: 12px;
+      border: 3px dashed #0284c7;
+      color: #0284c7;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    /* Phase 3: Real Storefront Browser */
+    .live-win {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 24px 50px rgba(15, 35, 55, 0.25);
+      overflow: hidden;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .web-chrome {
+      height: 44px;
+      background: #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+    }
+    .chrome-dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .url-bar {
+      flex: 1;
+      height: 26px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0 12px;
+      font-size: 16px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+    }
+    .store-nav {
+      height: 44px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .store-body {
+      flex: 1;
+      padding: 24px 32px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .prod-thumb {
+      width: 240px;
+      height: 220px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .prod-info { flex: 1; text-align: left; }
+    .prod-title { font-size: 32px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .prod-meta { font-size: 20px; color: #64748b; margin-bottom: 10px; }
+    .prod-price { font-size: 34px; font-weight: 700; color: #2563eb; margin-bottom: 18px; }
+    .btn-buy {
+      display: inline-block;
+      padding: 12px 44px;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .golf-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+    }
+    .golf-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(15, 35, 50, 0.35);
+    }
+    .golf-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2" data-width="1080" data-height="1920">
+    <div id="s2-cam" class="cam clip" data-start="0" data-duration="10.575">
+      <!-- Seamless continuation of Customix Office wall & floor -->
+      <svg class="bg-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s2-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c3d8d9"/>
+            <stop offset="55%" stop-color="#e5ece7"/>
+            <stop offset="100%" stop-color="#f7efe2"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#s2-wall)"/>
+        <!-- Exact same floor height & color as Scene 1 for zero seam line -->
+        <rect x="0" y="1020" width="1080" height="112" fill="#d4e2df" opacity="0.6"/>
+        <rect x="0" y="1140" width="1080" height="780" fill="#a5b6b7"/>
+        <rect x="0" y="1132" width="1080" height="14" fill="#899ea0"/>
+
+        <!-- Glass Whiteboard (left-center) -->
+        <g transform="translate(54, 650)">
+          <rect x="0" y="0" width="520" height="330" rx="16" fill="#f8fafc" stroke="#648c93" stroke-width="6"/>
+          <rect id="s2-note-1" x="34" y="42" width="105" height="90" rx="8" fill="#fde68a" stroke="#1e1916" stroke-width="3"/>
+          <rect id="s2-note-2" x="200" y="42" width="105" height="90" rx="8" fill="#bae6fd" stroke="#1e1916" stroke-width="3"/>
+          <rect id="s2-note-3" x="366" y="42" width="105" height="90" rx="8" fill="#a7f3d0" stroke="#1e1916" stroke-width="3"/>
+          <path d="M144,87 L194,87" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/>
+          <path d="M310,87 L360,87" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/>
+          <rect x="34" y="162" width="437" height="132" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="52" y="182" width="120" height="90" rx="6" fill="#94a3b8"/>
+          <rect x="192" y="192" width="240" height="14" rx="5" fill="#0ea5e9"/>
+          <rect x="192" y="220" width="180" height="10" rx="5" fill="#64748b"/>
+          <rect x="192" y="246" width="110" height="26" rx="6" fill="#14b8a6"/>
+        </g>
+
+        <!-- Dual-Monitor Dev Workstation (right) -->
+        <g transform="translate(650, 880)">
+          <rect x="20" y="220" width="16" height="150" fill="#475569"/>
+          <rect x="344" y="220" width="16" height="150" fill="#475569"/>
+          <rect x="0" y="200" width="380" height="28" rx="8" fill="#8b5e3c" stroke="#1e1916" stroke-width="3.5"/>
+          <rect x="24" y="80" width="154" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <rect x="32" y="88" width="138" height="86" rx="5" fill="#132b44"/>
+          <rect id="s2-dev-c1" x="42" y="102" width="84" height="7" rx="3" fill="#22d3ee"/>
+          <rect id="s2-dev-c2" x="42" y="118" width="108" height="7" rx="3" fill="#34d399"/>
+          <rect id="s2-dev-c3" x="42" y="134" width="66" height="7" rx="3" fill="#fde047"/>
+          <rect x="92" y="184" width="18" height="18" fill="#334155"/>
+          <rect x="198" y="80" width="154" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+          <rect x="206" y="88" width="138" height="86" rx="5" fill="#17334d"/>
+          <rect x="218" y="102" width="114" height="44" rx="6" fill="#3b82f6" opacity="0.65"/>
+          <rect id="s2-dev-ok" x="218" y="154" width="64" height="12" rx="4" fill="#34d399"/>
+          <rect x="266" y="184" width="18" height="18" fill="#334155"/>
+        </g>
+      </svg>
+
+      <!-- Tuk pacing left & right while talking on the phone (left hand, unobstructed by ponytail) -->
+      <svg id="s2-tuk" class="tuk-bg" viewBox="0 0 611 1100" xmlns="http://www.w3.org/2000/svg" data-layout-ignore="true">
+        <defs>
+          <clipPath id="s2-tuk-ll"><rect x="200" y="908" width="106" height="145"/></clipPath>
+          <clipPath id="s2-tuk-rl"><rect x="306" y="908" width="106" height="145"/></clipPath>
+          <clipPath id="s2-tuk-hd"><polygon points="0,0 611,0 611,648 432,648 432,462 0,462"/></clipPath>
+        </defs>
+        <ellipse cx="305" cy="1050" rx="115" ry="24" fill="rgba(15, 23, 42, 0.22)"/>
+        <g id="s2-tuk-body">
+          <!-- Original-PNG Legs -->
+          <g transform="translate(270, 912)">
+            <g id="s2-tuk-leg-l">
+              <g transform="translate(-270, -912)">
+                <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s2-tuk-ll)"/>
+              </g>
+            </g>
+          </g>
+          <g transform="translate(340, 912)">
+            <g id="s2-tuk-leg-r">
+              <g transform="translate(-340, -912)">
+                <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s2-tuk-rl)"/>
+              </g>
+            </g>
+          </g>
+          <!-- Skirt -->
+          <path d="M206,742 L404,742 L422,916 Q305,930 188,916 Z" fill="#1e2530" stroke="#1b2430" stroke-width="14" stroke-linejoin="round"/>
+          <!-- Right Arm (swinging/gesturing freely) -->
+          <g transform="translate(404, 520)">
+            <g id="s2-tuk-arm-r">
+              <rect x="-26" y="-22" width="54" height="136" rx="26" fill="#f9a8d4" stroke="#1b2430" stroke-width="14"/>
+              <rect x="-25" y="102" width="50" height="24" rx="7" fill="#f8fafc" stroke="#1b2430" stroke-width="10"/>
+              <circle cx="0" cy="148" r="28" fill="#ffd4b2" stroke="#1b2430" stroke-width="13"/>
+            </g>
+          </g>
+          <!-- Torso: White shirt + Pink Blazer -->
+          <rect x="218" y="472" width="174" height="278" rx="34" fill="#f8fafc" stroke="#1b2430" stroke-width="13"/>
+          <path d="M206,472 L278,472 L292,742 L206,742 Q192,615 206,472 Z" fill="#f9a8d4" stroke="#1b2430" stroke-width="13" stroke-linejoin="round"/>
+          <path d="M404,472 L332,472 L318,742 L404,742 Q418,615 404,472 Z" fill="#f9a8d4" stroke="#1b2430" stroke-width="13" stroke-linejoin="round"/>
+          <polygon points="248,472 292,472 268,576 226,554" fill="#f472b6" stroke="#1b2430" stroke-width="10" stroke-linejoin="round"/>
+          <polygon points="362,472 318,472 342,576 384,554" fill="#f472b6" stroke="#1b2430" stroke-width="10" stroke-linejoin="round"/>
+          <polygon points="264,472 298,496 266,524" fill="#f8fafc" stroke="#1b2430" stroke-width="9" stroke-linejoin="round"/>
+          <polygon points="346,472 312,496 344,524" fill="#f8fafc" stroke="#1b2430" stroke-width="9" stroke-linejoin="round"/>
+          <circle cx="305" cy="642" r="11" fill="#f8fafc" stroke="#1b2430" stroke-width="8"/>
+          <!-- Original-PNG Head & Ponytail -->
+          <g transform="translate(305, 290)">
+            <g id="s2-tuk-head">
+              <g transform="translate(-305, -290)">
+                <image href="assets/tuk.png" x="0" y="0" width="611" height="1100" clip-path="url(#s2-tuk-hd)"/>
+              </g>
+              <ellipse id="s2-tuk-talk" cx="0" cy="89" rx="16" ry="12" fill="#7f1d1d" stroke="#1b2430" stroke-width="7" opacity="0"/>
+            </g>
+          </g>
+          <!-- Left Arm holding smartphone to left ear (unobstructed by hair/ponytail) -->
+          <g transform="translate(206, 520)">
+            <g id="s2-tuk-arm-l">
+              <path d="M0,0 L-68,-30 L-36,-175" fill="none" stroke="#1b2430" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0,0 L-68,-30 L-36,-175" fill="none" stroke="#f9a8d4" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="-54" y="-225" width="38" height="72" rx="8" transform="rotate(14 -35 -189)" fill="#0f172a" stroke="#1b2430" stroke-width="8"/>
+              <rect x="-46" y="-214" width="22" height="48" rx="4" transform="rotate(14 -35 -189)" fill="#38bdf8" opacity="0.9"/>
+              <circle cx="-36" cy="-172" r="26" fill="#ffd4b2" stroke="#1b2430" stroke-width="12"/>
+              <g id="s2-phone-wave" stroke="#0284c7" stroke-width="9" fill="none" stroke-linecap="round">
+                <path d="M-74,-216 Q-94,-190 -78,-158"/>
+                <path d="M-94,-232 Q-122,-190 -98,-144"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Foreground UI: Requirement Brief -> Figma Wireframe -> Live Web Store -->
+      <div class="panel-stage" data-layout-ignore="true">
+        <div class="kicker">จากโจทย์ธุรกิจสู่ระบบ</div>
+        <div class="title">Software House</div>
+        <div class="stage-wrap">
+          <!-- Phase 1: Requirement Brief -->
+          <div id="s2-brief" class="brief-card">
+            <span class="brief-badge">โจทย์ธุรกิจ • Requirement #01</span>
+            <div class="brief-h">“อยากให้ลูกค้าสั่งของผ่านเว็บได้”</div>
+            <div class="brief-list">
+              <div class="brief-item">1. หน้าเลือกสินค้า + ราคา + ปุ่มสั่งซื้อ</div>
+              <div class="brief-item">2. ส่งรายการออเดอร์เข้าหลังร้านอัตโนมัติ</div>
+            </div>
+          </div>
+
+          <!-- Phase 2: Figma Wireframe -->
+          <div id="s2-figma" class="figma-win">
+            <div class="figma-bar">
+              <span>Figma • Product-Page-v1.fig</span>
+              <span style="color:#38bdf8;">Wireframe</span>
+            </div>
+            <div class="figma-canvas">
+              <div class="wf-img">[ รูปสินค้า ]</div>
+              <div class="wf-col">
+                <div class="wf-title">ชื่อสินค้า • ฿490</div>
+                <div class="wf-sub">รายละเอียดสินค้า / จำนวน</div>
+                <div class="wf-btn">ปุ่มสั่งซื้อ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phase 3: Real Storefront Browser -->
+          <div id="s2-live" class="live-win">
+            <div class="web-chrome">
+              <div class="chrome-dots">
+                <span class="dot" style="background:#f87171;"></span>
+                <span class="dot" style="background:#fbbf24;"></span>
+                <span class="dot" style="background:#34d399;"></span>
+              </div>
+              <div class="url-bar">🔒 shop.customix.co/product</div>
+            </div>
+            <div class="store-nav">
+              <span>MyShop Online</span>
+              <span style="font-size:16px;color:#0369a1;background:#e0f2fe;padding:4px 12px;border-radius:999px;">ตะกร้า (1)</span>
+            </div>
+            <div class="store-body">
+              <div class="prod-thumb">
+                <svg width="110" height="110" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="20" width="68" height="56" rx="10" fill="#3b82f6"/>
+                  <rect x="38" y="20" width="12" height="56" fill="#93c5fd"/>
+                  <rect x="6" y="12" width="76" height="18" rx="6" fill="#60a5fa"/>
+                </svg>
+              </div>
+              <div class="prod-info">
+                <div class="prod-title">สินค้าชุดพิเศษ</div>
+                <div class="prod-meta">★ 4.9 • พร้อมส่ง 1 ชิ้น</div>
+                <div class="prod-price">฿490</div>
+                <div class="btn-buy">สั่งซื้อ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground: Golf -->
+      <div class="golf-wrap">
+        <div id="s2-golf-stack" style="position:absolute;inset:0;">
+        <img class="golf-img" data-key="pose-0-0" src="assets/pose-0-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="golf-img" data-key="pose-0-1" src="assets/pose-0-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-2" src="assets/pose-0-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="golf-img" data-key="pose-0-3" src="assets/pose-0-3.png" alt="Golf" style="opacity:0;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Hold edge-aligned during the 0.75s slide-in, then subtle push-in
+    tl.fromTo("#s2-cam", { x: 0, scale: 1.0 }, { x: 0, scale: 1.03, duration: 10.575, ease: "none" }, 0);
+    tl.fromTo(".golf-wrap", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 0.75);
+    tl.to(".golf-wrap", { opacity: 0, duration: 0.01 }, 9.825);
+
+    // Background studio animations (sticky notes & dev workstation; Tuk animated in onUpdate)
+    tl.fromTo("#s2-note-1", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.0);
+    tl.fromTo("#s2-note-2", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.2);
+    tl.fromTo("#s2-note-3", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.4);
+    tl.fromTo("#s2-dev-c1", { scaleX: 0.3 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 4.0);
+    tl.fromTo("#s2-dev-c2", { scaleX: 0.2 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 4.5);
+    tl.fromTo("#s2-dev-ok", { scaleX: 0.2 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 6.8);
+
+    // UI Transitions: Brief (0..3.3s) -> Figma Wireframe (3.3..6.3s) -> Real Storefront Web (6.3..9.875s)
+    tl.to("#s2-brief", { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" }, 3.1);
+    tl.fromTo("#s2-figma", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.35);
+    tl.to("#s2-figma", { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" }, 6.1);
+    tl.fromTo("#s2-live", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 6.35);
+
+    const golfWrap = document.getElementById("s2-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+
+    const tukEl = document.getElementById("s2-tuk");
+    const tukBody = document.getElementById("s2-tuk-body");
+    const tukLegL = document.getElementById("s2-tuk-leg-l");
+    const tukLegR = document.getElementById("s2-tuk-leg-r");
+    const tukArmL = document.getElementById("s2-tuk-arm-l");
+    const tukArmR = document.getElementById("s2-tuk-arm-r");
+    const tukHead = document.getElementById("s2-tuk-head");
+    const tukTalk = document.getElementById("s2-tuk-talk");
+    const phoneWave = document.getElementById("s2-phone-wave");
+
+    function smoothstep(e0, e1, x) {
+      const p = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+      return p * p * (3 - 2 * p);
+    }
+
+    const state = { t: 0 };
+    tl.to(state, {
+      t: 10.575,
+      duration: 10.575,
+      ease: "none",
+      onUpdate() {
+        const t = state.t;
+        const videoT = 10.033 + t;
+        const mouthArr = (window.EP1_MOUTH && window.EP1_MOUTH.video) || [];
+        const k = Math.floor(videoT * 30);
+        const m = k >= 0 && k < mouthArr.length ? mouthArr[k] : 0;
+        showGolf(`pose-0-${m}`);
+
+        // Tuk pacing path left & right while talking on the phone (left hand)
+        let x = 0;
+        let walking = false;
+        let walkWeight = 0;
+        let lean = 0;
+        if (t < 0.75) {
+          x = 0;
+        } else if (t < 3.0) {
+          const s = smoothstep(0.75, 3.0, t);
+          x = -85 * s;
+          walking = true;
+          walkWeight = Math.sin(Math.PI * ((t - 0.75) / 2.25));
+          lean = -3 * walkWeight;
+        } else if (t < 4.0) {
+          x = -85;
+        } else if (t < 7.2) {
+          const s = smoothstep(4.0, 7.2, t);
+          x = -85 + 180 * s;
+          walking = true;
+          walkWeight = Math.sin(Math.PI * ((t - 4.0) / 3.2));
+          lean = 3 * walkWeight;
+        } else if (t < 8.1) {
+          x = 95;
+        } else if (t < 10.2) {
+          const s = smoothstep(8.1, 10.2, t);
+          x = 95 - 110 * s;
+          walking = true;
+          walkWeight = Math.sin(Math.PI * ((t - 8.1) / 2.1));
+          lean = -2.5 * walkWeight;
+        } else {
+          x = -15;
+        }
+
+        const stride = Math.sin(t * 9.5);
+        const wFactor = walking ? Math.min(1, walkWeight * 2.2) : 0;
+        const legSwing = stride * 24 * wFactor;
+        const bob = -Math.abs(stride) * 16 * wFactor;
+        // Right arm swings during walk & raises to gesture when paused; left arm holds phone steady by left ear
+        const armR = walking
+          ? (stride * -18 * wFactor) + (Math.sin(t * 4) * 8)
+          : -44 + Math.sin(t * 7.5) * 14;
+        const armL = Math.sin(t * 4.2) * 3.5;
+        const headNod = walking ? Math.sin(t * 4.5) * 3.5 : Math.sin(t * 5.0) * 5.0;
+
+        tukEl.style.transform = `translateX(${x.toFixed(1)}px)`;
+        tukBody.setAttribute("transform", `translate(0, ${bob.toFixed(1)}) rotate(${lean.toFixed(2)} 305 910)`);
+        tukLegL.setAttribute("transform", `rotate(${legSwing.toFixed(1)})`);
+        tukLegR.setAttribute("transform", `rotate(${(-legSwing).toFixed(1)})`);
+        tukArmL.setAttribute("transform", `rotate(${armL.toFixed(1)})`);
+        tukArmR.setAttribute("transform", `rotate(${armR.toFixed(1)})`);
+        tukHead.setAttribute("transform", `rotate(${headNod.toFixed(1)})`);
+
+        const talking = t >= 0.6 && (Math.sin(t * 14) > 0);
+        tukTalk.setAttribute("opacity", talking ? "1" : "0");
+        phoneWave.setAttribute("opacity", (0.25 + 0.75 * Math.abs(Math.sin(t * 7.5))).toFixed(2));
+      }
+    }, 0);
+
+    window.__timelines["scene-2"] = tl;
+  </script>
+</template>

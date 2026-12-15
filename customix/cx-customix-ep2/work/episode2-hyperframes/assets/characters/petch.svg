@@ -1,0 +1,82 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- PETCH (เพชร) - Standard Build (Scale 1.0), Fluffy Curly Hair (ผมหยิกๆ ฟูๆ) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Warm Mustard Tee: #e09f3e | Slate Jeans: #334155 -->
+  <g id="petch-character" transform="translate(200, 340)">
+    <ellipse id="petch-shadow" cx="0" cy="340" rx="84" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Back Fluffy Curly Hair Layer -->
+    <g transform="translate(0, -172)">
+      <path d="M-112,-14 C-136,-4 -138,28 -116,42 C-98,52 -74,40 -60,26 L60,26 C74,40 98,52 116,42 C138,28 136,-4 112,-14 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+    </g>
+
+    <!-- Left Leg (Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="petch-leg-l">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#334155" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#64748b" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="petch-leg-r">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#334155" stroke="#1b2230" stroke-width="8" />
+        <rect x="-15" y="20" width="8" height="114" rx="4" fill="#64748b" opacity="0.45" />
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="petch-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#e09f3e" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso (Warm Mustard Tee) -->
+    <g transform="translate(0, -56)">
+      <g id="petch-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#e09f3e" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#b7791f" stroke-width="6" stroke-linecap="round" />
+        <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#b7791f" opacity="0.42" />
+      </g>
+    </g>
+
+    <!-- Head (Fluffy Curly Hair, Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="petch-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Fluffy Curly Hair Crown & Bangs (ผมหยิกๆ ฟูๆ) -->
+        <path d="M-104,-6 C-130,-22 -128,-58 -106,-74 C-114,-102 -88,-126 -60,-120 C-44,-142 -14,-142 0,-128 C14,-142 44,-142 60,-120 C88,-126 114,-102 106,-74 C128,-58 130,-22 104,-6 C90,-18 76,-28 60,-34 C46,-22 26,-26 14,-38 C0,-24 -18,-26 -30,-38 C-46,-24 -64,-24 -76,-34 C-88,-24 -96,-14 -104,-6 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <!-- Fluffy Curl Highlights -->
+        <path d="M-80,-72 Q-64,-90 -46,-76 Q-30,-94 -12,-78 Q6,-94 24,-78 Q42,-92 60,-76 Q76,-88 86,-68" fill="none" stroke="#4b586e" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+        <path d="M-46,-102 Q-24,-118 -2,-102 Q20,-118 44,-102" fill="none" stroke="#4b586e" stroke-width="5" stroke-linecap="round" opacity="0.72" />
+        <!-- Eyes -->
+        <g id="petch-eyes">
+          <ellipse cx="-38" cy="2" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-4" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="2" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-4" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="petch-mouth" d="M-20,44 Q0,60 20,44" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="petch-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#e09f3e" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

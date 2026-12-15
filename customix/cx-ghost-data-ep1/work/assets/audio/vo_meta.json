@@ -1,0 +1,73 @@
+{
+  "vo_s1_narrator": {
+    "duration": 8.627,
+    "text": "คุณเคยได้ยินเรื่องเล่าของบริษัทแห่งหนึ่งไหม... บริษัทที่ทุกคืนจะมีข้อมูลบางอย่างหายไป... ทั้งที่ไม่มีใครแตะต้องมันเลย",
+    "kind": "vo"
+  },
+  "vo_s2_owner": {
+    "duration": 6.624,
+    "text": "แปลกจัง... เมื่อกี้ฝ่ายขายบอกว่ามีออเดอร์เข้ามา 50 รายการ แล้วทำไมฝ่ายคลังบอกว่ามีแค่ 35?",
+    "kind": "vo"
+  },
+  "vo_s3_owner": {
+    "duration": 3.6,
+    "text": "ใครเป็นคนเบิกของออกไป?! ทำไมไม่มีใครรู้เรื่องเลย!",
+    "kind": "vo"
+  },
+  "vo_s4_narrator": {
+    "duration": 6.96,
+    "text": "บางครั้ง... สิ่งที่น่ากลัวที่สุด ไม่ใช่สิ่งที่มองเห็น... แต่คือสิ่งที่คุณไม่เคยรู้ว่ามันกำลังเกิดขึ้น",
+    "kind": "vo"
+  },
+  "vo_s5_owner": {
+    "duration": 3.932,
+    "text": "ฮัลโหล... อะไรนะ?! ข้อมูลลูกค้าหายไปหมดเลยเหรอ?!",
+    "kind": "vo"
+  },
+  "vo_s5_narrator_1": {
+    "duration": 3.12,
+    "text": "และนั่น... เป็นเพียงจุดเริ่มต้นของฝันร้าย",
+    "kind": "vo"
+  },
+  "vo_s5_narrator_2": {
+    "duration": 5.006,
+    "text": "แต่ถ้าผมบอกคุณว่า... มีบางสิ่งที่สามารถจัดการความวุ่นวายทั้งหมดนี้ได้ล่ะ?",
+    "kind": "vo"
+  },
+  "sfx_page_turn": {
+    "duration": 3.48,
+    "kind": "sfx"
+  },
+  "sfx_clock_typing": {
+    "duration": 4.48,
+    "kind": "sfx"
+  },
+  "sfx_glitch": {
+    "duration": 1.48,
+    "kind": "sfx"
+  },
+  "sfx_footsteps_metal": {
+    "duration": 3.48,
+    "kind": "sfx"
+  },
+  "sfx_boom_stinger": {
+    "duration": 2.48,
+    "kind": "sfx"
+  },
+  "sfx_phone_ring": {
+    "duration": 3.0,
+    "kind": "sfx"
+  },
+  "sfx_book_slam": {
+    "duration": 2.48,
+    "kind": "sfx"
+  },
+  "bgm_dark_drone": {
+    "duration": 22.0,
+    "kind": "bgm"
+  },
+  "bgm_tense_pulse": {
+    "duration": 22.0,
+    "kind": "bgm"
+  }
+}

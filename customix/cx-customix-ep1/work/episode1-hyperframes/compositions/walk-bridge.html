@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .walk-wrap {
+      position: absolute;
+      left: 328px;
+      top: 660px;
+      width: 425px;
+      height: 765px;
+      transform-origin: 50% 60%;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .walk-shadow {
+      position: absolute;
+      left: 28px;
+      top: 700px;
+      width: 370px;
+      height: 20px;
+      border-radius: 10px;
+      background: rgba(15, 35, 50, 0.35);
+    }
+    .walk-img {
+      position: absolute;
+      inset: 0;
+      width: 425px;
+      height: 765px;
+      object-fit: contain;
+    }
+  </style>
+  <div id="root" data-composition-id="walk-bridge" data-width="1080" data-height="1920">
+    <div id="wb-wrap" class="walk-wrap clip" data-start="0" data-duration="68.64">
+      <div id="wb-golf-stack" style="position:absolute;inset:0;">
+        <img class="walk-img" data-key="walk-0" src="assets/walk-0.png" alt="Golf" style="opacity:1;"/>
+        <img class="walk-img" data-key="walk-1" src="assets/walk-1.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-2" src="assets/walk-2.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-3" src="assets/walk-3.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-4" src="assets/walk-4.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-5" src="assets/walk-5.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-6" src="assets/walk-6.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-7" src="assets/walk-7.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-8" src="assets/walk-8.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-9" src="assets/walk-9.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-10" src="assets/walk-10.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-11" src="assets/walk-11.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-12" src="assets/walk-12.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-13" src="assets/walk-13.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-14" src="assets/walk-14.png" alt="Golf" style="opacity:0;"/>
+        <img class="walk-img" data-key="walk-15" src="assets/walk-15.png" alt="Golf" style="opacity:0;"/>
+      </div>
+    </div>
+  </div>
+  <script>
+    const CUTS = [10.033, 19.858, 32.642, 41.690, 48.265];
+    const GAP = 0.75;
+
+    const wrapEl = document.getElementById("wb-wrap");
+    const golfWrap = document.getElementById("wb-golf-stack");
+    const golfImgs = Array.from(golfWrap.querySelectorAll("img[data-key]"));
+    let activeKey = "";
+    function showGolf(key) {
+      if (key === activeKey) return;
+      activeKey = key;
+      for (let i = 0; i < golfImgs.length; i++) {
+        golfImgs[i].style.opacity = golfImgs[i].dataset.key === key ? "1" : "0";
+      }
+    }
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+
+    tl.to(state, {
+      t: 68.64,
+      duration: 68.64,
+      ease: "none",
+      onUpdate() {
+        const now = state.t;
+        let local = -1;
+        for (let i = 0; i < CUTS.length; i++) {
+          if (now >= CUTS[i] && now < CUTS[i] + GAP) {
+            local = now - CUTS[i];
+            break;
+          }
+        }
+        if (local < 0) {
+          wrapEl.style.opacity = "0";
+          wrapEl.style.visibility = "hidden";
+          return;
+        }
+        wrapEl.style.opacity = "1";
+        wrapEl.style.visibility = "visible";
+
+        const p = local / GAP;
+        const lean = Math.sin(Math.PI * p) * 3.5;
+        const dx = Math.sin(Math.PI * p) * 24;
+        wrapEl.style.transform = `translateX(${dx.toFixed(1)}px) rotate(${lean.toFixed(2)}deg)`;
+
+        const stride = Math.floor((local / 0.56) * 16) % 16;
+        const bob = -Math.abs(Math.sin((local * Math.PI) / 0.28)) * 12;
+        golfWrap.style.transform = `translateY(${bob.toFixed(1)}px)`;
+        showGolf(`walk-${stride}`);
+      }
+    }, 0);
+
+    window.__timelines["walk-bridge"] = tl;
+  </script>
+</template>

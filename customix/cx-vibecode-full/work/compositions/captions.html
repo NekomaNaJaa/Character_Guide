@@ -1,0 +1,195 @@
+<template>
+  <style>
+    #captions-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: "Leelawadee", sans-serif;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 50%;
+      top: 1515px;
+      width: 960px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-badge {
+      padding: 5px 22px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .cap-line {
+      color: #ffffff;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.28;
+      text-shadow:
+        -3px -3px 0 #1b2230,  3px -3px 0 #1b2230,
+        -3px  3px 0 #1b2230,  3px  3px 0 #1b2230,
+         0px -3px 0 #1b2230,  0px  3px 0 #1b2230,
+        -3px  0px 0 #1b2230,  3px  0px 0 #1b2230,
+         0px  6px 16px rgba(0, 0, 0, 0.52);
+    }
+    .kw-cyan { color: #38bdf8; }
+    .kw-red { color: #f87171; }
+    .kw-green { color: #4ade80; }
+    .kw-brand { color: #38bdf8; }
+  </style>
+
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-stage">
+      <!-- Scene 1: George Intro + Build (0.25 -> 7.85s) -->
+      <div id="cap-0" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">สวัสดีครับ ผมจอร์จครับ!</div>
+      </div>
+      <div id="cap-1" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">ผมใช้ <span class="kw-cyan">AI</span> สร้างบ้านหลังนี้</div>
+      </div>
+      <div id="cap-2" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">เสร็จในไม่กี่วัน</div>
+      </div>
+      <div id="cap-3" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">หน้าตาดูดี คนแห่เข้าเต็มไปหมด!</div>
+      </div>
+
+      <!-- Scene 2: George POV (8.90 -> 14.82s) -->
+      <div id="cap-4" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">แต่พอผมก้มลงมาดู</div>
+      </div>
+      <div id="cap-5" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">รากฐานที่ <span class="kw-cyan">AI</span> เจนให้</div>
+      </div>
+      <div id="cap-6" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">โค้ดข้างใน<span class="kw-red">พันกันยุ่ง</span></div>
+      </div>
+      <div id="cap-7" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line"><span class="kw-red">ไร้โครงสร้าง</span>สุดๆ</div>
+      </div>
+
+      <!-- Scene 3: George Panics (16.25 -> 23.21s) + Per Brakes & Introduces Himself (24.10 -> 26.50s) -->
+      <div id="cap-8" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">แค่ผมจะต่อเติมห้องเล็กๆ</div>
+      </div>
+      <div id="cap-9" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">เพิ่มฟีเจอร์นิดเดียว</div>
+      </div>
+      <div id="cap-10" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">บ้านทั้งหลังก็แทบถล่ม</div>
+      </div>
+      <div id="cap-11" class="cap-group">
+        <div class="cap-badge" style="color:#38bdf8;border-color:#38bdf855;background:#0c4a6ee6;">จอร์จ</div>
+        <div class="cap-line">คนข้างใน<span class="kw-red">รอไม่ได้แล้ว!</span></div>
+      </div>
+      <div id="cap-12" class="cap-group">
+        <div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div>
+        <div class="cap-line">ใจเย็นจอร์จ <span class="kw-brand">ผมเปอร์ จาก Customix!</span></div>
+      </div>
+
+      <!-- Scene 4: Per (27.40 -> 31.16s) + Narrator (31.40 -> 40.92s) -->
+      <div id="cap-13" class="cap-group">
+        <div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div>
+        <div class="cap-line">ไม่ต้องทุบบ้านทิ้ง</div>
+      </div>
+      <div id="cap-14" class="cap-group">
+        <div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div>
+        <div class="cap-line">ให้ <span class="kw-brand">Customix</span> วางเสาเข็มให้ใหม่</div>
+      </div>
+      <div id="cap-15" class="cap-group">
+        <div class="cap-line">จัดระเบียบโค้ดและฐานข้อมูล</div>
+      </div>
+      <div id="cap-16" class="cap-group">
+        <div class="cap-line">เสริมโครงสร้างให้แข็งแรง</div>
+      </div>
+      <div id="cap-17" class="cap-group">
+        <div class="cap-line">ระบบยังรันต่อได้ <span class="kw-green">ไม่ต้องหยุด</span></div>
+      </div>
+
+      <!-- Scene 5: Per (41.35 -> 46.23s) + Narrator (46.60 -> 51.80s) -->
+      <div id="cap-18" class="cap-group">
+        <div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div>
+        <div class="cap-line"><span class="kw-cyan">AI</span> ช่วยให้เริ่มได้ไว</div>
+      </div>
+      <div id="cap-19" class="cap-group">
+        <div class="cap-badge" style="color:#22d3ee;border-color:#22d3ee55;background:#083344e6;">เปอร์</div>
+        <div class="cap-line">แต่ <span class="kw-brand">Customix</span> ทำให้<span class="kw-green">โตต่อได้ไกล</span></div>
+      </div>
+      <div id="cap-20" class="cap-group">
+        <div class="cap-line">ติดปัญหาโค้ด AI พันกัน</div>
+      </div>
+      <div id="cap-21" class="cap-group">
+        <div class="cap-line">ปรึกษา <span class="kw-brand">Customix</span> วันนี้</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    const cues = [
+      ["#cap-0", 0.25, 2.00],
+      ["#cap-1", 2.05, 4.00],
+      ["#cap-2", 4.05, 5.45],
+      ["#cap-3", 5.50, 7.90],
+      ["#cap-4", 8.90, 10.65],
+      ["#cap-5", 10.70, 12.25],
+      ["#cap-6", 12.30, 13.55],
+      ["#cap-7", 13.60, 14.85],
+      ["#cap-8", 16.25, 18.10],
+      ["#cap-9", 18.15, 19.80],
+      ["#cap-10", 19.85, 21.50],
+      ["#cap-11", 21.55, 23.25],
+      ["#cap-12", 24.10, 26.55],
+      ["#cap-13", 27.40, 29.00],
+      ["#cap-14", 29.05, 31.20],
+      ["#cap-15", 31.40, 34.40],
+      ["#cap-16", 34.45, 37.45],
+      ["#cap-17", 37.50, 40.95],
+      ["#cap-18", 41.35, 43.45],
+      ["#cap-19", 43.50, 46.25],
+      ["#cap-20", 46.60, 49.15],
+      ["#cap-21", 49.20, 51.85],
+    ];
+
+    for (const [sel, s, e] of cues) {
+      tl.set(sel, { visibility: "visible", opacity: 0, y: 12 }, s);
+      tl.to(sel, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, s);
+      tl.to(sel, { opacity: 0, y: -8, duration: 0.12, ease: "power2.in" }, e - 0.12);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, e);
+    }
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

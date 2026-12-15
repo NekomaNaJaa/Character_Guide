@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 50%;
+      top: 1534px;
+      transform: translateX(-50%);
+      max-width: 920px;
+      padding: 16px 34px 20px;
+      border-radius: 22px;
+      background: rgba(12, 26, 46, 0.94);
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.14);
+      color: #f8fafc;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-hl-cyan { color: #22d3ee; }
+    .cap-hl-gold { color: #fde047; }
+    .cap-hl-green { color: #4ade80; }
+    .cap-hl-pill {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
+    }
+    .cap-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box" class="cap-wrap clip" data-start="0" data-duration="82.10" data-layout-ignore="true">
+      <span id="cap-text"></span>
+      <div id="cap-bar" class="cap-bar"></div>
+    </div>
+  </div>
+  <script>
+    // Subtitles split into short punchy phrases synced to VO
+    const CUES = [
+      // Scene 1 (0.65..8.30) — Recap first, then Golf intro
+      [0.65, 2.10, 'ต่อจาก<span class="cap-hl-cyan">ตอนที่แล้ว</span>ครับ'],
+      [2.10, 4.00, 'ที่เจ้าของร้านต้องคอย<span class="cap-hl-gold">สลับดูออเดอร์</span>'],
+      [4.00, 5.45, 'ทั้งจาก<span class="cap-hl-cyan">เว็บ</span>และ<span class="cap-hl-gold">แชต</span>จนวุ่นวาย'],
+      [5.45, 6.65, 'ผม<span class="cap-hl-cyan">กอล์ฟ</span>ครับ'],
+      [6.65, 8.30, 'เป็น <span class="cap-hl-pill">CEO</span> ของบริษัท <span class="cap-hl-cyan">Customix</span> จำกัด'],
+
+      // Scene 2 (9.35..23.02)
+      [9.35, 10.65, '<span class="cap-hl-cyan">ร้านมีเว็บแล้ว</span>'],
+      [10.65, 12.25, 'แต่ออเดอร์ยังเข้า<span class="cap-hl-gold">หลายทาง</span>'],
+      [12.25, 14.35, 'ผมจะขอให้เจ้าของร้าน<span class="cap-hl-cyan">พาดูออเดอร์สักใบ</span>ครับ'],
+      [14.35, 16.05, 'ว่าเข้ามาทางไหน <span class="cap-hl-gold">ใครรับ</span>'],
+      [16.05, 18.05, 'แล้วต้องเอาข้อมูลไป<span class="cap-hl-gold">จดซ้ำที่ไหนอีก</span>'],
+      [18.05, 20.05, 'พอเห็นว่าร้านทำงานยังไง'],
+      [20.05, 23.02, 'เราค่อยดูว่าตรงไหน<span class="cap-hl-green">เชื่อมกันได้</span> หรือต้องทำอะไรเพิ่ม'],
+
+      // Scene 3 (24.35..51.82) — Service 1 + ERP/Odoo + Partner Integrations
+      [24.35, 26.50, '<span class="cap-hl-cyan">Customix</span> เรามี <span class="cap-hl-pill">2 บริการหลัก</span>ครับ'],
+      [26.50, 29.00, 'บริการแรกคือ<span class="cap-hl-cyan">การสร้างระบบใหม่</span>ครบวงจร'],
+      [29.00, 32.20, 'ทั้ง<span class="cap-hl-cyan">เว็บบริษัท</span> <span class="cap-hl-green">ร้านค้าออนไลน์</span> แอปมือถือ'],
+      [32.20, 35.40, 'รวมถึงระบบจัดการภายในองค์กรแบบ <span class="cap-hl-pill">ERP</span>'],
+      [35.40, 37.60, 'ที่ใช้ <span class="cap-hl-pill">Odoo</span> จัดการตั้งแต่<span class="cap-hl-gold">ขาด ลา มาสาย</span>'],
+      [37.60, 39.80, '<span class="cap-hl-green">อนุมัติลา</span> จัดการ <span class="cap-hl-cyan">Timesheet</span>'],
+      [39.80, 42.60, 'จัดการโครงการ <span class="cap-hl-gold">ค่าใช้จ่าย</span> และ<span class="cap-hl-gold">ใบแจ้งหนี้ต่างๆ</span>'],
+      [42.60, 44.60, 'และถ้าธุรกิจต้อง<span class="cap-hl-green">เชื่อมกับระบบอื่น</span>'],
+      [44.60, 47.60, 'ทั้ง <span class="cap-hl-pill">Payment Gateway</span> <span class="cap-hl-pill">e-KYC</span> หรือ<span class="cap-hl-gold">ระบบขนส่ง</span>'],
+      [47.60, 51.82, 'เรามี<span class="cap-hl-cyan">พาร์ตเนอร์มากมาย</span>ที่พร้อมเชื่อมเข้าหากันได้ครบครับ'],
+
+      // Scene 4 (53.15..69.75) — Service 2: IT Outsourcing
+      [53.15, 55.65, 'ส่วน<span class="cap-hl-pill">บริการที่ 2</span> คือ <span class="cap-hl-cyan">IT Outsourcing</span> ครับ'],
+      [55.65, 58.20, 'สำหรับโปรเจกต์ที่มีอยู่แล้วแต่<span class="cap-hl-gold">ทีมขาดคน</span>'],
+      [58.20, 61.10, 'สมมติว่าใกล้เปิดระบบแต่<span class="cap-hl-gold">ยังขาด QA</span>'],
+      [61.10, 63.85, 'เราก็ส่งคนเข้าไป<span class="cap-hl-green">ช่วยทดสอบ</span>กับทีมคุณได้'],
+      [63.85, 66.80, 'หรือถ้าขาดคนคุยโจทย์และ<span class="cap-hl-cyan">นักพัฒนา</span>'],
+      [66.80, 69.75, 'ก็บอกเราได้ว่า<span class="cap-hl-green">ช่วงไหนอยากให้เข้าไปช่วย</span>'],
+
+      // Scene 5 (71.00..78.84) — Closing + EP4 Odoo Teaser
+      [71.00, 73.10, 'มีระบบที่อยากทำ หรือโปรเจกต์ที่<span class="cap-hl-gold">ขาดคน</span>'],
+      [73.10, 74.90, 'เอามาคุยกับ <span class="cap-hl-cyan">Customix</span> ได้ครับ'],
+      [74.90, 76.90, 'และถ้าอยากรู้ว่า <span class="cap-hl-pill">Odoo</span> ทำอะไรได้บ้าง'],
+      [76.90, 78.84, '<span class="cap-hl-gold">รอฟังตอนต่อไป</span>นะครับ']
+    ];
+
+    const box = document.getElementById("cap-box");
+    const textEl = document.getElementById("cap-text");
+    const barEl = document.getElementById("cap-bar");
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+    let lastHtml = "";
+
+    tl.to(state, {
+      t: 82.10,
+      duration: 82.10,
+      ease: "none",
+      onUpdate: () => {
+        const t = state.t;
+        let active = null;
+        for (let i = 0; i < CUES.length; i++) {
+          if (t >= CUES[i][0] && t < CUES[i][1]) {
+            active = CUES[i];
+            break;
+          }
+        }
+        if (active) {
+          box.style.opacity = "1";
+          box.style.visibility = "visible";
+          if (lastHtml !== active[2]) {
+            textEl.innerHTML = active[2];
+            lastHtml = active[2];
+          }
+          const pct = Math.max(0, Math.min(100, ((t - active[0]) / (active[1] - active[0])) * 100));
+          barEl.style.width = pct.toFixed(1) + "%";
+        } else {
+          box.style.opacity = "0";
+          box.style.visibility = "hidden";
+          lastHtml = "";
+        }
+      }
+    }, 0);
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

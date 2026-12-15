@@ -1,0 +1,85 @@
+<svg viewBox="0 0 400 720" width="400" height="720" xmlns="http://www.w3.org/2000/svg">
+  <!-- ART (อาร์ท) - Standard Character Rig (Scale 1.0) -->
+  <!-- Stroke: #1b2230 | Skin: #fcd5b5 | Tee: #272e3a | Elephant Pants: #262c3a -->
+  <g id="art-character" transform="translate(200, 340)">
+    <ellipse id="art-shadow" cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.28" />
+
+    <!-- Left Leg (Pivot at hip 0,0) -->
+    <g transform="translate(-28, 152)">
+      <g id="art-leg-l">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+        <g fill="#f8fafc" opacity="0.92">
+          <path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" />
+          <path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" />
+          <rect x="-18" y="132" width="36" height="6" rx="2" />
+          <rect x="-18" y="142" width="36" height="4" rx="2" />
+        </g>
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Right Leg (Pivot at hip 0,0) -->
+    <g transform="translate(28, 152)">
+      <g id="art-leg-r">
+        <rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" />
+        <g fill="#f8fafc" opacity="0.92">
+          <path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" />
+          <path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" />
+          <rect x="-18" y="132" width="36" height="6" rx="2" />
+          <rect x="-18" y="142" width="36" height="4" rx="2" />
+        </g>
+        <ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Left Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(-68, -22)">
+      <g id="art-arm-l">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+
+    <!-- Torso -->
+    <g transform="translate(0, -56)">
+      <g id="art-torso">
+        <rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+        <path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+        <path d="M46,10 Q70,10 70,100 L70,185 Q70,202 46,202 Z" fill="#161b24" opacity="0.45" />
+      </g>
+    </g>
+
+    <!-- Head (Pivot at neck 0,90) -->
+    <g transform="translate(0, -172)">
+      <g id="art-head">
+        <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+        <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+        <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+        <!-- Very Short Buzz-Cut Hair -->
+        <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+        <path d="M-44,-84 Q0,-98 44,-84 Q0,-86 -44,-84 Z" fill="#4b586e" opacity="0.7" />
+        <!-- Eyes -->
+        <g id="art-eyes">
+          <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+          <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" />
+          <circle cx="34" cy="-6" r="5" fill="#ffffff" />
+        </g>
+        <!-- Mouth -->
+        <path id="art-mouth" d="M-20,42 Q0,58 20,42" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- Right Arm (Pivot at shoulder 0,0) -->
+    <g transform="translate(68, -22)">
+      <g id="art-arm-r">
+        <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+        <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+        <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+      </g>
+    </g>
+  </g>
+</svg>

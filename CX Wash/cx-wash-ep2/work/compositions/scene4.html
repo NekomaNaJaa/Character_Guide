@@ -1,0 +1,193 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fef9c3;
+      font-family: "LeelawadeeLocal", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .clean-badge {
+      position: absolute;
+      left: 160px;
+      top: 300px;
+      width: 760px;
+      text-align: center;
+      padding: 20px 30px;
+      background: #ffffff;
+      border: 6px solid #1b2230;
+      border-radius: 26px;
+      font-size: 42px;
+      font-weight: 700;
+      color: #0284c7;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.2);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-start="47.2" data-duration="7.0" data-width="1080" data-height="1920">
+    <div class="stage" id="s4-stage">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Exact EP.1 Room Wall & Floor Gradients -->
+          <linearGradient id="s4-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f1e7d5" />
+            <stop offset="100%" stop-color="#dfd0b6" />
+          </linearGradient>
+          <linearGradient id="s4-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c09565" />
+            <stop offset="100%" stop-color="#9e7447" />
+          </linearGradient>
+        </defs>
+
+        <!-- Exact EP.1 Clean Warm Beige Room -->
+        <rect width="1080" height="1320" fill="url(#s4-wall)" />
+        <rect x="0" y="1296" width="1080" height="26" fill="#cbb593" stroke="#1b2230" stroke-width="6" />
+        <rect x="0" y="1320" width="1080" height="600" fill="url(#s4-floor)" />
+        <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#1b2230" stroke-width="7" />
+
+        <!-- Exact EP.1 Apartment Door on Left -->
+        <g transform="translate(80, 560)">
+          <rect x="0" y="0" width="210" height="754" rx="8" fill="#8b5e3c" stroke="#1b2230" stroke-width="8" />
+          <rect x="22" y="28" width="166" height="290" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+          <rect x="22" y="346" width="166" height="350" rx="6" fill="#734c2f" stroke="#1b2230" stroke-width="5" />
+          <circle cx="174" cy="390" r="12" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+          <rect x="4" y="746" width="202" height="10" fill="#0f172a" />
+        </g>
+
+        <!-- Exact EP.1 Night Window -->
+        <g transform="translate(640, 460)">
+          <rect x="0" y="0" width="320" height="360" rx="12" fill="#334155" stroke="#0f172a" stroke-width="8" />
+          <rect x="18" y="18" width="284" height="324" rx="6" fill="#0b1220" stroke="#0f172a" stroke-width="6" />
+          <circle cx="220" cy="86" r="30" fill="#fef08a" opacity="0.9" />
+          <circle cx="234" cy="78" r="26" fill="#0b1220" />
+          <line x1="160" y1="18" x2="160" y2="342" stroke="#334155" stroke-width="8" />
+          <line x1="18" y1="180" x2="302" y2="180" stroke="#334155" stroke-width="8" />
+        </g>
+
+        <!-- Wooden Side Shelf Prop (Matching Art's Room) -->
+        <g transform="translate(420, 910) scale(0.8)">
+          <rect x="-110" y="0" width="220" height="480" rx="12" fill="#8b5e3c" stroke="#1b2230" stroke-width="8" />
+          <rect x="-90" y="24" width="180" height="126" rx="6" fill="#5c3e26" stroke="#1b2230" stroke-width="5" />
+          <rect x="-90" y="174" width="180" height="126" rx="6" fill="#5c3e26" stroke="#1b2230" stroke-width="5" />
+          <rect x="-90" y="324" width="180" height="130" rx="6" fill="#5c3e26" stroke="#1b2230" stroke-width="5" />
+          <g transform="translate(-45, -40)">
+            <polygon points="-22,0 22,0 16,40 -16,40" fill="#d97706" stroke="#1b2230" stroke-width="5" stroke-linejoin="round" />
+            <ellipse cx="0" cy="-14" rx="20" ry="18" fill="#22c55e" stroke="#1b2230" stroke-width="5" />
+          </g>
+          <rect x="-72" y="64" width="24" height="84" rx="4" fill="#38bdf8" stroke="#1b2230" stroke-width="4" />
+          <rect x="-46" y="74" width="22" height="74" rx="4" fill="#f472b6" stroke="#1b2230" stroke-width="4" />
+          <rect x="-22" y="58" width="26" height="90" rx="4" fill="#fbbf24" stroke="#1b2230" stroke-width="4" />
+          <rect x="-72" y="226" width="144" height="72" rx="8" fill="#cbd5e1" stroke="#1b2230" stroke-width="5" />
+          <rect x="-72" y="374" width="144" height="78" rx="10" fill="#d97706" stroke="#1b2230" stroke-width="5" />
+        </g>
+
+        <!-- Neat Folded Laundry Basket (Replacing the Stinky Mountain!) -->
+        <g transform="translate(820, 1180)">
+          <rect x="-90" y="20" width="180" height="110" rx="18" fill="#38bdf8" stroke="#1b2230" stroke-width="7" />
+          <rect x="-74" y="-14" width="148" height="38" rx="10" fill="#f8fafc" stroke="#1b2230" stroke-width="6" />
+          <rect x="-64" y="-44" width="128" height="34" rx="10" fill="#bae6fd" stroke="#1b2230" stroke-width="6" />
+        </g>
+
+        <!-- Happy Art (Center, Fresh & Relaxed) -->
+        <g id="s4-art" transform="translate(540, 1020) scale(0.98)">
+          <ellipse cx="0" cy="340" rx="82" ry="20" fill="#1b2230" opacity="0.22" />
+          <g transform="translate(-28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" /><g fill="#f8fafc" opacity="0.92"><path d="M-12,32 Q-4,24 6,28 Q12,32 12,42 L8,42 L8,36 L2,36 L2,42 L-2,42 L-2,36 L-8,36 L-8,42 L-12,42 Z" /><path d="M-8,84 Q0,76 10,80 Q15,84 15,94 L11,94 L11,88 L5,88 L5,94 L1,94 L1,88 L-5,88 L-5,94 L-8,94 Z" /><rect x="-18" y="132" width="36" height="6" rx="2" /><rect x="-18" y="142" width="36" height="4" rx="2" /></g><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+          <g transform="translate(28, 152)"><rect x="-24" y="-12" width="48" height="174" rx="18" fill="#262c3a" stroke="#1b2230" stroke-width="8" /><g fill="#f8fafc" opacity="0.92"><path d="M-10,44 Q-2,36 8,40 Q14,44 14,54 L10,54 L10,48 L4,48 L4,54 L0,54 L0,48 L-6,48 L-6,54 L-10,54 Z" /><path d="M-12,96 Q-4,88 6,92 Q12,96 12,106 L8,106 L8,100 L2,100 L2,106 L-2,106 L-2,100 L-8,100 L-8,106 L-12,106 Z" /><rect x="-18" y="132" width="36" height="6" rx="2" /><rect x="-18" y="142" width="36" height="4" rx="2" /></g><ellipse cx="0" cy="168" rx="30" ry="15" fill="#f8fafc" stroke="#1b2230" stroke-width="7" /></g>
+          <g id="s4-arm-l" transform="translate(-68, -22)"><rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /><circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" /></g>
+          <g transform="translate(0, -56)"><rect x="-74" y="0" width="148" height="206" rx="32" fill="#272e3a" stroke="#1b2230" stroke-width="8" /><path d="M-30,2 Q0,26 30,2" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" /></g>
+          <g transform="translate(0, -172)">
+            <g id="s4-art-head">
+            <circle cx="-104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+            <circle cx="104" cy="12" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="8" />
+            <rect x="-100" y="-98" width="200" height="196" rx="86" fill="#fcd5b5" stroke="#1b2230" stroke-width="9" />
+            <ellipse cx="-60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+            <ellipse cx="60" cy="34" rx="18" ry="10" fill="#f48c94" opacity="0.65" />
+            <path d="M-98,-32 C-102,-92 -52,-110 0,-110 C52,-110 102,-92 98,-32 C72,-54 34,-60 0,-60 C-34,-60 -72,-54 -98,-32 Z" fill="#1c212b" stroke="#1b2230" stroke-width="8" stroke-linejoin="round" />
+            <g id="s4-art-eyes">
+              <ellipse cx="-38" cy="0" rx="14" ry="18" fill="#1b2230" /><circle cx="-42" cy="-6" r="5" fill="#ffffff" />
+              <ellipse cx="38" cy="0" rx="14" ry="18" fill="#1b2230" /><circle cx="34" cy="-6" r="5" fill="#ffffff" />
+            </g>
+            <path id="s4-art-mouth-closed" d="M-24,40 Q0,64 24,40" fill="none" stroke="#1b2230" stroke-width="7" stroke-linecap="round" />
+            <g transform="translate(0, 48)">
+              <g id="s4-art-mouth-open" style="opacity: 0; visibility: hidden;">
+                <ellipse cx="0" cy="0" rx="14" ry="10" fill="#991b1b" stroke="#1b2230" stroke-width="5" />
+                <ellipse cx="0" cy="5" rx="8" ry="3.5" fill="#f472b6" />
+              </g>
+            </g>
+          </g>
+          </g>
+          <g id="s4-arm-r" transform="translate(68, -22)">
+            <rect x="-20" y="-16" width="40" height="122" rx="20" fill="#272e3a" stroke="#1b2230" stroke-width="8" />
+            <rect x="-16" y="44" width="32" height="68" rx="16" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+            <circle cx="0" cy="112" r="20" fill="#fcd5b5" stroke="#1b2230" stroke-width="7" />
+          </g>
+          <!-- iPad for Watching Series (Appears after Art finishes speaking) -->
+          <g transform="translate(0, 42)">
+            <g id="s4-ipad" style="opacity: 0; visibility: hidden;">
+              <ellipse cx="0" cy="0" rx="110" ry="74" fill="#7dd3fc" opacity="0.22" />
+              <rect x="-68" y="-48" width="136" height="96" rx="12" fill="#1e293b" stroke="#1b2230" stroke-width="6" />
+              <rect x="-58" y="-38" width="116" height="76" rx="6" fill="#0f172a" />
+              <rect x="-54" y="-34" width="108" height="58" rx="4" fill="#38bdf8" opacity="0.85" />
+              <circle cx="-18" cy="-10" r="14" fill="#fb7185" />
+              <circle cx="22" cy="-6" r="12" fill="#fde047" />
+              <polygon points="-6,-16 -6,4 12,-6" fill="#ffffff" />
+              <rect x="-50" y="30" width="100" height="5" rx="2.5" fill="#475569" />
+              <rect x="-50" y="30" width="46" height="5" rx="2.5" fill="#f43f5e" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Clean Sparkles -->
+        <g id="s4-sparkles" opacity="0">
+          <polygon points="310,680 322,714 356,726 322,738 310,772 298,738 264,726 298,714" fill="#fde047" stroke="#1b2230" stroke-width="4" />
+          <polygon points="790,640 802,674 836,686 802,698 790,732 778,698 744,686 778,674" fill="#38bdf8" stroke="#1b2230" stroke-width="4" />
+        </g>
+      </svg>
+
+      <div class="clean-badge" id="s4-badge">ผ้าสะอาดหอมฟุ้ง พร้อมนอนดูซีรีส์!</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Entry mid-flight + pull-back reveal
+    tl.fromTo("#s4-stage", { x: 65, scale: 1.06 }, { x: 0, duration: 0.55, ease: "power4.out" }, 0);
+    tl.to("#s4-stage", { scale: 1.0, duration: 6.0, ease: "power1.inOut" }, 0.55);
+
+    // Badge & sparkles appear + Art talks & celebrates!
+    tl.fromTo("#s4-badge", { autoAlpha: 0, y: -24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.5);
+    tl.to("#s4-sparkles", { autoAlpha: 1, scale: 1.1, transformOrigin: "540px 700px", duration: 0.7, ease: "back.out(1.5)" }, 0.9);
+    tl.to("#s4-arm-r", { rotation: -26, transformOrigin: "0px 0px", duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.8);
+    tl.to("#s4-arm-l", { rotation: 18, transformOrigin: "0px 0px", duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.8);
+    tl.set("#s4-art-mouth-closed", { autoAlpha: 0 }, 0.6);
+    tl.set("#s4-art-mouth-open", { autoAlpha: 1 }, 0.6);
+    tl.fromTo("#s4-art-mouth-open", { scaleY: 0.25, transformOrigin: "50% 50%" }, { scaleY: 1.0, duration: 0.14, yoyo: true, repeat: 27, ease: "power1.inOut", immediateRender: false }, 0.6);
+    tl.set("#s4-art-mouth-open", { autoAlpha: 0 }, 4.75);
+    tl.set("#s4-art-mouth-closed", { autoAlpha: 1 }, 4.75);
+    tl.to("#s4-art-head", { rotation: -3, transformOrigin: "0px 90px", duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.8);
+    tl.to("#s4-art-eyes", { scaleY: 0.1, transformOrigin: "0px 0px", duration: 0.08, yoyo: true, repeat: 1 }, 2.0);
+    tl.to("#s4-art-eyes", { scaleY: 0.1, transformOrigin: "0px 0px", duration: 0.08, yoyo: true, repeat: 1 }, 5.0);
+
+    // Art pulls out his iPad to watch his series during the pause!
+    tl.to("#s4-arm-l", { rotation: -26, transformOrigin: "0px 0px", duration: 0.45, ease: "back.out(1.5)" }, 4.65);
+    tl.to("#s4-arm-r", { rotation: 26, transformOrigin: "0px 0px", duration: 0.45, ease: "back.out(1.5)" }, 4.65);
+    tl.fromTo("#s4-ipad", { autoAlpha: 0, y: 55, scale: 0.45, transformOrigin: "50% 50%" }, { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, 4.75);
+    tl.to("#s4-art-head", { rotation: 2.5, y: 4, transformOrigin: "0px 90px", duration: 0.45, ease: "power2.out" }, 4.85);
+
+    // Exit motion at end of scene
+    tl.to("#s4-stage", { x: -65, duration: 0.45, ease: "power4.in" }, 6.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

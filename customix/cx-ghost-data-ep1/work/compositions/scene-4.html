@@ -1,0 +1,219 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #090d16;
+      font-family: "LeelawadeeCustom", sans-serif;
+      perspective: 1400px;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+    .bg-oversize {
+      position: absolute;
+      left: -360px;
+      top: -180px;
+      width: 1800px;
+      height: 2280px;
+      background: radial-gradient(circle at 50% 45%, #172036 0%, #090d16 70%);
+    }
+    .scene-pill {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      transform: translateX(-50%);
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid rgba(248, 113, 113, 0.55);
+      color: #f87171;
+      font-size: 30px;
+      font-weight: 700;
+      z-index: 25;
+      white-space: nowrap;
+    }
+    .monitor-stack {
+      position: absolute;
+      left: 90px;
+      top: 250px;
+      width: 900px;
+      height: 540px;
+      z-index: 10;
+    }
+    .sheet-win {
+      position: absolute;
+      width: 560px;
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      color: #e2e8f0;
+    }
+    .sheet-win.w1 { left: 20px; top: 20px; border-color: #38bdf8; }
+    .sheet-win.w2 { left: 190px; top: 140px; border-color: #fde047; }
+    .sheet-win.w3 { left: 320px; top: 260px; border-color: #ef4444; }
+    .win-head { font-size: 24px; font-weight: 700; margin-bottom: 12px; color: #38bdf8; }
+    .sheet-win.w2 .win-head { color: #fde047; }
+    .sheet-win.w3 .win-head { color: #f87171; }
+    .win-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .chaos-grid {
+      position: absolute;
+      left: 70px;
+      top: 840px;
+      width: 940px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      z-index: 20;
+    }
+    .chaos-card {
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 3px solid rgba(248, 113, 113, 0.6);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+    }
+    .chaos-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .chaos-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+    .chaos-title span { color: #fde047; }
+    .glitch-bar {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      height: 18px;
+      background: rgba(34, 211, 238, 0.45);
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bottom-scrim {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 430px;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0) 0%, rgba(9, 13, 22, 0.88) 100%);
+      z-index: 40;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4" data-width="1080" data-height="1920" data-layout-allow-overlap="true">
+    <div id="cam">
+      <div class="bg-oversize"></div>
+
+      <!-- Overlapping Mismatched Spreadsheets -->
+      <div class="monitor-stack">
+        <div id="win-1" class="sheet-win w1">
+          <div class="win-head">SALES_REPORT_FINAL_v3.xlsx</div>
+          <div class="win-row"><span>Order #1042</span><span>50 pcs</span></div>
+          <div class="win-row"><span>Total Revenue</span><span>฿145,000</span></div>
+        </div>
+        <div id="win-2" class="sheet-win w2">
+          <div class="win-head">WAREHOUSE_STOCK_NEW.xlsx</div>
+          <div class="win-row"><span>Order #1042</span><span>35 pcs</span></div>
+          <div class="win-row"><span>Status</span><span style="color:#fde047;">MISMATCH</span></div>
+        </div>
+        <div id="win-3" class="sheet-win w3">
+          <div class="win-head">ACCOUNTING_INV_LOST.xlsx</div>
+          <div class="win-row"><span>Invoice #1042</span><span style="color:#f87171;">NOT FOUND</span></div>
+          <div class="win-row"><span>Unbilled Loss</span><span style="color:#f87171;">-฿43,500</span></div>
+        </div>
+      </div>
+
+      <!-- 4-Beat Department Chaos Montage -->
+      <div class="chaos-grid">
+        <div id="c1" class="chaos-card">
+          <div class="chaos-tag">01 / ฝ่ายขาย</div>
+          <div class="chaos-title">ไม่รู้ข้อมูลของ<span>ฝ่ายบัญชี</span></div>
+        </div>
+        <div id="c2" class="chaos-card">
+          <div class="chaos-tag">02 / ฝ่ายคลัง</div>
+          <div class="chaos-title">ไม่รู้ยอด<span>สั่งซื้อ</span></div>
+        </div>
+        <div id="c3" class="chaos-card">
+          <div class="chaos-tag">03 / ฝ่ายบัญชี</div>
+          <div class="chaos-title">ตามหา<span>เอกสารไม่เจอ</span></div>
+        </div>
+        <div id="c4" class="chaos-card">
+          <div class="chaos-tag">04 / เจ้าของบริษัท</div>
+          <div class="chaos-title">ไม่รู้ว่าธุรกิจ<span>เสียหายไปเท่าไร</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-pill">ผีที่อยู่ในระบบ</div>
+    <div id="g-bar-1" class="glitch-bar" style="top: 410px;"></div>
+    <div id="g-bar-2" class="glitch-bar" style="top: 980px; background: rgba(239, 68, 68, 0.5);"></div>
+    <div class="bottom-scrim"></div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Slow ominous push-in over overlapping windows (0..8s)
+    tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.08, duration: 18.0, ease: "none" }, 0);
+    tl.fromTo("#win-1", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.2);
+    tl.fromTo("#win-2", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.8);
+    tl.fromTo("#win-3", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.4);
+
+    // 4-Beat Rapid Department Chaos Montage (8.0..17.5s)
+    const cards = ["#c1", "#c2", "#c3", "#c4"];
+    const times = [8.0, 10.2, 12.4, 14.6];
+    cards.forEach((sel, idx) => {
+      const t = times[idx];
+      tl.fromTo(sel, { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.5)" }, t);
+      tl.to("#g-bar-1", { opacity: 1, duration: 0.08, yoyo: true, repeat: 1 }, t);
+      tl.to("#g-bar-2", { opacity: 1, duration: 0.08, yoyo: true, repeat: 1 }, t + 0.12);
+      tl.to("#cam", { x: -10, duration: 0.07 }, t);
+      tl.to("#cam", { x: 10, duration: 0.07 }, t + 0.07);
+      tl.to("#cam", { x: 0, duration: 0.08 }, t + 0.14);
+    });
+
+    window.__timelines["scene-4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

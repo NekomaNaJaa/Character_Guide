@@ -1,0 +1,161 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 50%;
+      top: 1534px;
+      transform: translateX(-50%);
+      max-width: 920px;
+      padding: 16px 34px 20px;
+      border-radius: 22px;
+      background: rgba(12, 26, 46, 0.94);
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.14);
+      color: #f8fafc;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-hl-cyan { color: #22d3ee; }
+    .cap-hl-gold { color: #fde047; }
+    .cap-hl-green { color: #4ade80; }
+    .cap-hl-pill {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
+    }
+    .cap-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box" class="cap-wrap clip" data-start="0" data-duration="73.50" data-layout-ignore="true">
+      <span id="cap-text"></span>
+      <div id="cap-bar" class="cap-bar"></div>
+    </div>
+  </div>
+  <script>
+    // Video-clock caption cues split into short punchy phrases
+    const CUES = [
+      // Scene 1 (0.30..18.77) — EP1 recap + Golf intro + order button demo
+      [0.30, 2.00, 'ต่อจาก<span class="cap-hl-cyan">ตอนที่แล้ว</span>ครับ'],
+      [2.00, 3.80, 'ที่เราทิ้งท้ายไว้ว่า'],
+      [3.80, 5.80, 'จาก<span class="cap-hl-cyan">ภาพร่างของปุ่มกด</span>หนึ่งหน้า'],
+      [5.80, 7.60, 'กว่าจะทำให้<span class="cap-hl-green">ใช้งานได้จริง</span>'],
+      [7.60, 9.20, '<span class="cap-hl-gold">มีใครทำอะไรบ้าง?</span>'],
+      [9.20, 11.40, 'ผม<span class="cap-hl-cyan">กอล์ฟ</span> <span class="cap-hl-pill">CEO</span> จาก <span class="cap-hl-cyan">Customix</span> ครับ'],
+      [11.40, 13.40, 'ลองกด<span class="cap-hl-green">ปุ่มสั่งซื้อ</span>ตรงนี้ดู'],
+      [13.40, 14.90, 'พอลูกค้ากดสั่ง'],
+      [14.90, 16.80, 'ร้านต้องเห็นว่า<span class="cap-hl-cyan">สั่งอะไร กี่ชิ้น</span>'],
+      [16.80, 18.77, 'จะได้รู้ว่าต้อง<span class="cap-hl-green">แพ็กอะไรบ้าง</span>'],
+
+      // Scene 2 (19.85..29.74)
+      [19.85, 21.10, 'ก่อนทำหน้านี้'],
+      [21.10, 22.55, '<span class="cap-hl-pill">PM</span> ดูว่าแต่ละงาน<span class="cap-hl-cyan">เสร็จเมื่อไหร่</span>'],
+      [22.55, 24.20, '<span class="cap-hl-pill">BA</span> คุยกับร้านว่า'],
+      [24.20, 26.00, 'เปิดออเดอร์มา<span class="cap-hl-cyan">ต้องเห็นอะไร</span>'],
+      [26.00, 27.70, 'ส่วน <span class="cap-hl-pill">SA</span> วางทางเดินข้อมูล'],
+      [27.70, 29.74, 'จาก<span class="cap-hl-green">หน้าเว็บ</span>ให้ไปถึงหลังร้านครับ'],
+
+      // Scene 3 (30.85..39.14)
+      [30.85, 33.30, '<span class="cap-hl-cyan">ตั๊ก</span>เป็น <span class="cap-hl-pill">COO</span> ดูภาพรวมทีม'],
+      [33.30, 36.10, '<span class="cap-hl-cyan">อาร์ม</span>เป็น <span class="cap-hl-pill">CTO</span> ดูเทคโนโลยีกับระบบ'],
+      [36.10, 39.14, '<span class="cap-hl-cyan">แชมป์</span>เป็น <span class="cap-hl-pill">HOE</span> ดูทีมวิศวกรรมครับ'],
+
+      // Scene 4 (40.35..56.74)
+      [40.35, 42.00, 'หน้าที่ลูกค้ากดสั่ง'],
+      [42.00, 43.60, 'เป็นงาน <span class="cap-hl-pill">Frontend</span> ของ<span class="cap-hl-cyan">เพชร</span>ครับ'],
+      [43.60, 45.70, '<span class="cap-hl-cyan">อาร์ท</span>กับ<span class="cap-hl-cyan">ช็อปเปอร์</span>ทำ <span class="cap-hl-pill">Backend</span>'],
+      [45.70, 47.80, 'ให้ร้าน<span class="cap-hl-cyan">เปิดดูออเดอร์</span>ได้'],
+      [47.80, 50.00, '<span class="cap-hl-cyan">อิศร์</span>กับ<span class="cap-hl-cyan">โอเว่น</span>อยู่ทีม <span class="cap-hl-pill">QA</span>'],
+      [50.00, 52.50, 'ลองสั่งดูว่า<span class="cap-hl-green">ของกับจำนวน</span>ถูกไหม'],
+      [52.50, 54.60, 'แล้ว<span class="cap-hl-cyan">จอร์จ</span>ดู <span class="cap-hl-pill">DevOps</span>'],
+      [54.60, 56.74, 'เตรียมระบบให้<span class="cap-hl-green">พร้อมเปิดใช้</span>ครับ'],
+
+      // Scene 5 (57.85..72.90)
+      [57.85, 59.50, 'เว็บพร้อมขายแล้วครับ'],
+      [59.50, 61.50, 'แต่พอขายจริง<span class="cap-hl-gold">ไม่ได้มาทางเดียว</span>'],
+      [61.50, 64.50, 'ถ้าออเดอร์เข้าทั้ง<span class="cap-hl-cyan">เว็บ</span>และ<span class="cap-hl-gold">แชต</span>ล่ะครับ'],
+      [64.50, 66.30, 'เจ้าของร้านต้อง<span class="cap-hl-gold">เปิดทีละจอ</span>'],
+      [66.30, 68.00, 'ถึงจะรู้ว่าวันนี้ต้องแพ็กอะไร'],
+      [68.00, 71.02, 'ถ้าร้านนี้มาหาเรา <span class="cap-hl-gold">เริ่มแก้ตรงไหนดี?</span>'],
+      [71.25, 72.90, 'ติดตามต่อ<span class="cap-hl-gold">ตอนที่ 3</span> ครับ']
+    ];
+
+    const box = document.getElementById("cap-box");
+    const textEl = document.getElementById("cap-text");
+    const barEl = document.getElementById("cap-bar");
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+    let lastHtml = "";
+
+    tl.to(state, {
+      t: 73.5,
+      duration: 73.5,
+      ease: "none",
+      onUpdate() {
+        const now = state.t;
+        let activeCue = null;
+        for (let i = 0; i < CUES.length; i++) {
+          if (now >= CUES[i][0] && now < CUES[i][1]) {
+            activeCue = CUES[i];
+            break;
+          }
+        }
+        if (activeCue) {
+          const [start, end, html] = activeCue;
+          if (lastHtml !== html) {
+            lastHtml = html;
+            textEl.innerHTML = html;
+          }
+          const age = now - start;
+          const dur = Math.max(0.1, end - start);
+          const pop = Math.min(1, age / 0.14);
+          const easePop = 1 - Math.pow(1 - pop, 3);
+          const scale = 0.94 + 0.06 * easePop;
+          const dy = (1 - easePop) * 8;
+          box.style.opacity = easePop.toFixed(3);
+          box.style.visibility = "visible";
+          box.style.transform = `translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          barEl.style.width = `${Math.min(100, (age / dur) * 100).toFixed(1)}%`;
+        } else {
+          box.style.opacity = "0";
+          box.style.visibility = "hidden";
+          barEl.style.width = "0%";
+        }
+      }
+    }, 0);
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

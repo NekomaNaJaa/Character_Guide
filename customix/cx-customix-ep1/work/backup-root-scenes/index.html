@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/mouth-data.js"></script>
+    <style>
+      @font-face {
+        font-family: "LeelawadeeCustom";
+        src: url("assets/fonts/leelawad.ttf") format("truetype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "LeelawadeeCustom";
+        src: url("assets/fonts/leelawdb.ttf") format("truetype");
+        font-weight: 700;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b192c;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b192c;
+      }
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #captions {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 50;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60.375"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-layout-allow-overlap="true"
+    >
+      <!-- Scene 0: Hook (E-Commerce Shop & Packing Counter) -->
+      <div
+        id="scene-0"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="scene-0"
+        data-composition-src="compositions/scene-0.html"
+        data-start="0"
+        data-duration="5.75"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 1: Customix Office (Art, Chopper, George consulting) -->
+      <div
+        id="scene-1"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="scene-1"
+        data-composition-src="compositions/scene-1.html"
+        data-start="5.75"
+        data-duration="4.333"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 2: Design & Engineering Studio (Software House) -->
+      <div
+        id="scene-2"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="scene-2"
+        data-composition-src="compositions/scene-2.html"
+        data-start="9.333"
+        data-duration="9.875"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 3: AI Lab & Disconnected Server (AI Company) -->
+      <div
+        id="scene-3"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="scene-3"
+        data-composition-src="compositions/scene-3.html"
+        data-start="18.458"
+        data-duration="12.834"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 4: Connected Server & Fulfillment Counter -->
+      <div
+        id="scene-4"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="scene-4"
+        data-composition-src="compositions/scene-4.html"
+        data-start="30.542"
+        data-duration="7.25"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 5: Multi-Platform Digital Showroom -->
+      <div
+        id="scene-5"
+        class="clip scene-host"
+        style="z-index: 6"
+        data-composition-id="scene-5"
+        data-composition-src="compositions/scene-5.html"
+        data-start="37.042"
+        data-duration="6.625"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 6: Blueprint & Drafting Table Studio -->
+      <div
+        id="scene-6"
+        class="clip scene-host"
+        style="z-index: 7"
+        data-composition-id="scene-6"
+        data-composition-src="compositions/scene-6.html"
+        data-start="42.917"
+        data-duration="5.875"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 7: Office Hallway Chase + Customix Outro -->
+      <div
+        id="scene-7"
+        class="clip scene-host"
+        style="z-index: 8"
+        data-composition-id="scene-7"
+        data-composition-src="compositions/scene-7.html"
+        data-start="48.792"
+        data-duration="11.583"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Walking Bridge: Golf walks right across all inter-scene transitions (1->2, 2->3, 3->4, 4->5, 5->6) -->
+      <div
+        id="walk-bridge"
+        class="clip scene-host"
+        style="z-index: 25; pointer-events: none"
+        data-composition-id="walk-bridge"
+        data-composition-src="compositions/walk-bridge.html"
+        data-start="0"
+        data-duration="60.375"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Captions Overlay -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="60.375"
+        data-track-index="3"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Master Audio Track (VO + BGM + SFX) -->
+      <audio
+        id="vo-mix"
+        class="clip"
+        src="assets/audio.m4a"
+        data-start="0"
+        data-duration="60.375"
+        data-track-index="10"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Swipe transitions (0.75s each) matching the 5 swipe cuts
+      const swipes = [
+        { outId: "#scene-1", inId: "#scene-2", at: 9.333 },
+        { outId: "#scene-2", inId: "#scene-3", at: 18.458 },
+        { outId: "#scene-3", inId: "#scene-4", at: 30.542 },
+        { outId: "#scene-4", inId: "#scene-5", at: 37.042 },
+        { outId: "#scene-5", inId: "#scene-6", at: 42.917 }
+      ];
+
+      for (const s of swipes) {
+        tl.fromTo(s.outId, { x: 0 }, { x: -1080, duration: 0.75, ease: "power3.inOut" }, s.at);
+        tl.fromTo(s.inId, { x: 1080 }, { x: 0, duration: 0.75, ease: "power3.inOut" }, s.at);
+      }
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

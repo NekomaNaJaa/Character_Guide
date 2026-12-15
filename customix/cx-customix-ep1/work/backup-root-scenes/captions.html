@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawad.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "LeelawadeeCustom";
+      src: url("assets/fonts/leelawdb.ttf") format("truetype");
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "LeelawadeeCustom", sans-serif;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 50%;
+      top: 1534px;
+      transform: translateX(-50%);
+      max-width: 920px;
+      padding: 16px 34px 20px;
+      border-radius: 22px;
+      background: rgba(12, 26, 46, 0.94);
+      border: 2px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 24px rgba(34, 211, 238, 0.14);
+      color: #f8fafc;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-hl-cyan {
+      color: #22d3ee;
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+    }
+    .cap-hl-gold {
+      color: #fde047;
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
+    }
+    .cap-hl-green {
+      color: #4ade80;
+      text-shadow: 0 0 14px rgba(74, 222, 128, 0.4);
+    }
+    .cap-hl-pill {
+      display: inline-block;
+      padding: 1px 12px;
+      margin: 0 2px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      color: #67e8f9;
+    }
+    .cap-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-box" class="cap-wrap clip" data-start="0" data-duration="60.375" data-layout-ignore="true">
+      <span id="cap-text"></span>
+      <div id="cap-bar" class="cap-bar"></div>
+    </div>
+  </div>
+  <script>
+    // Video-clock caption cues with HTML keyword highlights
+    const CUES = [
+      [0.83, 2.42, 'ลูกค้ากด<span class="cap-hl-green">สั่งสำเร็จ</span>แล้วครับ'],
+      [2.67, 4.82, 'แล้วทำไมร้าน<span class="cap-hl-gold">ยังไม่เห็นออเดอร์?</span>'],
+      [5.945, 6.735, 'ผม<span class="cap-hl-cyan">กอล์ฟ</span>ครับ'],
+      [6.825, 9.295, 'เป็น <span class="cap-hl-pill">CEO</span> ของบริษัท <span class="cap-hl-cyan">Customix</span> จำกัด'],
+      [10.295, 12.205, 'Customix เป็น <span class="cap-hl-pill">Software House</span> ครับ'],
+      [12.375, 14.205, 'ธุรกิจเอา<span class="cap-hl-cyan">โจทย์</span>มาคุยกับเรา'],
+      [14.215, 16.285, 'แล้วทีมเรา<span class="cap-hl-cyan">ออกแบบ พัฒนา</span>'],
+      [16.295, 18.458, 'และทดสอบให้เป็นระบบที่<span class="cap-hl-green">ใช้ได้จริง</span>'],
+      [19.405, 21.115, 'เราเป็น <span class="cap-hl-pill">AI Company</span> ด้วยครับ'],
+      [21.365, 23.525, 'รอบแรกเราใช้ <span class="cap-hl-cyan">AI</span> ช่วยทำ<span class="cap-hl-cyan">ต้นแบบ</span>'],
+      [23.525, 24.715, 'ให้ลูกค้าได้<span class="cap-hl-green">ลองกด</span>'],
+      [24.805, 26.315, 'ตอนนี้<span class="cap-hl-green">ปุ่มกดได้แล้ว</span>'],
+      [26.485, 28.075, 'แต่ที่ร้าน<span class="cap-hl-gold">ยังไม่มีออเดอร์</span>'],
+      [28.165, 30.542, 'เพราะต้นแบบ<span class="cap-hl-gold">ยังไม่ได้เชื่อม</span>กับระบบหลังร้าน'],
+      [30.95, 32.55, 'พอทีม<span class="cap-hl-green">เชื่อมระบบ</span>แล้ว'],
+      [32.55, 34.05, 'ลองกด<span class="cap-hl-cyan">สั่งใหม่อีกที</span>ครับ'],
+      [34.05, 35.85, '<span class="cap-hl-green">ออเดอร์</span>ก็เด้งเข้าหลังร้านทันที'],
+      [35.85, 37.65, '<span class="cap-hl-cyan">พร้อมแพ็กส่ง</span>ให้ลูกค้าได้เลย'],
+      [37.985, 39.175, 'นอกจาก<span class="cap-hl-cyan">เว็บขายของ</span>'],
+      [39.265, 41.495, 'เรายังทำ<span class="cap-hl-cyan">เว็บบริษัท แอปมือถือ</span>'],
+      [41.505, 42.917, 'และ<span class="cap-hl-cyan">ระบบเรียนออนไลน์</span>ครับ'],
+      [43.855, 45.285, 'หน้าร้านนี้<span class="cap-hl-green">ใช้ได้แล้ว</span>ครับ'],
+      [45.455, 47.135, 'แต่รู้ไหมว่า<span class="cap-hl-gold">ปุ่มเดียวนี้</span>'],
+      [47.135, 48.485, '<span class="cap-hl-gold">ผ่านมือใครบ้าง?</span>'],
+      [53.55, 56.95, 'ภาพร่างนี้จะกลายเป็น<span class="cap-hl-cyan">เว็บจริง</span>ยังไง? <span class="cap-hl-gold">ติดตามตอนที่ 2!</span>']
+    ];
+
+    const box = document.getElementById("cap-box");
+    const textEl = document.getElementById("cap-text");
+    const barEl = document.getElementById("cap-bar");
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+    let lastHtml = "";
+
+    tl.to(state, {
+      t: 60.375,
+      duration: 60.375,
+      ease: "none",
+      onUpdate() {
+        const now = state.t;
+        let activeCue = null;
+        for (let i = 0; i < CUES.length; i++) {
+          if (now >= CUES[i][0] && now < CUES[i][1]) {
+            activeCue = CUES[i];
+            break;
+          }
+        }
+        if (activeCue) {
+          const [start, end, html] = activeCue;
+          if (lastHtml !== html) {
+            lastHtml = html;
+            textEl.innerHTML = html;
+          }
+          const age = now - start;
+          const dur = Math.max(0.1, end - start);
+          const pop = Math.min(1, age / 0.14);
+          const easePop = 1 - Math.pow(1 - pop, 3);
+          const scale = 0.94 + 0.06 * easePop;
+          const dy = (1 - easePop) * 8;
+          box.style.opacity = easePop.toFixed(3);
+          box.style.visibility = "visible";
+          box.style.transform = `translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          barEl.style.width = `${Math.min(100, (age / dur) * 100).toFixed(1)}%`;
+        } else {
+          box.style.opacity = "0";
+          box.style.visibility = "hidden";
+          barEl.style.width = "0%";
+        }
+      }
+    }, 0);
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
